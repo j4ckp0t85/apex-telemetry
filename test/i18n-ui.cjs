@@ -5,6 +5,8 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { supported, batches, resolveLocale, create } = require('../src/i18n');
 const english = require('../src/locales/en.json');
+const { createMemoryEvaluationStore, registerAiEvaluationStore } = require('../lib/ai-evaluation-store');
+registerAiEvaluationStore(ipcMain, { store: createMemoryEvaluationStore() });
 const root = path.join(__dirname, '..');
 ipcMain.handle('get-example-enabled', () => false);
 app.setPath('userData', path.join(root, 'release', 'qa', 'i18n-profile'));

@@ -49,6 +49,13 @@ Turn raw ride recordings into clear, actionable insights:
 * **Assist Mode Distribution**: Visual breakdown of assist mode usage across all your rides.
 * **Flexible Filtering**: View aggregated data across all sessions, inspect custom date ranges, or zoom in on single rides.
 
+### 🤖 AI Riding Evaluation (Free Cloud & Local AI)
+Evaluate any active telemetry selection—**All sessions**, **Date range**, **Single session**, or **Example telemetry**—directly from the dashboard:
+* **Focused Evaluation Modal**: Clicking **Evaluate my riding with AI** dims and blurs the workspace behind a focused dialog showing real-time multi-stage progress, elapsed time, streaming partial output, and cancellation support.
+* **View-Specific Localized Prompts**: Uses view-specific prompts (`AI_PROMPT_SINGLE_SESSION` vs. `AI_PROMPT_AGGREGATE`) stored across all 30 interface dictionaries alongside a compact, bounded CSV payload (with an explicit toggle for GPS coordinates).
+* **Free Providers & Local Runtimes**: Supports **Google Gemini** (free tier), **Groq** (free plan), and **OpenRouter** (`:free` models) with OS-encrypted personal API keys (`safeStorage`), private **Ollama** and **Local AI servers** (Foundry Local / LM Studio on `127.0.0.1` / `localhost`), plus a zero-setup **Copy prompt and CSV** button.
+* **Model & Hardware Dependence**: Evaluation quality, analytical depth, language adherence, and response speed depend directly on the chosen AI model and—when using local runtimes—your computer's hardware (CPU/GPU, available RAM/VRAM, and context window). Larger cloud models or mid-sized local models generally produce more accurate telemetry and GPS cross-analysis than very small local models.
+
 ### 🗺️ GPS Route & Linked Sample Inspection
 The route map and sample slider are available only in **Single session** view. **All sessions** and **Date range** hide the entire GPS panel, even when an aggregate filter matches only one session.
 
@@ -157,7 +164,8 @@ npm run dist:win:portable
 
 Apex Telemetry processes your telemetry locally:
 * **No Developer Analytics**: The application does not contain remote analytics, error-reporting trackers, or remote telemetry collection.
-* **Local CSV Processing**: Telemetry files, route geometry and sample values are not uploaded. Application preferences remain on your local machine.
+* **Local CSV Processing**: Telemetry files, route geometry and sample values are not uploaded during dashboard use. Application preferences and optional encrypted AI API keys remain on your local machine.
+* **On-Demand AI Evaluation**: Telemetry CSV is sent only when you press **Run AI evaluation**, either to your local AI runtime (`localhost` / `127.0.0.1`) or to your chosen free-tier cloud provider using your own key (with GPS coordinates optional).
 * **Online Map Background**: When enabled, OpenStreetMap receives tile requests containing the viewed map area, your IP address and the application User-Agent. This can reveal the approximate ride location. Disable **Online background** to stop tile requests; local charts and route inspection continue to work.
 * For full details, please refer to our [Privacy Policy](PRIVACY.md).
 
@@ -167,7 +175,7 @@ Apex Telemetry processes your telemetry locally:
 
 In compliance with **Regulation (EU) 2024/1689 (European Union AI Act)**:
 * **AI-Assisted Development**: Portions of the codebase, documentation, and structural optimizations for Apex Telemetry were developed with the assistance of Generative AI tools and LLMs under human review and testing.
-* **Deterministic Analytics**: The runtime desktop application uses deterministic mathematical and statistical algorithms for parsing telemetry data without black-box neural networks or profiling systems.
+* **Deterministic Core & Optional AI Evaluation**: Core telemetry analytics run deterministically without black-box models. The optional, user-initiated **Evaluate my riding with AI** feature clearly labels AI-generated coaching output in compliance with EU AI Act Article 50.
 * For the full compliance statement and risk categorization, see [AI_DISCLOSURE.md](AI_DISCLOSURE.md).
 
 ---

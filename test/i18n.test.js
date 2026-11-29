@@ -125,7 +125,7 @@ test('markup belongs to templates and all dictionary text and interpolations are
 });
 
 test('UI translation references and packaged dictionaries match the catalog', () => {
-  const files = ['../main.js', 'localization.js', 'app.js', 'sync-ui.js', 'route-map.js', 'route-frame.js', 'index_en.html', 'route-frame.html'];
+  const files = ['../main.js', 'localization.js', 'app.js', 'ai-ui.js', 'sync-ui.js', 'route-map.js', 'route-frame.js', 'index_en.html', 'route-frame.html'];
   for (const file of files) {
     const source = fs.readFileSync(path.join(__dirname, '../src', file), 'utf8');
     assert.ok(!source.includes('data-i18n-html'), `${file}: dictionary markup is no longer supported`);
@@ -133,7 +133,7 @@ test('UI translation references and packaged dictionaries match the catalog', ()
       const key = match[1][0] === '"' ? JSON.parse(match[1]) : match[1].slice(1, -1);
       assert.ok(Object.hasOwn(english, key), `${file}: ${key}`);
     }
-    for (const match of source.matchAll(/data-i18n(?:-html|-aria-label|-title)?="([^"]+)"/g)) {
+    for (const match of source.matchAll(/data-i18n(?:-html|-aria-label|-title|-placeholder)?="([^"]+)"/g)) {
       const key = match[1].replaceAll('&quot;', '"').replaceAll('&amp;', '&');
       assert.ok(Object.hasOwn(english, key), `${file}: ${key}`);
     }

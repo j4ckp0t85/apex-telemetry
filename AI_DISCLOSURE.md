@@ -1,4 +1,4 @@
-﻿# 🤖 Artificial Intelligence Transparency & EU AI Act Compliance
+# 🤖 Artificial Intelligence Transparency & EU AI Act Compliance
 
 **Regulation (EU) 2024/1689 (European Union Artificial Intelligence Act)**  
 **Project:** APEX TELEMETRY
@@ -20,8 +20,9 @@ In accordance with ethical software engineering principles and EU transparency g
 
 APEX TELEMETRY is a desktop analysis and synchronization suite for electric bicycle telemetry data. Analysis runs locally; the optional map background uses online tiles. For legal, regulatory, and technical clarity:
 
-* **Deterministic Processing & Analytics**: The application relies strictly on **deterministic algorithms, numerical aggregation, mathematical statistical parsing, and rule-based data heuristics** (evaluating CSV telemetry columns such as speed, motor power, bio-mechanical rider effort, battery voltage/percentage, cadence RPM, and motor/controller temperatures).
-* **No Black-Box Deep Learning**: The desktop runtime application does **not** execute black-box deep neural networks, generative AI models, biometric categorization, emotion recognition, profiling algorithms, or social scoring mechanisms.
+* **Deterministic Core Analytics**: The dashboard charts, speed/power metrics, thermal peaks, battery discharge accounting, and assist-level calculations rely strictly on **deterministic algorithms and mathematical aggregation** (evaluating CSV telemetry columns such as speed, motor power, rider power, battery voltage/percentage, cadence RPM, and motor/controller temperatures).
+* **Optional On-Demand AI Riding Evaluation**: When the user explicitly clicks **Evaluate my riding with AI** and runs an evaluation, the app sends a localized prompt and compact telemetry CSV payload either to a local AI runtime on `localhost` / `127.0.0.1` (Ollama or a local OpenAI-compatible server such as Foundry Local / LM Studio) or to a user-selected third-party free-tier API (Google Gemini, Groq, or OpenRouter `:free`) using the user's own API key. No background AI calls, profiling, biometric categorization, or autonomous vehicle control occur.
+* **EU AI Act Article 50 Content Transparency**: In the evaluation dialog, AI responses are explicitly labeled as AI-generated analysis derived from CSV telemetry, advising riders to verify safety and mechanical recommendations before riding. Output quality, numerical accuracy, and language adherence vary depending on the selected cloud or local model and, for local runtimes, the host hardware capabilities.
 * **Deterministic USB Synchronization**: The direct USB synchronization mechanism interacts with mobile devices via the Windows Portable Devices (WPD) API using strictly deterministic file enumeration and byte-copy streaming logic without automated AI decision systems.
 * **GPS Gap Estimates**: Short missing-coordinate gaps may be interpolated using explicit duration, distance and sample-count thresholds. These estimates are labeled in the map, do not alter the source CSV and do not infer the actual trail or use an AI routing model.
 

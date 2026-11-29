@@ -20,6 +20,7 @@ function runTest(file, args = []) {
     await runTest('gps-map.cjs');
     await runTest('example-telemetry-ui.cjs');
     await runTest('i18n-ui.cjs');
+    await runTest('ai-ui.cjs');
     await runTest('window-persistence.cjs');
   } catch (error) {
     console.error(error);

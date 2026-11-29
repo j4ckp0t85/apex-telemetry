@@ -59,7 +59,7 @@
 <div id="phoneSyncMount"></div></div>
 <div id="overviewScreen">
 <section class="dropzone hidden" id="dropzone"><div class="upload-icon">↥</div><div><strong data-i18n="IMPORT_TELEMETRY_FOLDER">Import a telemetry folder</strong><p id="importInstruction">Open <b>Import data</b> to choose a folder or sync your phone.</p></div></section>
-<section id="filters" class="filters hidden"><div class="filter-block"><label for="filterMode" data-i18n="VIEW">VIEW</label><select id="filterMode"><option value="all" data-i18n="ALL_SESSIONS">All sessions</option><option value="range" data-i18n="DATE_RANGE">Date range</option><option value="session" data-i18n="SINGLE_SESSION">Single session</option><option value="example" id="exampleOption" data-i18n="EXAMPLE_TELEMETRY" hidden disabled>Example telemetry</option></select></div><div id="dateFields" class="filter-group hidden"><div class="filter-block"><label for="dateFrom" data-i18n="FROM">FROM</label><input id="dateFrom" type="date"></div><div class="filter-block"><label for="dateTo" data-i18n="TO">TO</label><input id="dateTo" type="date"></div></div><div id="sessionFields" class="filter-block session-field hidden"><label for="sessionSelect" data-i18n="SESSION">SESSION</label><select id="sessionSelect"></select></div><button type="button" id="applyFilter" class="filter-apply" data-i18n="APPLY">Apply</button><span id="filterSummary" class="filter-summary"></span></section>
+<section id="filters" class="filters hidden"><div class="filter-block"><label for="filterMode" data-i18n="VIEW">VIEW</label><select id="filterMode"><option value="all" data-i18n="ALL_SESSIONS">All sessions</option><option value="range" data-i18n="DATE_RANGE">Date range</option><option value="session" data-i18n="SINGLE_SESSION">Single session</option><option value="example" id="exampleOption" data-i18n="EXAMPLE_TELEMETRY" hidden disabled>Example telemetry</option></select></div><div id="dateFields" class="filter-group hidden"><div class="filter-block"><label for="dateFrom" data-i18n="FROM">FROM</label><input id="dateFrom" type="date"></div><div class="filter-block"><label for="dateTo" data-i18n="TO">TO</label><input id="dateTo" type="date"></div></div><div id="sessionFields" class="filter-block session-field hidden"><label for="sessionSelect" data-i18n="SESSION">SESSION</label><select id="sessionSelect"></select></div><button type="button" id="applyFilter" class="filter-apply" data-i18n="APPLY">Apply</button><button type="button" id="aiEvaluateBtn" class="ai-eval-btn"><span class="ai-eval-spark" aria-hidden="true">✦</span> <span data-i18n="EVALUATE_RIDING_WITH_AI">Evaluate my riding with AI</span></button><button type="button" id="aiViewSavedBtn" class="ai-saved-btn hidden"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg> <span data-i18n="AI_VIEW_SAVED_EVALUATION">Saved AI evaluation</span></button><span id="filterSummary" class="filter-summary"></span></section>
 <section id="exampleNotice" class="example-notice hidden" role="status"><strong data-i18n="EXAMPLE_TELEMETRY">Example telemetry</strong><p data-i18n="EXAMPLE_TELEMETRY_NOTICE">You are viewing the example ride. It is excluded from your personal session totals.</p><code id="exampleFileName"></code></section>
 <div id="dashboard" class="hidden"><div class="metrics" id="metrics"></div><section id="routePanel" class="panel route-panel hidden" aria-labelledby="routeTitle">
   <div class="panel-head"><div><span class="kicker" data-i18n="GPS_TRACK">GPS TRACK</span><h2 id="routeTitle" data-i18n="RIDE_ROUTE">Ride route</h2></div><span class="route-provider">OpenStreetMap</span></div>
@@ -71,4 +71,134 @@
 </section><div class="grid"><section class="panel wide"><div class="panel-head"><div><span class="kicker" data-i18n="PERFORMANCE">PERFORMANCE</span><h2 data-i18n="SPEED_AND_POWER">Speed and power</h2></div><div class="legend"><span><i class="speed-dot"></i> <span data-i18n="SPEED">Speed</span></span><span><i class="power-dot"></i> <span data-i18n="MOTOR">Motor</span></span></div></div><div class="chart-wrap" id="performanceChart"></div></section><section class="panel"><div class="panel-head"><div><span class="kicker" data-i18n="BATTERY">BATTERY</span><h2 data-i18n="BATTERY_USAGE">Battery usage</h2></div></div><div id="batteryChart" class="donut-area"></div><div class="battery-note" id="batteryNote"></div></section><section class="panel wide"><div class="panel-head"><div><span class="kicker" data-i18n="THERMAL_PROFILE">THERMAL PROFILE</span><h2 data-i18n="SESSION_TEMPERATURES">Session temperatures</h2></div><span class="chip" id="tempChip"></span></div><div class="chart-wrap small" id="temperatureChart"></div></section><section class="panel"><div class="panel-head"><div><span class="kicker" data-i18n="ASSIST_LEVEL_HEADING">ASSIST LEVEL</span><h2 data-i18n="MODE_DISTRIBUTION">Mode distribution</h2></div></div><div id="assistChart" class="bars"></div><p id="assistFocus" class="assist-focus"></p></section></div><section class="insights"><div class="insight-title"><span class="kicker" data-i18n="QUICK_INSIGHTS">QUICK INSIGHTS</span><h2 data-i18n="SIGNALS_FROM_RIDE">Signals from your ride</h2></div><div id="insightCards" class="insight-cards"></div></section></div>
 <div id="emptyState" class="empty"><div class="empty-orb">◌</div><h2 data-i18n="COCKPIT_READY">Your cockpit is ready</h2><p data-i18n="IMPORT_TELEMETRY_DESCRIPTION">Import telemetry CSV files to explore performance, battery and temperature data.</p><button type="button" id="tryExample" class="filter-apply" data-i18n="SHOW_EXAMPLE_TELEMETRY" disabled>Show example telemetry</button></div></div><div id="error" class="error hidden"></div></main></div>
 <div id="donationModal" class="donation-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="donationTitle"><div class="donation-dialog"><div class="donation-head"><h2 id="donationTitle"><span aria-hidden="true">//</span> <span data-i18n="SUPPORT_PROJECT_DIALOG_TITLE">SUPPORT PROJECT</span></h2><button type="button" id="donationX" aria-label="Close donation dialog" data-i18n-aria-label="CLOSE_DONATION_DIALOG">[✕]</button></div><p data-i18n="SELECT_DONATION_PLATFORM">Select a donation platform to support ongoing development and maintenance.</p><p class="donation-author"><span data-i18n="CREATED_BY">Created by</span> <strong>Michele Granato</strong></p><button type="button" id="donateKofi" class="donation-option kofi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF5E5B" d="M2 5h15a1 1 0 0 1 1 1v5a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V6a1 1 0 0 1 1-1z"/><path fill="#FF5E5B" d="M16 7h2a3 3 0 0 1 3 3 3 3 0 0 1-3 3h-2z"/><path fill="#fff" d="M9.5 8.8c-1-1.2-2.5-.7-2.8.5-.3 1.3 1.2 2.4 2.8 3.7 1.6-1.3 3.1-2.4 2.8-3.7-.3-1.2-1.8-1.7-2.8-.5z"/></svg><span><strong>KO-FI</strong><small data-i18n="SUPPORT_VIA_KOFI">Support via Ko-fi tip / coffee</small></span><b><span data-i18n="DONATE_WITH_ARROW">DONATE</span> <span aria-hidden="true">↗</span></b></button><button type="button" id="donatePaypal" class="donation-option paypal"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#003087" d="M19.5 7.5c-.2-1.4-.9-2.5-2.1-3.3C16.2 3.4 14.5 3 12.2 3H5.6c-.4 0-.8.3-.8.7L2 21.3c0 .3.2.7.6.7h4.8l1.2-7.7h2.8c3.2 0 5.7-.7 7.1-2.2 1.3-1.4 1.7-3.3 1-4.6z"/><path fill="#0079C1" d="M20.9 9.3c-.2-1.4-.9-2.5-2.1-3.3-.6-.4-1.3-.7-2.1-.9-.5 1.7-1.6 2.9-3.4 3.7-1.1.5-2.4.7-3.9.7H7.3L6 18h4.1l.9-5.8h2.6c2.9 0 5.2-.6 6.5-2 1.2-1.3 1.5-3 .8-4.9z"/></svg><span><strong>PAYPAL</strong><small data-i18n="DONATION_VIA_PAYPAL">Direct donation via PayPal (EUR)</small></span><b><span data-i18n="DONATE_WITH_ARROW">DONATE</span> <span aria-hidden="true">↗</span></b></button><button type="button" id="donationClose" class="donation-close" data-i18n="CLOSE">CLOSE</button></div></div>
-<script src="i18n.js"></script><script src="localization.js"></script><script src="sync-ui.js"></script><script src="battery-usage.js"></script><script src="telemetry-data.js"></script><script src="gps-route.js"></script><script src="route-map.js"></script><script src="app.js"></script></body></html>
+<div id="aiModal" class="ai-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle"><div class="ai-dialog">
+  <div class="ai-head">
+    <div><h2 id="aiModalTitle"><span aria-hidden="true">//</span> <span data-i18n="AI_EVALUATION_DIALOG_TITLE">AI RIDING EVALUATION</span></h2><p id="aiContextBadge" class="ai-context-badge"></p></div>
+    <button type="button" id="aiModalX" class="ai-x-btn" aria-label="Close AI evaluation dialog" data-i18n-aria-label="CLOSE_AI_DIALOG">[✕]</button>
+  </div>
+  <div class="ai-body">
+  <div class="ai-config-grid">
+    <div class="ai-field">
+      <label for="aiProvider" data-i18n="AI_PROVIDER">AI PROVIDER</label>
+      <select id="aiProvider">
+        <option value="gemini" data-i18n="AI_PROVIDER_GEMINI">Google Gemini (Free tier)</option>
+        <option value="groq" data-i18n="AI_PROVIDER_GROQ">Groq (Free plan)</option>
+        <option value="openrouter" data-i18n="AI_PROVIDER_OPENROUTER">OpenRouter (:free tier)</option>
+        <option value="ollama" data-i18n="AI_PROVIDER_OLLAMA">Ollama (Local, offline)</option>
+        <option value="local-openai" data-i18n="AI_PROVIDER_LOCAL_OPENAI">Local AI server (Foundry Local / LM Studio)</option>
+      </select>
+    </div>
+    <div class="ai-field">
+      <label for="aiModelSelect"><span data-i18n="AI_MODEL">MODEL</span> <span id="aiModelsHint" class="ai-hint-inline"></span></label>
+      <div class="ai-inline-group">
+        <select id="aiModelSelect"></select>
+        <button type="button" id="aiRefreshModels" class="ai-sub-btn" data-i18n="AI_REFRESH_MODELS">Refresh models</button>
+      </div>
+      <input id="aiModel" class="ai-custom-model hidden" type="text" placeholder="Model ID or leave empty for automatic" data-i18n-placeholder="AI_MODEL_PLACEHOLDER">
+    </div>
+  </div>
+  <div id="aiKeyRow" class="ai-key-card" data-configured="false" data-expanded="true">
+    <div id="aiKeyBar" class="ai-key-bar" role="button" tabindex="0" aria-expanded="true" aria-controls="aiKeyDrawer">
+      <div class="ai-key-bar-left">
+        <div class="ai-key-heading">
+          <span class="ai-key-dot" aria-hidden="true"></span>
+          <span class="ai-key-title" data-i18n="AI_API_KEY">API KEY</span>
+          <span id="aiKeyStatus" class="ai-key-status missing" data-i18n="AI_KEY_MISSING">Not configured</span>
+        </div>
+        <span id="aiKeySummary" class="ai-key-summary" data-i18n="AI_KEY_MISSING_SUMMARY">Paste a free API key to use this provider</span>
+      </div>
+      <span class="ai-key-toggle" aria-hidden="true">
+        <span id="aiKeyToggleLabel" data-i18n="HIDE_DETAILS">Hide details</span>
+        <svg class="ai-key-chevron" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6l4.5 4.5 4.5-4.5"/></svg>
+      </span>
+    </div>
+    <div id="aiKeyDrawer" class="ai-key-drawer" aria-hidden="false">
+      <div class="ai-key-drawer-inner">
+        <div class="ai-inline-group">
+          <input id="aiApiKey" type="password" autocomplete="off" placeholder="Paste your free API key" data-i18n-placeholder="AI_API_KEY_PLACEHOLDER">
+          <button type="button" id="aiSaveKey" class="ai-sub-btn" data-i18n="AI_SAVE_KEY">Save key</button>
+          <button type="button" id="aiClearKey" class="ai-sub-btn" data-i18n="AI_CLEAR_KEY">Clear</button>
+          <button type="button" id="aiGetKeyLink" class="ai-link-btn"><span data-i18n="AI_GET_FREE_KEY">Get free key</span> <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="aiEndpointRow" class="ai-key-row hidden">
+    <div class="ai-field ai-grow">
+      <label for="aiEndpoint" data-i18n="AI_LOCAL_ENDPOINT">LOCAL SERVER URL</label>
+      <div class="ai-inline-group">
+        <input id="aiEndpoint" type="url" spellcheck="false" value="http://127.0.0.1:11434">
+        <button type="button" id="aiLocalGuideLink" class="ai-link-btn"><span data-i18n="AI_LOCAL_SETUP_GUIDE">Setup guide</span> <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="ai-options-row">
+    <label class="ai-gps-check"><input type="checkbox" id="aiIncludeGps" checked> <span data-i18n="AI_INCLUDE_GPS">Include GPS coordinates in CSV payload</span></label>
+    <label class="ai-gps-check"><input type="checkbox" id="aiEnrichGps" checked> <span data-i18n="AI_ENRICH_GPS">Enrich GPS with place names, elevation and road surface (Open-Meteo / OpenStreetMap)</span></label>
+    <span id="aiGpsAvailability" class="ai-hint-inline hidden" data-i18n="AI_GPS_UNAVAILABLE">No GPS coordinates in current selection</span>
+  </div>
+  <p id="aiPrivacyNotice" class="ai-privacy-notice"></p>
+  <details class="ai-preview-details"><summary data-i18n="AI_PREVIEW_PROMPT_CSV">Inspect prompt and CSV payload</summary><pre id="aiPromptPreview" class="ai-preview-code"></pre></details>
+  <div class="ai-actions">
+    <button type="button" id="aiStartBtn" class="ai-primary-btn" data-i18n="AI_RUN_EVALUATION">Run AI evaluation</button>
+    <button type="button" id="aiCancelBtn" class="ai-cancel-btn hidden" data-i18n="CANCEL">Cancel</button>
+    <button type="button" id="aiCopyPromptBtn" class="ai-sub-btn" data-i18n="AI_COPY_PROMPT_CSV">Copy prompt and CSV</button>
+    <button type="button" id="aiModalClose" class="ai-close-btn" data-i18n="CLOSE">CLOSE</button>
+  </div>
+  <div id="aiProgressBox" class="ai-progress-box hidden" role="status" aria-live="polite">
+    <div class="ai-progress-top"><span id="aiProgressLabel" class="ai-progress-label"></span><span id="aiElapsed" class="ai-elapsed"></span></div>
+    <div class="ai-progress-track"><div class="ai-progress-bar"></div></div>
+    <div class="ai-stages">
+      <span class="ai-stage" data-stage="preparing" data-i18n="AI_STAGE_PREPARING">Preparing CSV</span>
+      <span class="ai-stage" data-stage="enriching" data-i18n="AI_STAGE_ENRICHING">Enriching GPS</span>
+      <span class="ai-stage" data-stage="connecting" data-i18n="AI_STAGE_CONNECTING">Connecting</span>
+      <span class="ai-stage" data-stage="streaming" data-i18n="AI_STAGE_ANALYZING">Analyzing ride</span>
+    </div>
+  </div>
+  <div id="aiErrorBox" class="ai-error-box hidden" role="alert"></div>
+  <section id="aiResultBox" class="ai-result-box hidden" aria-live="polite">
+    <div class="ai-result-head">
+      <div><strong data-i18n="AI_EVALUATION_RESULT">Riding evaluation</strong> <span id="aiResultMeta" class="ai-hint-inline"></span></div>
+      <div class="ai-result-actions">
+        <button type="button" id="aiSaveResultBtn" class="ai-save-icon-btn hidden" aria-label="Save AI evaluation" data-i18n-aria-label="AI_SAVE_RESPONSE" title="Save AI evaluation" data-i18n-title="AI_SAVE_RESPONSE">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+        </button>
+        <button type="button" id="aiCopyResultBtn" class="ai-sub-btn" data-i18n="AI_COPY_RESPONSE">Copy response</button>
+      </div>
+    </div>
+    <p class="ai-generated-notice" data-i18n="AI_GENERATED_NOTICE">AI-generated analysis from your CSV telemetry. Verify safety and mechanical recommendations before riding.</p>
+    <div id="aiResultContent" class="ai-result-content"></div>
+  </section>
+  </div>
+</div></div>
+<div id="aiSavedModal" class="ai-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="aiSavedModalTitle"><div class="ai-dialog">
+  <div class="ai-head">
+    <div><h2 id="aiSavedModalTitle"><span aria-hidden="true">//</span> <span data-i18n="AI_SAVED_EVALUATION_TITLE">SAVED AI EVALUATION</span></h2><p id="aiSavedContextBadge" class="ai-context-badge"></p></div>
+    <button type="button" id="aiSavedModalX" class="ai-x-btn" aria-label="Close saved AI evaluation dialog" data-i18n-aria-label="CLOSE_SAVED_AI_DIALOG">[✕]</button>
+  </div>
+  <div class="ai-body">
+    <div class="ai-saved-meta-grid">
+      <div class="ai-saved-meta-item"><span data-i18n="AI_MODEL">MODEL</span><strong id="aiSavedModel"></strong></div>
+      <div class="ai-saved-meta-item"><span data-i18n="AI_PROVIDER">AI PROVIDER</span><strong id="aiSavedProvider"></strong></div>
+      <div class="ai-saved-meta-item"><span data-i18n="AI_SAVED_AT">SAVED AT</span><strong id="aiSavedAt"></strong></div>
+    </div>
+    <section class="ai-result-box">
+      <div class="ai-result-head">
+        <div><strong data-i18n="AI_EVALUATION_RESULT">Riding evaluation</strong> <span id="aiSavedElapsedMeta" class="ai-hint-inline"></span></div>
+        <button type="button" id="aiSavedCopyBtn" class="ai-sub-btn" data-i18n="AI_COPY_RESPONSE">Copy response</button>
+      </div>
+      <p class="ai-generated-notice" data-i18n="AI_GENERATED_NOTICE">AI-generated analysis from your CSV telemetry. Verify safety and mechanical recommendations before riding.</p>
+      <div id="aiSavedContent" class="ai-result-content"></div>
+    </section>
+    <div class="ai-actions">
+      <button type="button" id="aiSavedDeleteBtn" class="ai-cancel-btn" data-i18n="AI_DELETE_SAVED_EVALUATION">Delete evaluation</button>
+      <button type="button" id="aiSavedModalClose" class="ai-close-btn" data-i18n="CLOSE">CLOSE</button>
+    </div>
+  </div>
+</div></div>
+<div id="aiToast" class="ai-toast hidden" role="status" aria-live="polite"></div>
+<script src="i18n.js"></script><script src="localization.js"></script><script src="sync-ui.js"></script><script src="battery-usage.js"></script><script src="telemetry-data.js"></script><script src="gps-route.js"></script><script src="route-map.js"></script><script src="ai-payload.js"></script><script src="ai-ui.js"></script><script src="app.js"></script></body></html>

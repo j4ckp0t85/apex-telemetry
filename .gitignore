@@ -4,3 +4,7 @@ native/bin
 docs
 _INTERNALDOCS
 sync.ffs_db
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*

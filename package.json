@@ -1,6 +1,6 @@
 {
   "name": "apex-telemetry",
-  "version": "2.0.3",
+  "version": "3.0.0",
   "description": "Offline ApexDrive telemetry dashboard with read-only USB phone sync",
   "author": "Michele Granato",
   "main": "main.js",
@@ -25,8 +25,7 @@
     "electron": "44.4.1",
     "electron-builder": "26.15.3"
   },
-  "allowScripts": {
-    "electron@44.4.1": true,
+  "allowScripts": {    "electron@44.4.1": true,
     "electron-winstaller@5.4.0": true
   },
   "build": {

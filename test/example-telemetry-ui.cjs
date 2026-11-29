@@ -4,6 +4,8 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { registerExampleTelemetry } = require('../lib/example-telemetry');
+const { createMemoryEvaluationStore, registerAiEvaluationStore } = require('../lib/ai-evaluation-store');
+registerAiEvaluationStore(ipcMain, { store: createMemoryEvaluationStore() });
 const root = path.join(__dirname, '..');
 const profile = path.join(root, 'release', 'qa', 'example-profile');
 const settingsFile = path.join(profile, 'settings.json');

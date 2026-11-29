@@ -60,7 +60,8 @@
     // Formatting fragments are inserted by templates, never emitted as backend diagnostics.
     const templateFragments = new Set(['BATTERY_INCLUDED_SESSIONS', 'BATTERY_CHARGE_INCREASE_EXCLUSION',
       'BATTERY_INVALID_READINGS_EXCLUSION', 'BATTERY_CHARGE_VALUE', 'BATTERY_RANGE_VALUE', 'PHONE_FILE_TRANSFER_MODE',
-      'DURATION_HOURS_MINUTES', 'DURATION_HOURS_MINUTES_SECONDS']);
+      'DURATION_HOURS_MINUTES', 'DURATION_HOURS_MINUTES_SECONDS',
+      'AI_ELAPSED_SECONDS', 'AI_ELAPSED_MINUTES_SECONDS', 'AI_ELAPSED_DAYS_HOURS_MINUTES_SECONDS']);
     const sources = Object.entries(english).filter(([key]) => !templateFragments.has(key)).map(([key, entry]) =>
       ({ key, source: typeof entry === 'string' ? entry : entry?.other }))
       .filter(({ source }) => typeof source === 'string');
@@ -89,7 +90,7 @@
       document.documentElement.lang = language;
       document.documentElement.dir = direction;
       container.querySelectorAll('[data-i18n]').forEach(element => { element.textContent = t(element.dataset.i18n); });
-      for (const attribute of ['aria-label', 'title']) {
+      for (const attribute of ['aria-label', 'title', 'placeholder']) {
         container.querySelectorAll('[data-i18n-' + attribute + ']').forEach(element => {
           element.setAttribute(attribute, t(element.getAttribute('data-i18n-' + attribute)));
         });

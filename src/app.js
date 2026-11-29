@@ -8,6 +8,9 @@ let personalFilterMode = 'all';
 let telemetryFolder = null;
 let overviewSubtitle = i18n.t("SELECT_FOLDER_TO_START_ANALYSIS");
 let currentPage = 'overview';
+let activeDashboardSessions = [];
+let activeDashboardMode = 'all';
+window.getAiEvaluationContext = () => ({ sessions: activeDashboardSessions, mode: activeDashboardMode });
 
 function showPage(page) {
   const importing = page === 'import';
@@ -133,6 +136,9 @@ function sessionDistance(session) {
 function renderDashboard(sessions) {
   const viewingExample = $('#filterMode').value === 'example';
   const singleSession = viewingExample || $('#filterMode').value === 'session';
+  activeDashboardSessions = sessions;
+  activeDashboardMode = $('#filterMode').value || 'all';
+  window.refreshAiEvaluationTrigger?.();
   $('#exampleNotice').classList.toggle('hidden', !viewingExample);
   $('#fileCount').textContent = viewingExample ? '' : i18n.t('FILE_COUNT', { count: telemetrySessions.length });
   $('#sourceText').title = viewingExample ? exampleSession.name : telemetryFolder || '';
@@ -262,6 +268,8 @@ function configureFilters(preserveRange = false) {
 }
 
 function showEmptyDashboard() {
+  activeDashboardSessions = [];
+  window.refreshAiEvaluationTrigger?.();
   chartResizeObserver.disconnect(); chartLayouts.clear(); chartViews = [];
   selectedRows.clear(); focusSample(null); routeMap?.setSessions([], [], false);
   $('#dashboard').classList.add('hidden'); $('#filters').classList.add('hidden');
@@ -357,6 +365,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   overviewSubtitle = i18n.t('SELECT_FOLDER_TO_START_ANALYSIS');
   routeMap = new RouteMap(focusSample);
   window.setupPhoneSync(loadFolder);
+  window.setupAiEvaluation?.();
   $('#chooseBtn').addEventListener('click', chooseFolder);
   $('#showExample').addEventListener('change', event => setExampleEnabled(event.target.checked));
   $('#tryExample').addEventListener('click', () => setExampleEnabled(true));

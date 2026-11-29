@@ -21,5 +21,20 @@ contextBridge.exposeInMainWorld('telemetryAPI', {
     const listener = (_, progress) => callback(progress);
     ipcRenderer.on('sync-progress', listener);
     return () => ipcRenderer.removeListener('sync-progress', listener);
+  },
+  aiGetConfig: () => ipcRenderer.invoke('ai-get-config'),
+  aiSaveConfig: config => ipcRenderer.invoke('ai-save-config', config),
+  aiSaveKey: payload => ipcRenderer.invoke('ai-save-key', payload),
+  aiClearKey: payload => ipcRenderer.invoke('ai-clear-key', payload),
+  aiListModels: payload => ipcRenderer.invoke('ai-list-models', payload),
+  aiEvaluate: payload => ipcRenderer.invoke('ai-evaluate', payload),
+  aiCancel: () => ipcRenderer.invoke('ai-cancel'),
+  aiSaveEvaluation: payload => ipcRenderer.invoke('ai-save-evaluation', payload),
+  aiGetEvaluation: sessionKey => ipcRenderer.invoke('ai-get-evaluation', sessionKey),
+  aiDeleteEvaluation: sessionKey => ipcRenderer.invoke('ai-delete-evaluation', sessionKey),
+  onAiProgress: callback => {
+    const listener = (_, progress) => callback(progress);
+    ipcRenderer.on('ai-progress', listener);
+    return () => ipcRenderer.removeListener('ai-progress', listener);
   }
 });

@@ -4,6 +4,8 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.join(__dirname, '..');
+const { createMemoryEvaluationStore, registerAiEvaluationStore } = require('../lib/ai-evaluation-store');
+registerAiEvaluationStore(ipcMain, { store: createMemoryEvaluationStore() });
 ipcMain.handle('get-example-enabled', () => false);
 ipcMain.handle('localization', () => ({ locale: 'en', dictionary: require('../src/locales/en.json'), english: require('../src/locales/en.json') }));
 ipcMain.handle('app-info', () => ({ version: require('../package.json').version }));

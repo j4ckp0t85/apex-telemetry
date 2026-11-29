@@ -20,3 +20,7 @@ Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright
 Standard raster tiles use `https://tile.openstreetmap.org/{z}/{x}/{y}.png`. They require no API key or account, but usage must comply with the [OSMF tile policy](https://operations.osmfoundation.org/policies/tiles/). This shared service has no availability guarantee. The app loads only viewed tiles, uses Chromium's HTTP cache, identifies itself as ApexTelemetry, and does not implement tile prefetch or offline downloads. Automated UI tests intercept all tile requests and use local fixture images.
 
 The map background can be disabled without disabling the local route overlay. See [PRIVACY.md](PRIVACY.md) for network disclosures.
+
+## Open-Meteo Elevation & Copernicus DEM
+
+Optional GPS elevation enrichment in **Evaluate my riding with AI** queries the non-commercial [Open-Meteo Elevation API](https://open-meteo.com/en/docs/elevation-api) backed by Copernicus DEM data (CC BY 4.0). Optional place names and road surface classifications query [OpenStreetMap](https://www.openstreetmap.org/copyright) Nominatim and Overpass APIs under the Open Database License (ODbL). Both lookups can be disabled in the AI evaluation dialog.

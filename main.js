@@ -8,6 +8,8 @@ const { resolveWindowState, trackWindowState } = require('./lib/window-state');
 const { configureMapNetwork } = require('./lib/map-network');
 const { systemLocalization, create: createLocalization } = require('./lib/localization');
 const { registerExampleTelemetry } = require('./lib/example-telemetry');
+const { registerAiEvaluation, ALLOWED_EXTERNAL_AI_URLS } = require('./lib/ai-evaluation');
+const { registerAiEvaluationStore } = require('./lib/ai-evaluation-store');
 let syncAbort = null;
 
 function settingsPath() { return path.join(app.getPath('userData'), 'settings.json'); }
@@ -40,6 +42,10 @@ function updateSettings(values) {
 }
 
 registerExampleTelemetry(ipcMain, { root: __dirname, readSettings, updateSettings });
+const aiService = registerAiEvaluation(ipcMain, { readSettings, updateSettings, version: app.getVersion() });
+const aiEvaluationStore = registerAiEvaluationStore(ipcMain, {
+  dbPath: path.join(app.getPath('userData'), 'ai-evaluations.sqlite')
+});
 
 let mainWindow;
 let windowTracker = null;
@@ -91,6 +97,7 @@ async function createWindow() {
   win.loadFile(path.join(__dirname, 'src', 'index_en.html'));
   win.on('closed', () => {
     syncAbort?.abort();
+    aiService.cancel();
     windowTracker?.destroy();
     windowTracker = null;
     mainWindow = null;
@@ -157,7 +164,8 @@ ipcMain.handle('sync-start', async (event, deviceId) => {
 ipcMain.handle('open-external', async (_, url) => {
   const allowed = new Set([
     'https://ko-fi.com/j4ckp0t85',
-    'https://www.paypal.com/donate/?business=ZDARGHTS7LUDA&no_recurring=1&currency_code=EUR'
+    'https://www.paypal.com/donate/?business=ZDARGHTS7LUDA&no_recurring=1&currency_code=EUR',
+    ...ALLOWED_EXTERNAL_AI_URLS
   ]);
   if (!allowed.has(url)) throw new Error('External URL is not allowed.');
   await shell.openExternal(url);
@@ -183,4 +191,5 @@ ipcMain.handle('read-telemetry-folder', async (_, folder) => {
 });
 
 app.whenReady().then(() => { createWindow(); app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); }); });
+app.on('will-quit', () => { aiEvaluationStore?.close?.(); });
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
