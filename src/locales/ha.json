@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "Ana buƙatar bayanin samfurin AI don ajiye kimantawa.",
   "AI_SAVE_EMPTY_RESPONSE": "Gudanar da kimantawar AI kafin ajiyewa.",
   "AI_DELETE_SAVED_EVALUATION": "Goge kimantawa",
-  "AI_EVALUATION_DELETED_TOAST": "An goge kimantawar AI da aka ajiye."
+  "AI_EVALUATION_DELETED_TOAST": "An goge kimantawar AI da aka ajiye.",
+  "EXTENDED_TELEMETRY": "FAƊAƊAƊƊIYAR TELEMETRY",
+  "CONTROLLER_HARDWARE_METRICS": "Ma'aunan kayan aikin na'urar sarrafawa",
+  "ELECTRICAL_PROFILE": "Bayanan wutar lantarki",
+  "DRIVETRAIN_LOAD": "Tuƙi da ƙarfin juyi",
+  "CONTROLLER_ENERGY": "Makamashin na'urar sarrafawa",
+  "OSF_MODE_AND_FLAGS": "Yanayin OSF da alamomi",
+  "HARDWARE_PROVENANCE_COVERAGE": "Samfurori {hw} cikin {total} na kayan aiki",
+  "ELECTRICAL_PROFILE_SUMMARY": "Mafi ƙanƙanta {minV} V · Matsakaici {avgV} V · Matsakaici {avgA} A (kololuwa {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (kololuwa {peakDuty}%) · ERPS {avgErps} (kololuwa {peakErps}) · Juyi {avgTorque} (kololuwa {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "Zama {whSession} Wh · Jimilla {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "Saurin feda {avgCadence} rpm (kololuwa {peakCadence}) · Mahayi {avgRider} W (kololuwa {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "Samfur {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Juyi {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "Kai sigina kan jadawali, sandar taimako ko wurin hanya don duba PWM, ERPS, juyi da alamomi."
 }

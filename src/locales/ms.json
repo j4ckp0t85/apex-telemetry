@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "Maklumat model AI diperlukan untuk menyimpan penilaian.",
   "AI_SAVE_EMPTY_RESPONSE": "Jalankan penilaian AI sebelum menyimpan.",
   "AI_DELETE_SAVED_EVALUATION": "Padam penilaian",
-  "AI_EVALUATION_DELETED_TOAST": "Penilaian AI disimpan telah dipadamkan."
+  "AI_EVALUATION_DELETED_TOAST": "Penilaian AI disimpan telah dipadamkan.",
+  "EXTENDED_TELEMETRY": "TELEMETRI LANJUTAN",
+  "CONTROLLER_HARDWARE_METRICS": "Metrik perkakasan pengawal",
+  "ELECTRICAL_PROFILE": "Profil elektrik",
+  "DRIVETRAIN_LOAD": "Pacuan dan tork",
+  "CONTROLLER_ENERGY": "Tenaga pengawal",
+  "OSF_MODE_AND_FLAGS": "Mod OSF dan bendera",
+  "HARDWARE_PROVENANCE_COVERAGE": "{hw} daripada {total} sampel perkakasan",
+  "ELECTRICAL_PROFILE_SUMMARY": "Min {minV} V · Purata {avgV} V · Purata {avgA} A (puncak {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (puncak {peakDuty}%) · ERPS {avgErps} (puncak {peakErps}) · Tork {avgTorque} (puncak {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "Sesi {whSession} Wh · Terkumpul {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "Kadens {avgCadence} rpm (puncak {peakCadence}) · Penunggang {avgRider} W (puncak {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "Sampel {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Tork {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "Halakan kursor pada carta, bar bantuan atau titik laluan untuk menyemak PWM, ERPS, tork dan bendera."
 }

@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "جائزہ محفوظ کرنے کے لیے AI ماڈل کی معلومات درکار ہیں۔",
   "AI_SAVE_EMPTY_RESPONSE": "محفوظ کرنے سے پہلے AI جائزہ چلائیں۔",
   "AI_DELETE_SAVED_EVALUATION": "جائزہ حذف کریں",
-  "AI_EVALUATION_DELETED_TOAST": "محفوظ شدہ AI جائزہ حذف کر دیا گیا۔"
+  "AI_EVALUATION_DELETED_TOAST": "محفوظ شدہ AI جائزہ حذف کر دیا گیا۔",
+  "EXTENDED_TELEMETRY": "توسیع شدہ ٹیلی میٹری",
+  "CONTROLLER_HARDWARE_METRICS": "کنٹرولر ہارڈ ویئر پیمائش",
+  "ELECTRICAL_PROFILE": "برقی پروفائل",
+  "DRIVETRAIN_LOAD": "ڈرائیو ٹرین اور ٹارک",
+  "CONTROLLER_ENERGY": "کنٹرولر توانائی",
+  "OSF_MODE_AND_FLAGS": "OSF موڈ اور فلیگز",
+  "HARDWARE_PROVENANCE_COVERAGE": "{total} میں سے {hw} ہارڈ ویئر نمونے",
+  "ELECTRICAL_PROFILE_SUMMARY": "کم از کم {minV} V · اوسط {avgV} V · اوسط {avgA} A (زیادہ سے زیادہ {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (زیادہ سے زیادہ {peakDuty}%) · ERPS {avgErps} (زیادہ سے زیادہ {peakErps}) · ٹارک {avgTorque} (زیادہ سے زیادہ {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "سیشن {whSession} Wh · مجموعی {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "کیڈینس {avgCadence} rpm (زیادہ سے زیادہ {peakCadence}) · رائیڈر {avgRider} W (زیادہ سے زیادہ {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "نمونہ {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · ٹارک {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "PWM، ERPS، ٹارک اور فلیگز دیکھنے کے لیے چارٹ، اسسٹ بار یا روٹ پوائنٹ پر ہوور کریں۔"
 }

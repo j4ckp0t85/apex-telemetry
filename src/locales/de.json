@@ -356,5 +356,18 @@
   "AI_SAVE_MODEL_REQUIRED": "Zum Speichern der Bewertung ist eine KI-Modellangabe erforderlich.",
   "AI_SAVE_EMPTY_RESPONSE": "Führe vor dem Speichern eine KI-Bewertung aus.",
   "AI_DELETE_SAVED_EVALUATION": "Bewertung löschen",
-  "AI_EVALUATION_DELETED_TOAST": "Gespeicherte KI-Bewertung gelöscht."
+  "AI_EVALUATION_DELETED_TOAST": "Gespeicherte KI-Bewertung gelöscht.",
+  "EXTENDED_TELEMETRY": "ERWEITERTE TELEMETRIE",
+  "CONTROLLER_HARDWARE_METRICS": "Controller-Hardwaremesswerte",
+  "ELECTRICAL_PROFILE": "Elektrisches Profil",
+  "DRIVETRAIN_LOAD": "Antrieb und Drehmoment",
+  "CONTROLLER_ENERGY": "Controller-Energie",
+  "OSF_MODE_AND_FLAGS": "OSF-Modus und Flags",
+  "HARDWARE_PROVENANCE_COVERAGE": "{hw} von {total} Hardware-Messpunkten",
+  "ELECTRICAL_PROFILE_SUMMARY": "Min {minV} V · Schnitt {avgV} V · Schnitt {avgA} A (Spitze {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (Spitze {peakDuty}%) · ERPS {avgErps} (Spitze {peakErps}) · Drehmoment {avgTorque} (Spitze {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "Fahrt {whSession} Wh · Gesamt {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "Trittfrequenz {avgCadence} rpm (Spitze {peakCadence}) · Fahrer {avgRider} W (Spitze {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "Messpunkt {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Drehmoment {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "Fahre mit dem Mauszeiger über ein Diagramm, einen Unterstützungsbalken oder die Strecke, um PWM, ERPS, Drehmoment und Flags zu prüfen."
 }

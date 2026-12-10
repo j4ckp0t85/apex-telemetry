@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "மதிப்பீட்டை சேமிக்க AI மாதிரி தகவல் தேவை.",
   "AI_SAVE_EMPTY_RESPONSE": "சேமிப்பதற்கு முன் AI மதிப்பீட்டை இயக்கவும்.",
   "AI_DELETE_SAVED_EVALUATION": "மதிப்பீட்டை நீக்கு",
-  "AI_EVALUATION_DELETED_TOAST": "சேமித்த AI மதிப்பீடு நீக்கப்பட்டது."
+  "AI_EVALUATION_DELETED_TOAST": "சேமித்த AI மதிப்பீடு நீக்கப்பட்டது.",
+  "EXTENDED_TELEMETRY": "விரிவாக்கப்பட்ட டெலிமெட்ரி",
+  "CONTROLLER_HARDWARE_METRICS": "கட்டுப்படுத்தி வன்பொருள் அளவீடுகள்",
+  "ELECTRICAL_PROFILE": "மின்சார சுயவிவரம்",
+  "DRIVETRAIN_LOAD": "இயக்க அமைப்பு மற்றும் முறுக்குவிசை",
+  "CONTROLLER_ENERGY": "கட்டுப்படுத்தி ஆற்றல்",
+  "OSF_MODE_AND_FLAGS": "OSF பயன்முறை மற்றும் கொடிகள்",
+  "HARDWARE_PROVENANCE_COVERAGE": "{total} இல் {hw} வன்பொருள் மாதிரிகள்",
+  "ELECTRICAL_PROFILE_SUMMARY": "குறைந்தபட்சம் {minV} V · சராசரி {avgV} V · சராசரி {avgA} A (உச்சம் {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (உச்சம் {peakDuty}%) · ERPS {avgErps} (உச்சம் {peakErps}) · முறுக்கு {avgTorque} (உச்சம் {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "அமர்வு {whSession} Wh · மொத்தம் {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "மிதிவேகம் {avgCadence} rpm (உச்சம் {peakCadence}) · ஓட்டுநர் {avgRider} W (உச்சம் {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "மாதிரி {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · முறுக்கு {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "PWM, ERPS, முறுக்கு மற்றும் கொடிகளைப் பார்க்க விளக்கப்படம், உதவிப் பட்டை அல்லது பாதைப் புள்ளியில் சுட்டியை வைக்கவும்."
 }

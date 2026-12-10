@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "برای ذخیره ارزیابی، اطلاعات مدل هوش مصنوعی الزامی است.",
   "AI_SAVE_EMPTY_RESPONSE": "پیش از ذخیره، یک ارزیابی هوش مصنوعی اجرا کنید.",
   "AI_DELETE_SAVED_EVALUATION": "حذف ارزیابی",
-  "AI_EVALUATION_DELETED_TOAST": "ارزیابی ذخیره‌شده هوش مصنوعی حذف شد."
+  "AI_EVALUATION_DELETED_TOAST": "ارزیابی ذخیره‌شده هوش مصنوعی حذف شد.",
+  "EXTENDED_TELEMETRY": "تله‌متری گسترده",
+  "CONTROLLER_HARDWARE_METRICS": "معیارهای سخت‌افزاری کنترلر",
+  "ELECTRICAL_PROFILE": "نمایه الکتریکی",
+  "DRIVETRAIN_LOAD": "انتقال قدرت و گشتاور",
+  "CONTROLLER_ENERGY": "انرژی کنترلر",
+  "OSF_MODE_AND_FLAGS": "حالت OSF و پرچم‌ها",
+  "HARDWARE_PROVENANCE_COVERAGE": "{hw} از {total} نمونه سخت‌افزاری",
+  "ELECTRICAL_PROFILE_SUMMARY": "کمینه {minV} V · میانگین {avgV} V · میانگین {avgA} A (بیشینه {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (بیشینه {peakDuty}%) · ERPS {avgErps} (بیشینه {peakErps}) · گشتاور {avgTorque} (بیشینه {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "جلسه {whSession} Wh · تجمعی {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "ریتم رکاب {avgCadence} rpm (بیشینه {peakCadence}) · دوچرخه‌سوار {avgRider} W (بیشینه {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "نمونه {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · گشتاور {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "برای بررسی PWM، ERPS، گشتاور و پرچم‌ها، نشانگر را روی نمودار، نوار کمک یا نقطه مسیر ببرید."
 }

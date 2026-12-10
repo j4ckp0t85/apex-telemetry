@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "儲存評估需要提供 AI 模型資訊。",
   "AI_SAVE_EMPTY_RESPONSE": "儲存前請先執行 AI 評估。",
   "AI_DELETE_SAVED_EVALUATION": "刪除評估",
-  "AI_EVALUATION_DELETED_TOAST": "已刪除儲存的 AI 評估。"
+  "AI_EVALUATION_DELETED_TOAST": "已刪除儲存的 AI 評估。",
+  "EXTENDED_TELEMETRY": "擴展遙測",
+  "CONTROLLER_HARDWARE_METRICS": "控制器硬體指標",
+  "ELECTRICAL_PROFILE": "電氣參數概況",
+  "DRIVETRAIN_LOAD": "傳動與扭力",
+  "CONTROLLER_ENERGY": "控制器能耗",
+  "OSF_MODE_AND_FLAGS": "OSF 模式與狀態旗標",
+  "HARDWARE_PROVENANCE_COVERAGE": "{hw} / {total} 筆硬體取樣",
+  "ELECTRICAL_PROFILE_SUMMARY": "最低 {minV} V · 平均 {avgV} V · 平均 {avgA} A (峰值 {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (峰值 {peakDuty}%) · ERPS {avgErps} (峰值 {peakErps}) · 扭力 {avgTorque} (峰值 {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "本次 {whSession} Wh · 累計 {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "踏頻 {avgCadence} rpm (峰值 {peakCadence}) · 騎乘者 {avgRider} W (峰值 {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "取樣 {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · 扭力 {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "將游標停留在圖表、助力條或路線點上，以檢視控制器 PWM、ERPS、扭力與旗標。"
 }

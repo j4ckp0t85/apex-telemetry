@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "মূল্যায়ন সংরক্ষণের জন্য AI মডেলের তথ্য প্রয়োজন।",
   "AI_SAVE_EMPTY_RESPONSE": "সংরক্ষণের আগে একটি AI মূল্যায়ন চালান।",
   "AI_DELETE_SAVED_EVALUATION": "মূল্যায়ন মুছুন",
-  "AI_EVALUATION_DELETED_TOAST": "সংরক্ষিত AI মূল্যায়ন মুছে ফেলা হয়েছে।"
+  "AI_EVALUATION_DELETED_TOAST": "সংরক্ষিত AI মূল্যায়ন মুছে ফেলা হয়েছে।",
+  "EXTENDED_TELEMETRY": "সম্প্রসারিত টেলিমেট্রি",
+  "CONTROLLER_HARDWARE_METRICS": "কন্ট্রোলার হার্ডওয়্যার মেট্রিক্স",
+  "ELECTRICAL_PROFILE": "বৈদ্যুতিক প্রোফাইল",
+  "DRIVETRAIN_LOAD": "ড্রাইভট্রেন ও টর্ক",
+  "CONTROLLER_ENERGY": "কন্ট্রোলার শক্তি",
+  "OSF_MODE_AND_FLAGS": "OSF মোড ও ফ্ল্যাগ",
+  "HARDWARE_PROVENANCE_COVERAGE": "{total}টির মধ্যে {hw}টি হার্ডওয়্যার নমুনা",
+  "ELECTRICAL_PROFILE_SUMMARY": "সর্বনিম্ন {minV} V · গড় {avgV} V · গড় {avgA} A (সর্বোচ্চ {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (সর্বোচ্চ {peakDuty}%) · ERPS {avgErps} (সর্বোচ্চ {peakErps}) · টর্ক {avgTorque} (সর্বোচ্চ {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "সেশন {whSession} Wh · মোট {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "ক্যাডেন্স {avgCadence} rpm (সর্বোচ্চ {peakCadence}) · রাইডার {avgRider} W (সর্বোচ্চ {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "নমুনা {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · টর্ক {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "কন্ট্রোলার ডিউটি, ERPS, টর্ক এবং ফ্ল্যাগ দেখতে চার্ট, অ্যাসিস্ট বার বা রুট পয়েন্টে মাউস রাখুন।"
 }

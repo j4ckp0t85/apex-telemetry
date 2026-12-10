@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "Cần thông tin mô hình AI để lưu đánh giá.",
   "AI_SAVE_EMPTY_RESPONSE": "Hãy chạy đánh giá AI trước khi lưu.",
   "AI_DELETE_SAVED_EVALUATION": "Xóa đánh giá",
-  "AI_EVALUATION_DELETED_TOAST": "Đã xóa đánh giá AI đã lưu."
+  "AI_EVALUATION_DELETED_TOAST": "Đã xóa đánh giá AI đã lưu.",
+  "EXTENDED_TELEMETRY": "ĐO TỪ XA MỞ RỘNG",
+  "CONTROLLER_HARDWARE_METRICS": "Chỉ số phần cứng bộ điều khiển",
+  "ELECTRICAL_PROFILE": "Thông số điện",
+  "DRIVETRAIN_LOAD": "Truyền động và mô-men",
+  "CONTROLLER_ENERGY": "Năng lượng bộ điều khiển",
+  "OSF_MODE_AND_FLAGS": "Chế độ OSF và cờ trạng thái",
+  "HARDWARE_PROVENANCE_COVERAGE": "{hw} / {total} mẫu phần cứng",
+  "ELECTRICAL_PROFILE_SUMMARY": "Tối thiểu {minV} V · TB {avgV} V · TB {avgA} A (đỉnh {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (đỉnh {peakDuty}%) · ERPS {avgErps} (đỉnh {peakErps}) · Mô-men {avgTorque} (đỉnh {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "Phiên {whSession} Wh · Tích lũy {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "Nhịp đạp {avgCadence} rpm (đỉnh {peakCadence}) · Người đạp {avgRider} W (đỉnh {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "Mẫu {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Mô-men {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "Di chuột qua biểu đồ, thanh trợ lực hoặc điểm lộ trình để xem PWM, ERPS, mô-men và cờ."
 }

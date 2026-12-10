@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "Kinakailangan ang impormasyon ng modelo ng AI upang mai-save ang pagsusuri.",
   "AI_SAVE_EMPTY_RESPONSE": "Magpatakbo muna ng pagsusuri ng AI bago mag-save.",
   "AI_DELETE_SAVED_EVALUATION": "Tanggalin ang pagsusuri",
-  "AI_EVALUATION_DELETED_TOAST": "Tinanggal ang naka-save na pagsusuri ng AI."
+  "AI_EVALUATION_DELETED_TOAST": "Tinanggal ang naka-save na pagsusuri ng AI.",
+  "EXTENDED_TELEMETRY": "PINALAWAK NA TELEMETRY",
+  "CONTROLLER_HARDWARE_METRICS": "Mga sukatan ng hardware ng controller",
+  "ELECTRICAL_PROFILE": "Profile ng kuryente",
+  "DRIVETRAIN_LOAD": "Drivetrain at torque",
+  "CONTROLLER_ENERGY": "Enerhiya ng controller",
+  "OSF_MODE_AND_FLAGS": "Mode ng OSF at mga flag",
+  "HARDWARE_PROVENANCE_COVERAGE": "{hw} sa {total} na sample ng hardware",
+  "ELECTRICAL_PROFILE_SUMMARY": "Min {minV} V · Avg {avgV} V · Avg {avgA} A (peak {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (peak {peakDuty}%) · ERPS {avgErps} (peak {peakErps}) · Torque {avgTorque} (peak {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "Session {whSession} Wh · Kabuuan {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "Cadence {avgCadence} rpm (peak {peakCadence}) · Rider {avgRider} W (peak {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "Sample {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Torque {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "Itutok ang cursor sa chart, assist bar o punto sa ruta upang suriin ang PWM, ERPS, torque at mga flag."
 }

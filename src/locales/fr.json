@@ -356,5 +356,18 @@
   "AI_SAVE_MODEL_REQUIRED": "Le nom du modèle IA est requis pour enregistrer l’évaluation.",
   "AI_SAVE_EMPTY_RESPONSE": "Exécutez une évaluation IA avant d’enregistrer.",
   "AI_DELETE_SAVED_EVALUATION": "Supprimer l’évaluation",
-  "AI_EVALUATION_DELETED_TOAST": "Évaluation IA enregistrée supprimée."
+  "AI_EVALUATION_DELETED_TOAST": "Évaluation IA enregistrée supprimée.",
+  "EXTENDED_TELEMETRY": "TÉLÉMÉTRIE ÉTENDUE",
+  "CONTROLLER_HARDWARE_METRICS": "Mesures matérielles du contrôleur",
+  "ELECTRICAL_PROFILE": "Profil électrique",
+  "DRIVETRAIN_LOAD": "Transmission et couple",
+  "CONTROLLER_ENERGY": "Énergie du contrôleur",
+  "OSF_MODE_AND_FLAGS": "Mode OSF et indicateurs",
+  "HARDWARE_PROVENANCE_COVERAGE": "{hw} sur {total} échantillons matériels",
+  "ELECTRICAL_PROFILE_SUMMARY": "Min {minV} V · Moy {avgV} V · Moy {avgA} A (pic {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (pic {peakDuty}%) · ERPS {avgErps} (pic {peakErps}) · Couple {avgTorque} (pic {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "Session {whSession} Wh · Cumulé {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "Cadence {avgCadence} rpm (pic {peakCadence}) · Cycliste {avgRider} W (pic {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "Échantillon {index} : {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Couple {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "Survolez un graphique, une barre d'assistance ou un point du parcours pour inspecter PWM, ERPS, couple et indicateurs."
 }

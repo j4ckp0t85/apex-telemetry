@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "Informasi model AI diperlukan untuk menyimpan evaluasi.",
   "AI_SAVE_EMPTY_RESPONSE": "Jalankan evaluasi AI terlebih dahulu sebelum menyimpan.",
   "AI_DELETE_SAVED_EVALUATION": "Hapus evaluasi",
-  "AI_EVALUATION_DELETED_TOAST": "Evaluasi AI tersimpan dihapus."
+  "AI_EVALUATION_DELETED_TOAST": "Evaluasi AI tersimpan dihapus.",
+  "EXTENDED_TELEMETRY": "TELEMETRI DIPERLUAS",
+  "CONTROLLER_HARDWARE_METRICS": "Metrik perangkat keras pengendali",
+  "ELECTRICAL_PROFILE": "Profil kelistrikan",
+  "DRIVETRAIN_LOAD": "Penggerak dan torsi",
+  "CONTROLLER_ENERGY": "Energi pengendali",
+  "OSF_MODE_AND_FLAGS": "Mode OSF dan penanda",
+  "HARDWARE_PROVENANCE_COVERAGE": "{hw} dari {total} sampel perangkat keras",
+  "ELECTRICAL_PROFILE_SUMMARY": "Min {minV} V · Rata2 {avgV} V · Rata2 {avgA} A (puncak {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (puncak {peakDuty}%) · ERPS {avgErps} (puncak {peakErps}) · Torsi {avgTorque} (puncak {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "Sesi {whSession} Wh · Kumulatif {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "Kadens {avgCadence} rpm (puncak {peakCadence}) · Pengendara {avgRider} W (puncak {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "Sampel {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Torsi {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "Arahkan kursor ke grafik, bilah bantuan, atau titik rute untuk melihat PWM, ERPS, torsi, dan penanda."
 }

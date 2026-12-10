@@ -335,5 +335,18 @@
   "AI_SAVE_INVALID_PAYLOAD": "Provide a valid AI evaluation payload to save.",
   "AI_SAVE_SINGLE_SESSION_REQUIRED": "Select a valid single session before saving its evaluation.",
   "AI_SAVE_MODEL_REQUIRED": "AI model information is required to save the evaluation.",
-  "AI_SAVE_EMPTY_RESPONSE": "Run an AI evaluation before saving."
+  "AI_SAVE_EMPTY_RESPONSE": "Run an AI evaluation before saving.",
+  "EXTENDED_TELEMETRY": "EXTENDED TELEMETRY",
+  "CONTROLLER_HARDWARE_METRICS": "Controller hardware metrics",
+  "ELECTRICAL_PROFILE": "Electrical profile",
+  "DRIVETRAIN_LOAD": "Drivetrain and torque",
+  "CONTROLLER_ENERGY": "Controller energy",
+  "OSF_MODE_AND_FLAGS": "OSF mode and flags",
+  "HARDWARE_PROVENANCE_COVERAGE": "{hw} of {total} hardware samples",
+  "ELECTRICAL_PROFILE_SUMMARY": "Min {minV} V · Avg {avgV} V · Avg {avgA} A (peak {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (peak {peakDuty}%) · ERPS {avgErps} (peak {peakErps}) · Torque {avgTorque} (peak {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "Session {whSession} Wh · Cumulative {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "Cadence {avgCadence} rpm (peak {peakCadence}) · Rider {avgRider} W (peak {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "Sample {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Torque {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "Hover a chart, assist bar or route sample to inspect controller duty, ERPS, torque and flags."
 }

@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "Değerlendirmeyi kaydetmek için yapay zeka modeli bilgisi gerekir.",
   "AI_SAVE_EMPTY_RESPONSE": "Kaydetmeden önce bir yapay zeka değerlendirmesi çalıştırın.",
   "AI_DELETE_SAVED_EVALUATION": "Değerlendirmeyi sil",
-  "AI_EVALUATION_DELETED_TOAST": "Kayıtlı yapay zeka değerlendirmesi silindi."
+  "AI_EVALUATION_DELETED_TOAST": "Kayıtlı yapay zeka değerlendirmesi silindi.",
+  "EXTENDED_TELEMETRY": "GENİŞLETİLMİŞ TELEMETRİ",
+  "CONTROLLER_HARDWARE_METRICS": "Denetleyici donanım metrikleri",
+  "ELECTRICAL_PROFILE": "Elektriksel profil",
+  "DRIVETRAIN_LOAD": "Aktarma ve tork",
+  "CONTROLLER_ENERGY": "Denetleyici enerjisi",
+  "OSF_MODE_AND_FLAGS": "OSF modu ve bayraklar",
+  "HARDWARE_PROVENANCE_COVERAGE": "{total} örnekten {hw} donanım örneği",
+  "ELECTRICAL_PROFILE_SUMMARY": "Min {minV} V · Ort {avgV} V · Ort {avgA} A (tepe {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (tepe {peakDuty}%) · ERPS {avgErps} (tepe {peakErps}) · Tork {avgTorque} (tepe {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "Oturum {whSession} Wh · Toplam {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "Kadans {avgCadence} rpm (tepe {peakCadence}) · Sürücü {avgRider} W (tepe {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "Örnek {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Tork {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "PWM, ERPS, tork ve bayrakları incelemek için bir grafik, destek çubuğu veya rota noktasının üzerine gelin."
 }

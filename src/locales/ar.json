@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "معلومات نموذج الذكاء الاصطناعي مطلوبة لحفظ التقييم.",
   "AI_SAVE_EMPTY_RESPONSE": "شغّل تقييم الذكاء الاصطناعي قبل الحفظ.",
   "AI_DELETE_SAVED_EVALUATION": "حذف التقييم",
-  "AI_EVALUATION_DELETED_TOAST": "تم حذف تقييم AI المحفوظ."
+  "AI_EVALUATION_DELETED_TOAST": "تم حذف تقييم AI المحفوظ.",
+  "EXTENDED_TELEMETRY": "القياس عن بعد الموسع",
+  "CONTROLLER_HARDWARE_METRICS": "قياسات عتاد وحدة التحكم",
+  "ELECTRICAL_PROFILE": "الملف الكهربائي",
+  "DRIVETRAIN_LOAD": "ناقل الحركة والعزم",
+  "CONTROLLER_ENERGY": "طاقة وحدة التحكم",
+  "OSF_MODE_AND_FLAGS": "وضع OSF والأعلام",
+  "HARDWARE_PROVENANCE_COVERAGE": "{hw} من أصل {total} عينة عتاد",
+  "ELECTRICAL_PROFILE_SUMMARY": "الأدنى {minV} V · المتوسط {avgV} V · المتوسط {avgA} A (الذروة {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (الذروة {peakDuty}%) · ERPS {avgErps} (الذروة {peakErps}) · العزم {avgTorque} (الذروة {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "الجلسة {whSession} Wh · التراكمي {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "الإيقاع {avgCadence} rpm (الذروة {peakCadence}) · الراكب {avgRider} W (الذروة {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "العينة {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · العزم {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "مرر المؤشر فوق مخطط أو شريط المساعدة أو نقطة المسار لفحص PWM وERPS والعزم والأعلام."
 }

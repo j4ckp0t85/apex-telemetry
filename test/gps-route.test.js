@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { parseCSV, buildSession, prepareChartRows, nearestSample } = require('../src/telemetry-data');
+const { parseCSV, buildSession, prepareChartRows, nearestSample, osfRidingModeLabel, decodeOsfFlags, formatOsfFlags, hasExtendedTelemetry, summarizeExtendedTelemetry } = require('../src/telemetry-data');
 const { buildRouteModel, distanceMeters } = require('../src/gps-route');
 const { projectSegmentPoints, pointAtDistance, computeRouteArrows } = require('../src/route-arrows');
 
@@ -147,4 +147,35 @@ test('direction arrows place spaced oriented chevrons, skip stationary/short pat
   const outAndBack = computeRouteArrows([outbound, returnDirection]);
   assert.equal(outAndBack.length, 2);
   assert.ok(outAndBack[0].ux > 0.99 && outAndBack[1].ux < -0.99);
+});
+
+test('31-column extended telemetry preserves Extended_Source as string, decodes OSF flags, and ignores unavailable sentinels', () => {
+  const header = 'Timestamp_ISO,Timestamp_UnixMs,Elapsed_Sec,Speed_kmh,Motor_Watts,Rider_Watts,Cadence_RPM,Battery_Voltage_V,Battery_Current_A,Extended_Source,Extended_Age_ms,OSF_Riding_Mode,OSF_Flags,PWM_Duty_Pct,Motor_ERPS,Pedal_Torque_Delta,Controller_Wh_Session,Controller_Wh_Total';
+  const rows = parseCSV(header + '\n' +
+    '2026-12-01T10:00:00Z,1000,0,22.5,240,120,76,48.6,4.9,controller_hardware,120,4,20,62,410,190,-1.0,-1.0\n' +
+    '2026-12-01T10:00:02Z,3000,2,24.0,320,140,80,48.2,6.6,controller_hardware,80,4,36,75,450,210,14.5,1450.0\n' +
+    '2026-12-01T10:00:06Z,7000,6,0.0,0,0,0,0.0,0.0,unavailable,3200,0,0,0,0,0,-1.0,-1.0');
+  assert.equal(hasExtendedTelemetry(rows), true);
+  assert.deepEqual(rows.map(r => r.Extended_Source), ['controller_hardware', 'controller_hardware', 'unavailable']);
+  assert.equal(osfRidingModeLabel(4), 'eMTB Assist');
+  assert.deepEqual(decodeOsfFlags(0x0024), {
+    ridingMode: 4, streetMode: false, startupBoost: true, torqueSensorAdv: false, brake: false,
+    startupAssist: false, assistWithoutPedal: false, assistWithError: false, fieldWeakening: false,
+    walkAssist: false, cruiseAssist: false, assistLevel5: false, socSavedLvc: false
+  });
+  assert.deepEqual(formatOsfFlags(0x0014), ['Street']);
+
+  const summary = summarizeExtendedTelemetry(rows);
+  assert.equal(summary.hardwareSamples, 2);
+  assert.equal(summary.unavailableSamples, 1);
+  assert.equal(summary.minVoltageV, 48.2);
+  assert.equal(summary.peakPwmDutyPct, 75);
+  assert.equal(summary.controllerWhSession, 14.5);
+  assert.equal(summary.controllerWhTotal, 1450.0);
+  assert.equal(summary.dominantOsfModeLabel, 'eMTB Assist');
+  assert.deepEqual(summary.activeFlags, ['Street', 'Boost']);
+
+  const legacyRows = parseCSV('Timestamp_ISO,Timestamp_UnixMs,Speed_kmh\n2026-01-01T00:00:00Z,1,15');
+  assert.equal(legacyRows[0].Extended_Source, undefined);
+  assert.equal(hasExtendedTelemetry(legacyRows), false);
 });

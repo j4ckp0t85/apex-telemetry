@@ -6,7 +6,7 @@ const os = require('node:os');
 const crypto = require('node:crypto');
 const { Readable } = require('node:stream');
 const { pipeline } = require('node:stream/promises');
-const { sync, manifest, HEADER, hash } = require('../lib/sync-engine');
+const { sync, manifest, HEADER, EXTENDED_HEADER, hash } = require('../lib/sync-engine');
 
 const row = '2026-09-16T10:00:00.000Z,1789552800000,1.0,20.0,12.4,300,100,70,35,31,90,52.00,5.77,15.00,56.0,0.010,2,1\n';
 function fixture(overrides = {}) {
@@ -194,4 +194,46 @@ test('empty connection sessions remain valid, distinct files', async () => {
   }
   const result = await sync({ ...phone([a, b]), folder: await destination() });
   assert.equal(result.added, 2); assert.deepEqual(result.errors, []);
+});
+
+test('extended 31-column CSVs sync alongside legacy, GPS and power provenance recordings', async () => {
+  const items = [
+    fixture(),
+    ...[
+      'estimated,-1,estimated,-1,0,0,0,0,0,-1.0,-1.0',
+      'controller_electrical,0,controller_hardware,250,4,532,68,420,185,12.4,1450.2',
+      'unavailable,3001,unavailable,3500,0,0,0,0,0,-1.0,-1.0'
+    ].map(ext => {
+      const item = fixture();
+      item.data = Buffer.from(EXTENDED_HEADER + '\n' + row.trimEnd() + ',46.1,11.2,' + ext + '\n');
+      item.info.size = item.data.length;
+      item.info.sha256 = crypto.createHash('sha256').update(item.data).digest('hex');
+      return item;
+    })
+  ];
+  const folder = await destination();
+  const result = await sync({ ...phone(items), folder });
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.added, items.length);
+  for (const item of items) assert.equal(await hash(path.join(folder, item.info.fileName)), item.info.sha256);
+  assert.equal((await sync({ ...phone(items), folder })).present, items.length);
+});
+
+test('extended 31-column CSVs reject invalid provenance-age combos, negative ints, Wh < -1 and wrong column count', async () => {
+  for (const ext of [
+    'estimated,-1,estimated,0,0,0,0,0,0,-1.0,-1.0',
+    'controller_electrical,0,controller_hardware,3001,4,0,50,300,100,0.0,0.0',
+    'unavailable,3001,unavailable,3000,0,0,0,0,0,-1.0,-1.0',
+    'controller_electrical,0,controller_hardware,100,-1,0,50,300,100,0.0,0.0',
+    'controller_electrical,0,controller_hardware,100,4,0,50,300,100,-1.1,0.0',
+    'controller_electrical,0,controller_hardware,100,4,0,50,300,100,0.0'
+  ]) {
+    const item = fixture();
+    item.data = Buffer.from(EXTENDED_HEADER + '\n' + row.trimEnd() + ',null,null,' + ext + '\n');
+    item.info.size = item.data.length;
+    item.info.sha256 = crypto.createHash('sha256').update(item.data).digest('hex');
+    const result = await sync({ ...phone([item]), folder: await destination() });
+    assert.equal(result.added, 0, ext);
+    assert.equal(result.errors.length, 1, ext);
+  }
 });

@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "मूल्यांकन सहेजने के लिए AI मॉडल की जानकारी आवश्यक है।",
   "AI_SAVE_EMPTY_RESPONSE": "सहेजने से पहले AI मूल्यांकन चलाएं।",
   "AI_DELETE_SAVED_EVALUATION": "मूल्यांकन हटाएं",
-  "AI_EVALUATION_DELETED_TOAST": "सहेजा गया AI मूल्यांकन हटा दिया गया।"
+  "AI_EVALUATION_DELETED_TOAST": "सहेजा गया AI मूल्यांकन हटा दिया गया।",
+  "EXTENDED_TELEMETRY": "विस्तारित टेलीमेट्री",
+  "CONTROLLER_HARDWARE_METRICS": "कंट्रोलर हार्डवेयर मेट्रिक्स",
+  "ELECTRICAL_PROFILE": "इलेक्ट्रिकल प्रोफ़ाइल",
+  "DRIVETRAIN_LOAD": "ड्राइवट्रेन और टॉर्क",
+  "CONTROLLER_ENERGY": "कंट्रोलर ऊर्जा",
+  "OSF_MODE_AND_FLAGS": "OSF मोड और फ़्लैग",
+  "HARDWARE_PROVENANCE_COVERAGE": "{total} में से {hw} हार्डवेयर नमूने",
+  "ELECTRICAL_PROFILE_SUMMARY": "न्यूनतम {minV} V · औसत {avgV} V · औसत {avgA} A (शिखर {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (शिखर {peakDuty}%) · ERPS {avgErps} (शिखर {peakErps}) · टॉर्क {avgTorque} (शिखर {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "सत्र {whSession} Wh · संचयी {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "कैडेंस {avgCadence} rpm (शिखर {peakCadence}) · राइडर {avgRider} W (शिखर {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "नमूना {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · टॉर्क {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "कंट्रोलर ड्यूटी, ERPS, टॉर्क और फ़्लैग देखने के लिए चार्ट, असिस्ट बार या मार्ग बिंदु पर होवर करें।"
 }

@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "Для сохранения оценки требуется указать модель ИИ.",
   "AI_SAVE_EMPTY_RESPONSE": "Выполните ИИ-оценку перед сохранением.",
   "AI_DELETE_SAVED_EVALUATION": "Удалить оценку",
-  "AI_EVALUATION_DELETED_TOAST": "Сохранённая ИИ-оценка удалена."
+  "AI_EVALUATION_DELETED_TOAST": "Сохранённая ИИ-оценка удалена.",
+  "EXTENDED_TELEMETRY": "РАСШИРЕННАЯ ТЕЛЕМЕТРИЯ",
+  "CONTROLLER_HARDWARE_METRICS": "Аппаратные метрики контроллера",
+  "ELECTRICAL_PROFILE": "Электрический профиль",
+  "DRIVETRAIN_LOAD": "Привод и крутящий момент",
+  "CONTROLLER_ENERGY": "Энергия контроллера",
+  "OSF_MODE_AND_FLAGS": "Режим OSF и флаги",
+  "HARDWARE_PROVENANCE_COVERAGE": "{hw} из {total} аппаратных отсчётов",
+  "ELECTRICAL_PROFILE_SUMMARY": "Мин {minV} V · Сред {avgV} V · Сред {avgA} A (пик {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (пик {peakDuty}%) · ERPS {avgErps} (пик {peakErps}) · Момент {avgTorque} (пик {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "Сессия {whSession} Wh · Всего {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "Каденс {avgCadence} rpm (пик {peakCadence}) · Райдер {avgRider} W (пик {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "Отсчёт {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Момент {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "Наведите указатель на график, полосу ассиста или точку маршрута, чтобы просмотреть PWM, ERPS, момент и флаги."
 }

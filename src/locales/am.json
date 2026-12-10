@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "ግምገማውን ለማስቀመጥ የ AI ሞዴል መረጃ ያስፈልጋል።",
   "AI_SAVE_EMPTY_RESPONSE": "ከማስቀመጥዎ በፊት የ AI ግምገማ ያሂዱ።",
   "AI_DELETE_SAVED_EVALUATION": "ግምገማን ሰርዝ",
-  "AI_EVALUATION_DELETED_TOAST": "የተቀመጠው የ AI ግምገማ ተሰርዟል።"
+  "AI_EVALUATION_DELETED_TOAST": "የተቀመጠው የ AI ግምገማ ተሰርዟል።",
+  "EXTENDED_TELEMETRY": "የተስፋፋ ቴሌሜትሪ",
+  "CONTROLLER_HARDWARE_METRICS": "የመቆጣጠሪያ ሃርድዌር መለኪያዎች",
+  "ELECTRICAL_PROFILE": "የኤሌክትሪክ መገለጫ",
+  "DRIVETRAIN_LOAD": "ድራይቭትሬይን እና ቶርክ",
+  "CONTROLLER_ENERGY": "የመቆጣጠሪያ ኃይል",
+  "OSF_MODE_AND_FLAGS": "የ OSF ሁነታ እና ባንዲራዎች",
+  "HARDWARE_PROVENANCE_COVERAGE": "ከ {total} ውስጥ {hw} የሃርድዌር ናሙናዎች",
+  "ELECTRICAL_PROFILE_SUMMARY": "ዝቅተኛ {minV} V · አማካይ {avgV} V · አማካይ {avgA} A (ከፍተኛ {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (ከፍተኛ {peakDuty}%) · ERPS {avgErps} (ከፍተኛ {peakErps}) · ቶርክ {avgTorque} (ከፍተኛ {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "ክፍለ ጊዜ {whSession} Wh · አጠቃላይ {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "የፔዳል ፍጥነት {avgCadence} rpm (ከፍተኛ {peakCadence}) · ነጂ {avgRider} W (ከፍተኛ {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "ናሙና {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · ቶርክ {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "PWM፣ ERPS፣ ቶርክ እና ባንዲራዎችን ለመመልከት በቻርት፣ በእገዛ አሞሌ ወይም በመንገድ ነጥብ ላይ ያንዣብቡ።"
 }

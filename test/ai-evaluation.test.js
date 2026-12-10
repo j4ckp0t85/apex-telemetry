@@ -532,3 +532,28 @@ test('SQLite and fake in-memory evaluation stores persist, upsert, validate keys
   assert.deepEqual(await handlers['ai-delete-evaluation'](null, 'ride.csv'), { deleted: true, sessionKey: 'ride.csv' });
   assert.equal(await handlers['ai-get-evaluation'](null, 'ride.csv'), null);
 });
+
+test('buildAiPayload includes 31-column extended hardware metrics while excluding -1.0 Wh sentinels and preserving legacy CSVs', () => {
+  const extSession = buildSession({
+    name: 'ext-ride.csv',
+    content: [
+      'Timestamp_ISO,Timestamp_UnixMs,Elapsed_Sec,Speed_kmh,Speed_mph,Motor_Watts,Rider_Watts,Cadence_RPM,Motor_Temp_C,Controller_Temp_C,Battery_Pct,Battery_Voltage_V,Battery_Current_A,Efficiency_Wh_km,Range_Est_km,Distance_km,Assist_Level,Light_On,GPS_Latitude,GPS_Longitude,Motor_Power_Source,Motor_Power_Age_ms,Extended_Source,Extended_Age_ms,OSF_Riding_Mode,OSF_Flags,PWM_Duty_Pct,Motor_ERPS,Pedal_Torque_Delta,Controller_Wh_Session,Controller_Wh_Total',
+      '2026-12-01T10:00:00Z,1796119200000,0,22.0,13.7,250,120,76,40,35,90,48.6,5.1,11.3,45.0,0.000,2,1,46.1000,11.2000,controller_electrical,120,controller_hardware,120,4,16,64,410,185,-1.0,-1.0',
+      '2026-12-01T10:00:10Z,1796119210000,10,25.0,15.5,310,135,80,41,36,89,48.3,6.4,12.4,44.5,0.065,2,1,46.1005,11.2005,controller_electrical,90,controller_hardware,90,4,16,74,450,210,8.4,1420.5'
+    ].join('\n')
+  }, 0);
+
+  const single = buildAiPayload({ sessions: [extSession], mode: 'session', includeGps: true });
+  assert.match(single.csv, /OSF_Mode,Avg_PWM_Duty_Pct,Peak_PWM_Duty_Pct,Avg_Motor_ERPS,Avg_Torque_Delta,Controller_Wh_Session,Extended_Source/);
+  assert.match(single.csv, /eMTB Assist:100%,69,74,430,198,8\.4,controller_hardware/);
+  assert.match(single.csv, /OSF_Riding_Mode,PWM_Duty_Pct,Motor_ERPS,Pedal_Torque_Delta,Controller_Wh_Session,Controller_Wh_Total,Extended_Source/);
+  assert.doesNotMatch(single.csv, /,-1(?:\.0)?,/);
+
+  const agg = buildAiPayload({ sessions: [extSession], mode: 'all', includeGps: false });
+  assert.match(agg.csv, /OSF_Mode,Avg_PWM_Duty_Pct,Avg_Motor_ERPS,Avg_Torque_Delta,Controller_Wh_Session,Extended_Source/);
+  assert.match(agg.csv, /eMTB Assist:100%,69,430,198,8\.4,controller_hardware/);
+
+  const legacy = makeSession('legacy-only.csv', '2026-12-01', 4, { withGps: true, withPowerSource: true });
+  const legacyPayload = buildAiPayload({ sessions: [legacy], mode: 'session', includeGps: true });
+  assert.doesNotMatch(legacyPayload.csv, /Extended_Source|OSF_Mode|PWM_Duty_Pct/);
+});

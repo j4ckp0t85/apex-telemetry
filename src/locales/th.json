@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "ต้องระบุข้อมูลโมเดล AI เพื่อบันทึกผลการประเมิน",
   "AI_SAVE_EMPTY_RESPONSE": "โปรดเรียกใช้การประเมิน AI ก่อนบันทึก",
   "AI_DELETE_SAVED_EVALUATION": "ลบผลการประเมิน",
-  "AI_EVALUATION_DELETED_TOAST": "ลบผลการประเมิน AI ที่บันทึกไว้แล้ว"
+  "AI_EVALUATION_DELETED_TOAST": "ลบผลการประเมิน AI ที่บันทึกไว้แล้ว",
+  "EXTENDED_TELEMETRY": "เทเลเมทรีแบบขยาย",
+  "CONTROLLER_HARDWARE_METRICS": "ค่าฮาร์ดแวร์ของตัวควบคุม",
+  "ELECTRICAL_PROFILE": "โปรไฟล์ไฟฟ้า",
+  "DRIVETRAIN_LOAD": "ระบบขับเคลื่อนและแรงบิด",
+  "CONTROLLER_ENERGY": "พลังงานตัวควบคุม",
+  "OSF_MODE_AND_FLAGS": "โหมด OSF และแฟล็ก",
+  "HARDWARE_PROVENANCE_COVERAGE": "ตัวอย่างฮาร์ดแวร์ {hw} จาก {total} รายการ",
+  "ELECTRICAL_PROFILE_SUMMARY": "ต่ำสุด {minV} V · เฉลี่ย {avgV} V · เฉลี่ย {avgA} A (สูงสุด {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (สูงสุด {peakDuty}%) · ERPS {avgErps} (สูงสุด {peakErps}) · แรงบิด {avgTorque} (สูงสุด {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "เซสชัน {whSession} Wh · สะสม {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "รอบขา {avgCadence} rpm (สูงสุด {peakCadence}) · ผู้ปั่น {avgRider} W (สูงสุด {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "ตัวอย่าง {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · แรงบิด {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "ชี้เมาส์บนกราฟ แถบช่วยปั่น หรือจุดบนเส้นทางเพื่อดู PWM, ERPS, แรงบิด และแฟล็ก"
 }

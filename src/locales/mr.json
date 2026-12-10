@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "मूल्यांकन जतन करण्यासाठी AI मॉडेलची माहिती आवश्यक आहे.",
   "AI_SAVE_EMPTY_RESPONSE": "जतन करण्यापूर्वी AI मूल्यांकन चालवा.",
   "AI_DELETE_SAVED_EVALUATION": "मूल्यांकन हटवा",
-  "AI_EVALUATION_DELETED_TOAST": "जतन केलेले AI मूल्यांकन हटवले."
+  "AI_EVALUATION_DELETED_TOAST": "जतन केलेले AI मूल्यांकन हटवले.",
+  "EXTENDED_TELEMETRY": "विस्तारित टेलीमेट्री",
+  "CONTROLLER_HARDWARE_METRICS": "कंट्रोलर हार्डवेअर मेट्रिक्स",
+  "ELECTRICAL_PROFILE": "विद्युत प्रोफाइल",
+  "DRIVETRAIN_LOAD": "ड्राइव्हट्रेन आणि टॉर्क",
+  "CONTROLLER_ENERGY": "कंट्रोलर ऊर्जा",
+  "OSF_MODE_AND_FLAGS": "OSF मोड आणि ध्वज",
+  "HARDWARE_PROVENANCE_COVERAGE": "{total} पैकी {hw} हार्डवेअर नमुने",
+  "ELECTRICAL_PROFILE_SUMMARY": "किमान {minV} V · सरासरी {avgV} V · सरासरी {avgA} A (कमाल {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (कमाल {peakDuty}%) · ERPS {avgErps} (कमाल {peakErps}) · टॉर्क {avgTorque} (कमाल {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "सत्र {whSession} Wh · एकूण {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "कॅडेन्स {avgCadence} rpm (कमाल {peakCadence}) · रायडर {avgRider} W (कमाल {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "नमुना {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · टॉर्क {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "PWM, ERPS, टॉर्क आणि ध्वज तपासण्यासाठी चार्ट, असिस्ट बार किंवा मार्गाच्या बिंदूवर पॉइंटर ठेवा."
 }

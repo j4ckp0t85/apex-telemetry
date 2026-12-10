@@ -44,13 +44,15 @@ test('failed preference saves propagate without changing stored visibility', asy
 test('only the original bundled recording is read and its missing GPS fix remains unavailable', async () => {
   const file = await endpoints().call('read-example-telemetry', 'C:\\other.csv');
   assert.equal(file.name, EXAMPLE_FILE_NAME);
-  assert.equal(crypto.createHash('sha256').update(file.content).digest('hex'), '7fb8cc98ace1e964810f5b2bec819bc8e4ace0b1790377a0b546396bfb559102');
-  assert.equal(file.content.split(/\r?\n/)[0].split(',').length, 20);
+  assert.equal(crypto.createHash('sha256').update(file.content).digest('hex'), 'c5946bcc5c9d7234b49628ce2aa594e396a47ef8ce18f6098d93325ab18d0a40');
+  assert.equal(file.content.split(/\r?\n/)[0].split(',').length, 31);
   const session = buildSession(file, 'bundled-example');
   assert.equal(session.rows.length, 742);
   assert.equal(session.first.GPS_Latitude, null);
   assert.equal(session.first.GPS_Longitude, null);
   assert.equal(session.rows[1].GPS_Latitude, 45.8992356);
+  assert.equal(session.rows[0].Extended_Source, 'controller_hardware');
+  assert.equal(session.last.Controller_Wh_Session, 11.5);
   const route = buildRouteModel([session]);
   assert.equal(route.measured, 741);
   assert.equal(route.missing, 1);

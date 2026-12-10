@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "평가를 저장하려면 AI 모델 정보가 필요합니다.",
   "AI_SAVE_EMPTY_RESPONSE": "저장하기 전에 AI 평가를 실행하세요.",
   "AI_DELETE_SAVED_EVALUATION": "평가 삭제",
-  "AI_EVALUATION_DELETED_TOAST": "저장된 AI 평가가 삭제되었습니다."
+  "AI_EVALUATION_DELETED_TOAST": "저장된 AI 평가가 삭제되었습니다.",
+  "EXTENDED_TELEMETRY": "확장 텔레메트리",
+  "CONTROLLER_HARDWARE_METRICS": "컨트롤러 하드웨어 지표",
+  "ELECTRICAL_PROFILE": "전기 프로필",
+  "DRIVETRAIN_LOAD": "구동계 및 토크",
+  "CONTROLLER_ENERGY": "컨트롤러 에너지",
+  "OSF_MODE_AND_FLAGS": "OSF 모드 및 플래그",
+  "HARDWARE_PROVENANCE_COVERAGE": "{total}개 중 {hw}개 하드웨어 샘플",
+  "ELECTRICAL_PROFILE_SUMMARY": "최소 {minV} V · 평균 {avgV} V · 평균 {avgA} A (최고 {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (최고 {peakDuty}%) · ERPS {avgErps} (최고 {peakErps}) · 토크 {avgTorque} (최고 {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "세션 {whSession} Wh · 누적 {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "케이던스 {avgCadence} rpm (최고 {peakCadence}) · 라이더 {avgRider} W (최고 {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "샘플 {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · 토크 {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "차트, 어시스트 막대 또는 경로 지점에 마우스를 올리면 PWM, ERPS, 토크 및 플래그를 볼 수 있습니다."
 }

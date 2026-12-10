@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "મૂલ્યાંકન સાચવવા માટે AI મોડેલની માહિતી જરૂરી છે.",
   "AI_SAVE_EMPTY_RESPONSE": "સાચવતા પહેલા AI મૂલ્યાંકન ચલાવો.",
   "AI_DELETE_SAVED_EVALUATION": "મૂલ્યાંકન કાઢી નાખો",
-  "AI_EVALUATION_DELETED_TOAST": "સાચવેલ AI મૂલ્યાંકન કાઢી નાખ્યું."
+  "AI_EVALUATION_DELETED_TOAST": "સાચવેલ AI મૂલ્યાંકન કાઢી નાખ્યું.",
+  "EXTENDED_TELEMETRY": "વિસ્તૃત ટેલિમેટ્રી",
+  "CONTROLLER_HARDWARE_METRICS": "કંટ્રોલર હાર્ડવેર મેટ્રિક્સ",
+  "ELECTRICAL_PROFILE": "ઇલેક્ટ્રિકલ પ્રોફાઇલ",
+  "DRIVETRAIN_LOAD": "ડ્રાઇવટ્રેન અને ટોર્ક",
+  "CONTROLLER_ENERGY": "કંટ્રોલર ઊર્જા",
+  "OSF_MODE_AND_FLAGS": "OSF મોડ અને ફ્લેગ્સ",
+  "HARDWARE_PROVENANCE_COVERAGE": "{total} માંથી {hw} હાર્ડવેર નમૂનાઓ",
+  "ELECTRICAL_PROFILE_SUMMARY": "ન્યૂનતમ {minV} V · સરેરાશ {avgV} V · સરેરાશ {avgA} A (શિખર {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (શિખર {peakDuty}%) · ERPS {avgErps} (શિખર {peakErps}) · ટોર્ક {avgTorque} (શિખર {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "સત્ર {whSession} Wh · કુલ {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "કેડેન્સ {avgCadence} rpm (શિખર {peakCadence}) · રાઇડર {avgRider} W (શિખર {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "નમૂનો {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · ટોર્ક {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "PWM, ERPS, ટોર્ક અને ફ્લેગ્સ જોવા માટે ચાર્ટ, સહાય બાર અથવા રૂટ પોઇન્ટ પર કર્સર રાખો."
 }

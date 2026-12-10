@@ -356,5 +356,18 @@
   "AI_SAVE_MODEL_REQUIRED": "Se requiere la información del modelo de IA para guardar la evaluación.",
   "AI_SAVE_EMPTY_RESPONSE": "Ejecuta una evaluación de IA antes de guardar.",
   "AI_DELETE_SAVED_EVALUATION": "Eliminar evaluación",
-  "AI_EVALUATION_DELETED_TOAST": "Evaluación de IA guardada eliminada."
+  "AI_EVALUATION_DELETED_TOAST": "Evaluación de IA guardada eliminada.",
+  "EXTENDED_TELEMETRY": "TELEMETRÍA EXTENDIDA",
+  "CONTROLLER_HARDWARE_METRICS": "Métricas de hardware del controlador",
+  "ELECTRICAL_PROFILE": "Perfil eléctrico",
+  "DRIVETRAIN_LOAD": "Transmisión y par",
+  "CONTROLLER_ENERGY": "Energía del controlador",
+  "OSF_MODE_AND_FLAGS": "Modo OSF e indicadores",
+  "HARDWARE_PROVENANCE_COVERAGE": "{hw} de {total} muestras de hardware",
+  "ELECTRICAL_PROFILE_SUMMARY": "Mín {minV} V · Prom {avgV} V · Prom {avgA} A (pico {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (pico {peakDuty}%) · ERPS {avgErps} (pico {peakErps}) · Par {avgTorque} (pico {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "Sesión {whSession} Wh · Acumulada {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "Cadencia {avgCadence} rpm (pico {peakCadence}) · Ciclista {avgRider} W (pico {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "Muestra {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Par {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "Pasa el cursor sobre un gráfico, una barra de asistencia o un punto del recorrido para inspeccionar PWM, ERPS, par e indicadores."
 }

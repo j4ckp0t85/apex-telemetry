@@ -356,5 +356,18 @@
   "AI_SAVE_MODEL_REQUIRED": "Le informazioni sul modello AI sono necessarie per salvare la valutazione.",
   "AI_SAVE_EMPTY_RESPONSE": "Esegui una valutazione AI prima di salvare.",
   "AI_DELETE_SAVED_EVALUATION": "Elimina valutazione",
-  "AI_EVALUATION_DELETED_TOAST": "Valutazione AI salvata eliminata."
+  "AI_EVALUATION_DELETED_TOAST": "Valutazione AI salvata eliminata.",
+  "EXTENDED_TELEMETRY": "TELEMETRIA ESTESA",
+  "CONTROLLER_HARDWARE_METRICS": "Metriche hardware del controller",
+  "ELECTRICAL_PROFILE": "Profilo elettrico",
+  "DRIVETRAIN_LOAD": "Trasmissione e coppia",
+  "CONTROLLER_ENERGY": "Energia del controller",
+  "OSF_MODE_AND_FLAGS": "Modalità OSF e flag",
+  "HARDWARE_PROVENANCE_COVERAGE": "{hw} su {total} campioni hardware",
+  "ELECTRICAL_PROFILE_SUMMARY": "Min {minV} V · Media {avgV} V · Media {avgA} A (picco {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (picco {peakDuty}%) · ERPS {avgErps} (picco {peakErps}) · Coppia {avgTorque} (picco {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "Sessione {whSession} Wh · Cumulativa {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "Cadenza {avgCadence} rpm (picco {peakCadence}) · Ciclista {avgRider} W (picco {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "Campione {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Coppia {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "Passa il puntatore su un grafico, una barra assistenza o il percorso per esaminare PWM, ERPS, coppia e flag."
 }

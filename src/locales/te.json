@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "మూల్యాంకనాన్ని సేవ్ చేయడానికి AI మోడల్ సమాచారం అవసరం.",
   "AI_SAVE_EMPTY_RESPONSE": "సేవ్ చేసే ముందు AI మూల్యాంకనాన్ని రన్ చేయండి.",
   "AI_DELETE_SAVED_EVALUATION": "మూల్యాంకనాన్ని తొలగించండి",
-  "AI_EVALUATION_DELETED_TOAST": "సేవ్ చేసిన AI మూల్యాంకనం తొలగించబడింది."
+  "AI_EVALUATION_DELETED_TOAST": "సేవ్ చేసిన AI మూల్యాంకనం తొలగించబడింది.",
+  "EXTENDED_TELEMETRY": "విస్తరించిన టెలిమెట్రీ",
+  "CONTROLLER_HARDWARE_METRICS": "కంట్రోలర్ హార్డ్‌వేర్ కొలమానాలు",
+  "ELECTRICAL_PROFILE": "విద్యుత్ ప్రొఫైల్",
+  "DRIVETRAIN_LOAD": "డ్రైవ్‌ట్రైన్ మరియు టార్క్",
+  "CONTROLLER_ENERGY": "కంట్రోలర్ శక్తి",
+  "OSF_MODE_AND_FLAGS": "OSF మోడ్ మరియు ఫ్లాగ్‌లు",
+  "HARDWARE_PROVENANCE_COVERAGE": "{total}లో {hw} హార్డ్‌వేర్ నమూనాలు",
+  "ELECTRICAL_PROFILE_SUMMARY": "కనిష్టం {minV} V · సగటు {avgV} V · సగటు {avgA} A (గరిష్టం {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (గరిష్టం {peakDuty}%) · ERPS {avgErps} (గరిష్టం {peakErps}) · టార్క్ {avgTorque} (గరిష్టం {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "సెషన్ {whSession} Wh · మొత్తం {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "కాడెన్స్ {avgCadence} rpm (గరిష్టం {peakCadence}) · రైడర్ {avgRider} W (గరిష్టం {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "నమూనా {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · టార్క్ {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "PWM, ERPS, టార్క్ మరియు ఫ్లాగ్‌లను పరిశీలించడానికి చార్ట్, అసిస్ట్ బార్ లేదా మార్గం పాయింట్‌పై ఉంచండి."
 }

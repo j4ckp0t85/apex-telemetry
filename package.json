@@ -1,6 +1,6 @@
 {
   "name": "apex-telemetry",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Offline ApexDrive telemetry dashboard with read-only USB phone sync",
   "author": "Michele Granato",
   "main": "main.js",

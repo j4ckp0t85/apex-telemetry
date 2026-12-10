@@ -24,7 +24,8 @@ function showPage(page) {
   $('#sourceText').textContent = importing ? i18n.t("CHOOSE_IMPORT_SOURCE_INSTRUCTION") : overviewSubtitle;
 }
 
-const { parseCSV, buildSession, prepareChartRows, nearestSample, sessionDuration, durationHoursMinutes, durationHoursMinutesSeconds, sortSessionsDescending } = TelemetryData;
+const { parseCSV, buildSession, prepareChartRows, nearestSample, sessionDuration, durationHoursMinutes, durationHoursMinutesSeconds, sortSessionsDescending, hasExtendedTelemetry, summarizeExtendedTelemetry, osfRidingModeLabel, formatOsfFlags } = TelemetryData;
+const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 let chartViews = [];
 const chartLayouts = new Map();
 const chartResizeObserver = new ResizeObserver(entries => {
@@ -33,6 +34,82 @@ const chartResizeObserver = new ResizeObserver(entries => {
 let selectedRows = new Map();
 let routeMap;
 let focusedSampleId = null;
+
+function updateExtendedSampleBar(row) {
+  const bar = $('#extendedSampleBar');
+  const panel = $('#extendedPanel');
+  if (!bar || !panel || panel.classList.contains('hidden')) return;
+  if (!row || !row.Extended_Source) {
+    bar.textContent = i18n.t('HOVER_EXTENDED_SAMPLE_HINT');
+    return;
+  }
+  const hwAvailable = row.Extended_Source !== 'unavailable';
+  const modeName = hwAvailable
+    ? (osfRidingModeLabel(row.OSF_Riding_Mode) || (Number.isFinite(row.OSF_Riding_Mode) ? String(Math.trunc(row.OSF_Riding_Mode)) : '—'))
+    : i18n.t('UNAVAILABLE');
+  const flagList = hwAvailable ? formatOsfFlags(row.OSF_Flags) : [];
+  const flagsSuffix = flagList.length ? ` [${flagList.join(', ')}]` : '';
+  const whValue = hwAvailable && Number.isFinite(row.Controller_Wh_Session) && row.Controller_Wh_Session >= 0
+    ? fmt(row.Controller_Wh_Session, 1)
+    : '—';
+  bar.textContent = i18n.t('EXTENDED_SAMPLE_DETAILS', {
+    index: fmt(row.Sample_Index + 1, 0),
+    mode: modeName + flagsSuffix,
+    voltage: hwAvailable ? fmt(row.Battery_Voltage_V, 1) : '—',
+    current: hwAvailable ? fmt(row.Battery_Current_A, 1) : '—',
+    duty: hwAvailable ? fmt(row.PWM_Duty_Pct, 0) : '—',
+    erps: hwAvailable ? fmt(row.Motor_ERPS, 0) : '—',
+    torque: hwAvailable ? fmt(row.Pedal_Torque_Delta, 0) : '—',
+    wh: whValue
+  });
+}
+
+function renderExtendedPanel(data) {
+  const panel = $('#extendedPanel');
+  if (!panel) return;
+  const summary = summarizeExtendedTelemetry(data);
+  panel.classList.toggle('hidden', !summary.hasExtended);
+  if (!summary.hasExtended) {
+    $('#extendedCoverage').textContent = '';
+    $('#extendedCards').innerHTML = '';
+    $('#extendedSampleBar').textContent = '';
+    return;
+  }
+  $('#extendedCoverage').textContent = i18n.t('HARDWARE_PROVENANCE_COVERAGE', {
+    hw: fmt(summary.hardwareSamples, 0),
+    total: fmt(summary.totalSamples, 0)
+  });
+  const flagsHtml = summary.activeFlags.length
+    ? summary.activeFlags.map(flag => `<span class="extended-badge">${escapeHtml(flag)}</span>`).join('')
+    : '<span class="extended-badge">—</span>';
+  $('#extendedCards').innerHTML = [
+    `<div class="extended-card"><strong>${i18n.html('ELECTRICAL_PROFILE')}</strong><p>${i18n.html('ELECTRICAL_PROFILE_SUMMARY', {
+      minV: fmt(summary.minVoltageV, 1),
+      avgV: fmt(summary.avgVoltageV, 1),
+      avgA: fmt(summary.avgCurrentA, 1),
+      peakA: fmt(summary.peakCurrentA, 1)
+    })}</p></div>`,
+    `<div class="extended-card"><strong>${i18n.html('DRIVETRAIN_LOAD')}</strong><p>${i18n.html('DRIVETRAIN_LOAD_SUMMARY', {
+      avgDuty: fmt(summary.avgPwmDutyPct, 0),
+      peakDuty: fmt(summary.peakPwmDutyPct, 0),
+      avgErps: fmt(summary.avgMotorErps, 0),
+      peakErps: fmt(summary.peakMotorErps, 0),
+      avgTorque: fmt(summary.avgTorqueDelta, 0),
+      peakTorque: fmt(summary.peakTorqueDelta, 0)
+    })}</p></div>`,
+    `<div class="extended-card"><strong>${i18n.html('CONTROLLER_ENERGY')}</strong><p>${i18n.html('CONTROLLER_ENERGY_SUMMARY', {
+      whSession: fmt(summary.controllerWhSession, 1),
+      whTotal: fmt(summary.controllerWhTotal, 1)
+    })}</p><p>${i18n.html('HARDWARE_BIOMECHANICS_SUMMARY', {
+      avgCadence: fmt(summary.avgCadenceRpm, 0),
+      peakCadence: fmt(summary.peakCadenceRpm, 0),
+      avgRider: fmt(summary.avgRiderWatts, 0),
+      peakRider: fmt(summary.peakRiderWatts, 0)
+    })}</p></div>`,
+    `<div class="extended-card"><strong>${i18n.html('OSF_MODE_AND_FLAGS')}</strong><p>${escapeHtml(summary.osfModeMix || summary.dominantOsfModeLabel || '—')}</p><div class="extended-badges">${flagsHtml}</div></div>`
+  ].join('');
+  updateExtendedSampleBar(null);
+}
 
 function focusSample(id, source = 'chart') {
   const row = selectedRows.get(id) || null;
@@ -43,6 +120,7 @@ function focusSample(id, source = 'chart') {
     bar.classList.toggle('sample-active', !!row && bar.dataset.level === String(row.Assist_Level));
   });
   $('#assistFocus').textContent = row ? i18n.t("SELECTED_SAMPLE_ASSIST_LEVEL", { level: fmt(row.Assist_Level, 0) }) : i18n.t("INSPECT_ASSIST_LEVEL_INSTRUCTION");
+  updateExtendedSampleBar(row);
 }
 
 function sampleRows(data, limit = 260) {
@@ -216,6 +294,7 @@ function renderDashboard(sessions) {
     bar.onmouseenter = inspect; bar.onfocus = inspect;
     bar.onmouseleave = () => focusSample(null); bar.onblur = () => focusSample(null);
   });
+  renderExtendedPanel(data);
   focusSample(null);
   const moving = data.filter(row => row.Speed_kmh > 2), assisted = data.filter(row => row.Motor_Watts > 0);
   const movingAverage = moving.reduce((sum, row) => sum + row.Speed_kmh, 0) / (moving.length || 1);
@@ -272,6 +351,7 @@ function showEmptyDashboard() {
   window.refreshAiEvaluationTrigger?.();
   chartResizeObserver.disconnect(); chartLayouts.clear(); chartViews = [];
   selectedRows.clear(); focusSample(null); routeMap?.setSessions([], [], false);
+  $('#extendedPanel')?.classList.add('hidden');
   $('#dashboard').classList.add('hidden'); $('#filters').classList.add('hidden');
   $('#exampleNotice').classList.add('hidden'); $('#emptyState').classList.remove('hidden');
   $('#fileCount').textContent = ''; $('#filterSummary').textContent = '';

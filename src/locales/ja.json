@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "評価を保存するには AI モデル情報が必要です。",
   "AI_SAVE_EMPTY_RESPONSE": "保存する前に AI 評価を実行してください。",
   "AI_DELETE_SAVED_EVALUATION": "評価を削除",
-  "AI_EVALUATION_DELETED_TOAST": "保存済み AI 評価を削除しました。"
+  "AI_EVALUATION_DELETED_TOAST": "保存済み AI 評価を削除しました。",
+  "EXTENDED_TELEMETRY": "拡張テレメトリ",
+  "CONTROLLER_HARDWARE_METRICS": "コントローラーハードウェア指標",
+  "ELECTRICAL_PROFILE": "電気プロファイル",
+  "DRIVETRAIN_LOAD": "駆動系とトルク",
+  "CONTROLLER_ENERGY": "コントローラー電力量",
+  "OSF_MODE_AND_FLAGS": "OSF モードとフラグ",
+  "HARDWARE_PROVENANCE_COVERAGE": "{total} 件中 {hw} 件のハードウェアサンプル",
+  "ELECTRICAL_PROFILE_SUMMARY": "最小 {minV} V · 平均 {avgV} V · 平均 {avgA} A (最大 {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (最大 {peakDuty}%) · ERPS {avgErps} (最大 {peakErps}) · トルク {avgTorque} (最大 {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "セッション {whSession} Wh · 累積 {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "ケイデンス {avgCadence} rpm (最大 {peakCadence}) · ライダー {avgRider} W (最大 {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "サンプル {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · トルク {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "グラフ、アシストバー、またはルート点にカーソルを合わせると、PWM、ERPS、トルク、フラグを表示します。"
 }

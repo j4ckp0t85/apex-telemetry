@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "ਮੁਲਾਂਕਣ ਸੰਭਾਲਣ ਲਈ AI ਮਾਡਲ ਜਾਣਕਾਰੀ ਲੋੜੀਂਦੀ ਹੈ।",
   "AI_SAVE_EMPTY_RESPONSE": "ਸੰਭਾਲਣ ਤੋਂ ਪਹਿਲਾਂ AI ਮੁਲਾਂਕਣ ਚਲਾਓ।",
   "AI_DELETE_SAVED_EVALUATION": "ਮੁਲਾਂਕਣ ਮਿਟਾਓ",
-  "AI_EVALUATION_DELETED_TOAST": "ਸੰਭਾਲਿਆ AI ਮੁਲਾਂਕਣ ਮਿਟਾਇਆ ਗਿਆ।"
+  "AI_EVALUATION_DELETED_TOAST": "ਸੰਭਾਲਿਆ AI ਮੁਲਾਂਕਣ ਮਿਟਾਇਆ ਗਿਆ।",
+  "EXTENDED_TELEMETRY": "ਵਿਸਤ੍ਰਿਤ ਟੈਲੀਮੈਟਰੀ",
+  "CONTROLLER_HARDWARE_METRICS": "ਕੰਟਰੋਲਰ ਹਾਰਡਵੇਅਰ ਮਾਪਦੰਡ",
+  "ELECTRICAL_PROFILE": "ਇਲੈਕਟ੍ਰੀਕਲ ਪ੍ਰੋਫਾਈਲ",
+  "DRIVETRAIN_LOAD": "ਡਰਾਈਵਟ੍ਰੇਨ ਅਤੇ ਟਾਰਕ",
+  "CONTROLLER_ENERGY": "ਕੰਟਰੋਲਰ ਊਰਜਾ",
+  "OSF_MODE_AND_FLAGS": "OSF ਮੋਡ ਅਤੇ ਫਲੈਗ",
+  "HARDWARE_PROVENANCE_COVERAGE": "{total} ਵਿੱਚੋਂ {hw} ਹਾਰਡਵੇਅਰ ਨਮੂਨੇ",
+  "ELECTRICAL_PROFILE_SUMMARY": "ਘੱਟੋ-ਘੱਟ {minV} V · ਔਸਤ {avgV} V · ਔਸਤ {avgA} A (ਸਿਖਰ {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (ਸਿਖਰ {peakDuty}%) · ERPS {avgErps} (ਸਿਖਰ {peakErps}) · ਟਾਰਕ {avgTorque} (ਸਿਖਰ {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "ਸੈਸ਼ਨ {whSession} Wh · ਕੁੱਲ {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "ਕੈਡੈਂਸ {avgCadence} rpm (ਸਿਖਰ {peakCadence}) · ਰਾਈਡਰ {avgRider} W (ਸਿਖਰ {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "ਨਮੂਨਾ {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · ਟਾਰਕ {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "PWM, ERPS, ਟਾਰਕ ਅਤੇ ਫਲੈਗ ਦੇਖਣ ਲਈ ਚਾਰਟ, ਅਸਿਸਟ ਬਾਰ ਜਾਂ ਰੂਟ ਬਿੰਦੂ ਉੱਤੇ ਮਾਊਸ ਰੱਖੋ।"
 }

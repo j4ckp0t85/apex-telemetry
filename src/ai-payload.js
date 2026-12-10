@@ -98,6 +98,7 @@
     const gpsRows = rows.filter(hasValidGps);
     const firstGps = gpsRows[0] || null;
     const hasPowerProvenance = rows.some(r => typeof r.Motor_Power_Source === 'string' && r.Motor_Power_Source.length > 0);
+    const ext = telemetryApi?.summarizeExtendedTelemetry ? telemetryApi.summarizeExtendedTelemetry(rows) : { hasExtended: false };
     return {
       name: session?.name || 'session.csv',
       date: session?.date || String(session?.first?.Timestamp_ISO || '').slice(0, 10),
@@ -122,7 +123,15 @@
       gpsSamples: gpsRows.length,
       startLat: includeGps && firstGps ? firstGps.GPS_Latitude : null,
       startLng: includeGps && firstGps ? firstGps.GPS_Longitude : null,
-      hasPowerProvenance
+      hasPowerProvenance,
+      hasExtendedTelemetry: Boolean(ext.hasExtended),
+      extendedSourceSummary: ext.hasExtended ? (ext.hardwareSamples > 0 ? 'controller_hardware' : ext.estimatedSamples > 0 ? 'estimated' : 'unavailable') : '',
+      osfModeMix: ext.osfModeMix || '',
+      avgPwmDutyPct: ext.avgPwmDutyPct ?? null,
+      peakPwmDutyPct: ext.peakPwmDutyPct ?? null,
+      avgMotorErps: ext.avgMotorErps ?? null,
+      avgTorqueDelta: ext.avgTorqueDelta ?? null,
+      controllerWhSession: ext.controllerWhSession ?? null
     };
   }
 
@@ -163,7 +172,12 @@
     switch (col) {
       case 'Timestamp_ISO':
       case 'Motor_Power_Source':
+      case 'Extended_Source':
         return csvCell(val || '');
+      case 'OSF_Riding_Mode':
+        return Number.isFinite(val) && val > 0
+          ? csvCell(telemetryApi?.osfRidingModeLabel ? (telemetryApi.osfRidingModeLabel(val) || formatNum(val, 0)) : formatNum(val, 0))
+          : '';
       case 'GPS_Latitude':
       case 'GPS_Longitude':
         return Number.isFinite(val) ? formatNum(val, 6) : '';
@@ -176,6 +190,9 @@
       case 'Speed_kmh':
       case 'Range_Est_km':
         return formatNum(val, 1);
+      case 'Controller_Wh_Session':
+      case 'Controller_Wh_Total':
+        return Number.isFinite(val) && val >= 0 ? formatNum(val, 1) : '';
       case 'Motor_Watts':
       case 'Rider_Watts':
       case 'Cadence_RPM':
@@ -184,6 +201,11 @@
       case 'Battery_Pct':
       case 'Assist_Level':
         return formatNum(val, 0);
+      case 'OSF_Flags':
+      case 'PWM_Duty_Pct':
+      case 'Motor_ERPS':
+      case 'Pedal_Torque_Delta':
+        return Number.isFinite(val) && val >= 0 ? formatNum(val, 0) : '';
       default:
         return csvCell(val ?? '');
     }
@@ -209,6 +231,18 @@
       formatNum(summary.remainingPct, 0), formatNum(summary.rangeEstKm, 1),
       csvCell(summary.assistMix), summary.gpsSamples
     ];
+    if (summary.hasExtendedTelemetry) {
+      summaryHeaders.push('OSF_Mode', 'Avg_PWM_Duty_Pct', 'Peak_PWM_Duty_Pct', 'Avg_Motor_ERPS', 'Avg_Torque_Delta', 'Controller_Wh_Session', 'Extended_Source');
+      summaryRow.push(
+        csvCell(summary.osfModeMix),
+        formatNum(summary.avgPwmDutyPct, 0),
+        formatNum(summary.peakPwmDutyPct, 0),
+        formatNum(summary.avgMotorErps, 0),
+        formatNum(summary.avgTorqueDelta, 0),
+        formatNum(summary.controllerWhSession, 1),
+        csvCell(summary.extendedSourceSummary)
+      );
+    }
     const summaryBlock = `# Session Summary CSV\n${summaryHeaders.join(',')}\n${summaryRow.join(',')}`;
 
     const rows = session.rows || [];
@@ -223,6 +257,15 @@
     );
     if (includeGps && summary.gpsSamples > 0) activeCols.push('GPS_Latitude', 'GPS_Longitude');
     if (summary.hasPowerProvenance) activeCols.push('Motor_Power_Source');
+    if (summary.hasExtendedTelemetry) {
+      for (const col of ['OSF_Riding_Mode', 'PWM_Duty_Pct', 'Motor_ERPS', 'Pedal_Torque_Delta']) {
+        if (rows.some(r => Number.isFinite(r[col]) && r[col] >= 0)) activeCols.push(col);
+      }
+      for (const col of ['Controller_Wh_Session', 'Controller_Wh_Total']) {
+        if (rows.some(r => Number.isFinite(r[col]) && r[col] >= 0)) activeCols.push(col);
+      }
+      activeCols.push('Extended_Source');
+    }
 
     let rowLimit = Math.max(2, Math.min(maxRows, rows.length));
     let csvText = summaryBlock;
@@ -276,6 +319,7 @@
     const movingAvgSpeed = averageFinite(allRows.map(r => r.Speed_kmh), v => v > 2);
     const avgMotor = averageFinite(allRows.map(r => r.Motor_Watts), v => v > 0);
     const hasGps = summaries.some(item => item.gpsSamples > 0);
+    const hasExtended = summaries.some(item => item.hasExtendedTelemetry);
 
     const overviewHeader = [
       'View_Mode', 'Sessions', 'From_Date', 'To_Date', 'Total_Distance_km', 'Total_Duration_min',
@@ -308,6 +352,7 @@
       'Battery_Drop_pp', 'Battery_Status', 'Assist_Mix', 'GPS_Samples'
     ];
     if (includeGps && hasGps) sessionCols.push('Start_GPS_Lat', 'Start_GPS_Lng');
+    if (hasExtended) sessionCols.push('OSF_Mode', 'Avg_PWM_Duty_Pct', 'Avg_Motor_ERPS', 'Avg_Torque_Delta', 'Controller_Wh_Session', 'Extended_Source');
 
     let rowLimit = Math.max(1, Math.min(maxRows, summaries.length));
     let csvText = overviewBlock;
@@ -330,6 +375,16 @@
         ];
         if (includeGps && hasGps) {
           cells.push(formatNum(s.startLat, 5), formatNum(s.startLng, 5));
+        }
+        if (hasExtended) {
+          cells.push(
+            csvCell(s.osfModeMix),
+            formatNum(s.avgPwmDutyPct, 0),
+            formatNum(s.avgMotorErps, 0),
+            formatNum(s.avgTorqueDelta, 0),
+            formatNum(s.controllerWhSession, 1),
+            csvCell(s.extendedSourceSummary)
+          );
         }
         lines.push(cells.join(','));
       }

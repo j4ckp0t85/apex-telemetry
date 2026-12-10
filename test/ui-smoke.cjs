@@ -253,6 +253,32 @@ app.whenReady().then(async () => {
       applyFilter();
     `);
     assert.equal(await win.webContents.executeJavaScript("!!document.querySelector('#batteryDischargeChart')"), false);
+    assert.equal(await win.webContents.executeJavaScript("document.querySelector('#extendedPanel').classList.contains('hidden')"), true);
+    // Load a 31-column extended hardware telemetry CSV and verify #extendedPanel renders and hides cleanly when returning to legacy.
+    await win.webContents.executeJavaScript(`
+      const extHeader = 'Timestamp_ISO,Timestamp_UnixMs,Elapsed_Sec,Speed_kmh,Speed_mph,Motor_Watts,Rider_Watts,Cadence_RPM,Motor_Temp_C,Controller_Temp_C,Battery_Pct,Battery_Voltage_V,Battery_Current_A,Efficiency_Wh_km,Range_Est_km,Distance_km,Assist_Level,Light_On,GPS_Latitude,GPS_Longitude,Motor_Power_Source,Motor_Power_Age_ms,Extended_Source,Extended_Age_ms,OSF_Riding_Mode,OSF_Flags,PWM_Duty_Pct,Motor_ERPS,Pedal_Torque_Delta,Controller_Wh_Session,Controller_Wh_Total';
+      const extRows = [
+        '2026-12-01T10:00:00Z,1796119200000,0,22.0,13.7,250,120,76,40,35,90,48.6,5.1,11.3,45.0,0.000,2,1,46.1000,11.2000,controller_electrical,120,controller_hardware,120,4,16,64,410,185,5.2,1420.5',
+        '2026-12-01T10:00:05Z,1796119205000,5,24.0,14.9,0,0,0,40,35,89,0.0,0.0,0.0,44.8,0.030,2,1,46.1002,11.2002,unavailable,3200,unavailable,3200,0,0,0,0,0,-1.0,-1.0'
+      ];
+      telemetrySessions = [buildSession({ name: 'extended-ride.csv', content: extHeader + '\\n' + extRows.join('\\n') }, 0)];
+      configureFilters();
+      document.querySelector('#filterMode').value = 'all';
+      applyFilter();
+      focusSample('0:0');
+    `);
+    assert.equal(await win.webContents.executeJavaScript("document.querySelector('#extendedPanel').classList.contains('hidden')"), false);
+    assert.match(await win.webContents.executeJavaScript("document.querySelector('#extendedCoverage').textContent"), /1 of 2 hardware samples/);
+    assert.match(await win.webContents.executeJavaScript("document.querySelector('#extendedCards').textContent"), /eMTB Assist:100%/);
+    assert.match(await win.webContents.executeJavaScript("document.querySelector('#extendedCards').textContent"), /48\.6 V/);
+    assert.match(await win.webContents.executeJavaScript("document.querySelector('#extendedSampleBar').textContent"), /eMTB Assist \[Street\].*48\.6 V.*PWM 64%.*ERPS 410/);
+    assert.equal(await win.webContents.executeJavaScript("document.querySelectorAll('#metrics .metric').length"), 5);
+    assert.equal(await win.webContents.executeJavaScript("document.querySelectorAll('.chart-svg').length"), 2);
+    await win.webContents.executeJavaScript(`
+      telemetrySessions = [buildSession({ name: 'legacy-back.csv', content: 'Timestamp_ISO,Timestamp_UnixMs,Elapsed_Sec,Speed_kmh,Battery_Pct\\n2026-12-01T10:00:00Z,1000,0,20,90' }, 0)];
+      configureFilters(); applyFilter();
+    `);
+    assert.equal(await win.webContents.executeJavaScript("document.querySelector('#extendedPanel').classList.contains('hidden')"), true);
     assert.deepEqual(errors, []);
     await fs.writeFile(path.join(root, 'release', 'qa', 'ui-smoke-result.json'), JSON.stringify({ passed: true, checked: ['phone selection', 'progress', 'disabled controls', 'summary', 'empty destination', 'battery totals above 100', 'battery exclusions', 'all/date/single filters', 'battery light/dark themes', 'undistorted chart axes at 1080p/2K/125% zoom', 'chart focus after resizing', 'hidden-page chart initialization'] }));
     console.log('UI smoke passed: sync, themes, battery totals, charging, missing readings, all/date/single filters, chart axes at 1080p/2K/125% zoom and hidden-page resizing.');

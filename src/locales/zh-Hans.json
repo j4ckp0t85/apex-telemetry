@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "保存评估需要提供 AI 模型信息。",
   "AI_SAVE_EMPTY_RESPONSE": "保存前请先运行一次 AI 评估。",
   "AI_DELETE_SAVED_EVALUATION": "删除评估",
-  "AI_EVALUATION_DELETED_TOAST": "已删除保存的 AI 评估。"
+  "AI_EVALUATION_DELETED_TOAST": "已删除保存的 AI 评估。",
+  "EXTENDED_TELEMETRY": "扩展遥测",
+  "CONTROLLER_HARDWARE_METRICS": "控制器硬件指标",
+  "ELECTRICAL_PROFILE": "电气参数概况",
+  "DRIVETRAIN_LOAD": "传动与扭矩",
+  "CONTROLLER_ENERGY": "控制器能耗",
+  "OSF_MODE_AND_FLAGS": "OSF 模式与状态标志",
+  "HARDWARE_PROVENANCE_COVERAGE": "{hw} / {total} 个硬件采样",
+  "ELECTRICAL_PROFILE_SUMMARY": "最低 {minV} V · 平均 {avgV} V · 平均 {avgA} A (峰值 {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (峰值 {peakDuty}%) · ERPS {avgErps} (峰值 {peakErps}) · 扭矩 {avgTorque} (峰值 {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "本次 {whSession} Wh · 累计 {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "踏频 {avgCadence} rpm (峰值 {peakCadence}) · 骑行者 {avgRider} W (峰值 {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "采样 {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · 扭矩 {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "将鼠标悬停在图表、助力柱或路线点上，以查看控制器 PWM、ERPS、扭矩和标志。"
 }

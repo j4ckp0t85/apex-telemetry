@@ -329,5 +329,18 @@
   "AI_SAVE_MODEL_REQUIRED": "Taarifa za modeli ya AI zinahitajika ili kuhifadhi tathmini.",
   "AI_SAVE_EMPTY_RESPONSE": "Endesha tathmini ya AI kabla ya kuhifadhi.",
   "AI_DELETE_SAVED_EVALUATION": "Futa tathmini",
-  "AI_EVALUATION_DELETED_TOAST": "Tathmini ya AI iliyohifadhiwa imefutwa."
+  "AI_EVALUATION_DELETED_TOAST": "Tathmini ya AI iliyohifadhiwa imefutwa.",
+  "EXTENDED_TELEMETRY": "TELEMETRIA ILIYOPANULIWA",
+  "CONTROLLER_HARDWARE_METRICS": "Vipimo vya maunzi ya kidhibiti",
+  "ELECTRICAL_PROFILE": "Wasifu wa umeme",
+  "DRIVETRAIN_LOAD": "Mfumo wa mwendo na torati",
+  "CONTROLLER_ENERGY": "Nishati ya kidhibiti",
+  "OSF_MODE_AND_FLAGS": "Hali ya OSF na alama",
+  "HARDWARE_PROVENANCE_COVERAGE": "Sampuli {hw} kati ya {total} za maunzi",
+  "ELECTRICAL_PROFILE_SUMMARY": "Chini {minV} V · Wastani {avgV} V · Wastani {avgA} A (kilele {peakA} A)",
+  "DRIVETRAIN_LOAD_SUMMARY": "PWM {avgDuty}% (kilele {peakDuty}%) · ERPS {avgErps} (kilele {peakErps}) · Torati {avgTorque} (kilele {peakTorque})",
+  "CONTROLLER_ENERGY_SUMMARY": "Kipindi {whSession} Wh · Jumla {whTotal} Wh",
+  "HARDWARE_BIOMECHANICS_SUMMARY": "Mwendo wa miguu {avgCadence} rpm (kilele {peakCadence}) · Mpanda {avgRider} W (kilele {peakRider} W)",
+  "EXTENDED_SAMPLE_DETAILS": "Sampuli {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Torati {torque} · {wh} Wh",
+  "HOVER_EXTENDED_SAMPLE_HINT": "Elekeza kishale kwenye chati, upau wa usaidizi au nukta ya njia ili kuona PWM, ERPS, torati na alama."
 }
