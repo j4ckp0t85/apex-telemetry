@@ -7,7 +7,7 @@
 ### Local Telemetry Cockpit, GPS Route Viewer & USB Sync for ApexDrive
 
 [![Release](https://img.shields.io/badge/Release-v1.0.0-blue.svg)](https://github.com)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20(WPD)-0078D6.svg)](https://github.com)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20(WPD)%20%7C%20Linux%20(MTP)-0078D6.svg)](https://github.com)
 [![License](https://img.shields.io/badge/License-Proprietary%20Freeware-red.svg)](LICENSE)
 [![EU AI Act](https://img.shields.io/badge/EU%20AI%20Act-Article%2050%20Compliant-green.svg)](AI_DISCLOSURE.md)
 [![Privacy](https://img.shields.io/badge/Privacy-Local%20CSV%20Processing-brightgreen.svg)](PRIVACY.md)
@@ -20,7 +20,7 @@
 
 **Apex Telemetry** is a desktop cockpit and analysis dashboard built with Electron, tailored specifically for processing electric bicycle telemetry CSV files exported by **ApexDrive**. CSV analysis works locally and offline; the optional map background uses online OpenStreetMap tiles.
 
-It provides deep-dive analytics for ride performance, motor wattage vs. bio-mechanical rider effort, battery discharge curves, thermal profiles, and assist mode distribution. In addition, it integrates a non-destructive, read-only direct USB phone sync engine built on top of the native Windows Portable Devices (WPD) API—eliminating the need for ADB or developer mode.
+It provides deep-dive analytics for ride performance, motor wattage vs. bio-mechanical rider effort, battery discharge curves, thermal profiles, and assist mode distribution. In addition, it integrates a non-destructive, read-only direct USB phone sync engine built on top of the native Windows Portable Devices (WPD) API on Windows and GIO/GVFS + `libmtp` (`MtpReader`) on Linux—eliminating the need for ADB or developer mode.
 
 ---
 
@@ -85,7 +85,7 @@ New 22-column and 31-column recordings preserve `Motor_Power_Source` (`estimated
 * **System Language**: 30 bundled dictionaries covering English, Italian, German, French, Spanish, Portuguese, Simplified and Traditional Chinese, Japanese, Korean, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Punjabi (Gurmukhi), Urdu, Arabic, Persian, Russian, Turkish, Indonesian, Malay, Vietnamese, Thai, Filipino, Swahili, Hausa and Amharic. The primary OS language selects the interface at startup, with English fallback for unavailable languages or scripts. Chinese regional variants select the appropriate script; Arabic, Persian and Urdu use a right-to-left workspace.
 * **Local Dictionaries**: Dashboard text, USB sync guidance and known errors, native folder-dialog title, accessibility labels and the isolated GPS map use bundled dictionaries. No translation service or network connection is needed. Unknown operating-system diagnostics, filenames and CSV field names remain verbatim.
 * **Source Meaning**: Dictionaries use stable `UPPER_SNAKE_CASE` labels (for example, `RIDE_OVERVIEW` and `SAMPLE_INDEX`); English dictionary values are the semantic reference. Values contain plain text and named interpolations, with grammatical plural forms. HTML, emphasis and decorative icons belong to the templates. Translations retain the distinction between reported charge and measured energy, recorded GPS and estimated positions, and percentage points (`pp`) versus percentages.
-* **Release Checks**: `npm test` validates all 30 dictionaries, including plain text, coverage, placeholders, formatting and technical identifiers. `npm run test:ui` uses English for Electron integration checks, including language-loading fallback, sync, maps, themes and map-label fit. Both commands run in the Windows GitHub release workflow before packaging; fixture screenshots are uploaded as a separate verification artifact. Regional UI batches are available for optional manual translation review.
+* **Release Checks**: `npm test` validates all 30 dictionaries, including plain text, coverage, placeholders, formatting and technical identifiers. `npm run test:ui` uses English for Electron integration checks, including language-loading fallback, sync, maps, themes and map-label fit. Both commands run in the Windows and Linux GitHub release workflows before packaging; fixture screenshots are uploaded as separate verification artifacts. Regional UI batches are available for optional manual translation review.
 
 See [_INTERNALDOCS/multilanguage-support.md](_INTERNALDOCS/multilanguage-support.md) for the implementation batches and translation maintenance checklist.
 
@@ -95,8 +95,12 @@ See [_INTERNALDOCS/multilanguage-support.md](_INTERNALDOCS/multilanguage-support
 
 ### Installation
 Official pre-compiled binaries are available under the repository's **Releases** tab:
-* **ApexTelemetry-Setup-1.0.0.exe**: Standard Windows installer (NSIS) with customizable destination directory.
-* **ApexTelemetry-Portable-1.0.0.exe**: Standalone portable executable requiring no installation.
+* **Windows**:
+  * `ApexTelemetry-Setup-<version>.exe`: Standard Windows installer (NSIS) with customizable destination directory.
+  * `ApexTelemetry-Portable-<version>.exe`: Standalone portable executable requiring no installation.
+* **Linux**:
+  * `ApexTelemetry-<version>-x86_64.AppImage`: Portable Linux AppImage bundle.
+  * `ApexTelemetry-<version>-amd64.deb`: Debian/Ubuntu/Linux Mint package.
 
 ### Quick Start
 1. **Launch Apex Telemetry**: Open the application.
@@ -114,20 +118,22 @@ The example is the original recording `telemetry_session_20261010T121124177Z_d69
 
 ---
 
-## 🔌 USB Phone Synchronization (Windows)
+## 🔌 USB Phone Synchronization (Windows & Linux)
 
-> **Platform Note:** Direct USB phone synchronization is currently implemented for **Windows** using the native Windows Portable Devices (WPD) API. On macOS and Linux, users can import CSV files copied locally to their filesystem.
+> **Platform Note:** Direct USB phone synchronization is implemented for **Windows** (using the native Windows Portable Devices / WPD API) and **Linux** (using GIO/GVFS with an automatic `libmtp` fallback for desktops without GVFS). On macOS, users can import CSV files copied locally to their filesystem.
 
 ### Android Setup Steps
 1. Connect your Android phone to your PC using a standard USB data cable.
 2. Unlock the device and select **File transfer / Android Auto** in the USB connection notification.
    *(Note: Charging-only and Photo transfer (PTP) modes will not allow access to the telemetry folder).*
-3. Verify that **Internal storage** appears in Windows File Explorer.
+3. Verify that **Internal storage** appears in your system file manager (Windows File Explorer or Nemo/Files on Linux).
 4. In Apex Telemetry, navigate to **Import data**, click **Find phone**, and then select **Sync CSV files**.
 
 ### Troubleshooting USB Connectivity
-* **Device shows a yellow exclamation mark in Device Manager**:
+* **Windows — Device shows a yellow exclamation mark in Device Manager**:
   Right-click device $\rightarrow$ **Update driver** $\rightarrow$ **Browse my computer for drivers** $\rightarrow$ **Let me pick from a list of available drivers** $\rightarrow$ **Portable Devices** $\rightarrow$ select **MTP USB Device**.
+* **Linux — Phone does not appear or storage is unavailable**:
+  Ensure `gvfs-backends` (default on Linux Mint, Ubuntu, GNOME, MATE, and XFCE) or `libmtp` is installed, unlock the phone, and confirm **File transfer / Android Auto** is selected. On minimal/non-GVFS setups, ensure your user has USB `udev` access (`libmtp-common` rules).
 * **Device disconnects or doesn't appear**: Verify you are using a high-quality USB data cable and a direct USB port (avoid unpowered USB hubs).
 
 ---
@@ -135,28 +141,36 @@ The example is the original recording `telemetry_session_20261010T121124177Z_d69
 ## 🛠️ Development & Building
 
 ### Prerequisites
-* **Node.js**: v22.12.0 or later
-* **Windows Build Tools**: Visual Studio C++ build environment (MSVC) for compiling the native WPD helper binary (`WpdReader.exe`)
+* **Node.js**: v22.12.0 or later (CI builds with Node 24)
+* **Windows Build Tools**: Visual Studio / .NET Framework `csc.exe` (for compiling `native/WpdReader.cs` into `WpdReader.exe`)
+* **Linux Build Tools**: `gcc` (or `clang`), `pkg-config`, and `libglib2.0-dev` (for compiling `native/MtpReader.c` into `MtpReader`)
 
 ### Setup & Run
-```powershell
+On Ubuntu, Debian or Linux Mint, run `./install-linux-deps.sh` to install the
+Linux build and headless UI test packages used by the release workflow
+(including `xvfb`, `openbox`, `xauth` and `dbus-x11`). The script requests your
+sudo password through a secure desktop or terminal prompt; it never stores it.
+An existing `SUDO_ASKPASS` program is respected.
+
+```bash
 # Install dependencies
 npm install
 
-# Build the native WPD helper and launch the Electron application
+# Build the native USB helper for the current OS and launch Electron
 npm start
 ```
 
 ### Packaging Binaries
-```powershell
-# Build Windows installer and portable executable
+```bash
+# Windows: build installer and portable executable
 npm run dist:win
 
-# Build Windows installer only
+# Windows: installer only / portable only
 npm run dist:win:installer
-
-# Build portable executable only
 npm run dist:win:portable
+
+# Linux: build AppImage and Debian (.deb) packages
+npm run dist:linux
 ```
 
 ---
@@ -192,7 +206,7 @@ In compliance with **Regulation (EU) 2024/1689 (European Union AI Act)**:
 ## 📄 License & Distribution Terms
 
 Apex Telemetry is distributed as **Proprietary Freeware (All Rights Reserved)**.
-* **Official Binaries**: Releases are provided exclusively as official installers and portable `.exe` packages via GitHub Releases.
+* **Official Binaries**: Releases are provided exclusively as official packages (Windows NSIS/Portable `.exe` and Linux `.AppImage`/`.deb`) via GitHub Releases.
 * **Restrictions**: Reverse engineering, decompilation, unauthorized modification, or commercial monetization is strictly prohibited.
 * For the complete End User License Agreement, see [LICENSE](LICENSE).
 * Bundled Leaflet and OpenStreetMap attribution are documented in [Third-party notices](THIRD_PARTY_NOTICES.md).

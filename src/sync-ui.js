@@ -87,7 +87,7 @@ window.setupPhoneSync = async function (loadFolder) {
   section.className = 'phone-sync';
   section.setAttribute('aria-labelledby', 'syncHeading');
   section.innerHTML = `<div class="sync-heading"><div><span class="kicker" data-i18n="USB_IMPORT">USB IMPORT</span><h2 id="syncHeading" data-i18n="SYNC_FROM_PHONE">Sync from your phone</h2></div></div>
-    <p class="sync-hint">${i18n.html("PHONE_SYNC_SETUP_INSTRUCTION", {
+    <p id="syncHint" class="sync-hint">${i18n.html("PHONE_SYNC_SETUP_INSTRUCTION", {
       transferMode: i18n.t("PHONE_FILE_TRANSFER_MODE"), dcim: 'DCIM', pictures: 'Pictures'
     }, { transferMode: text => `<b>${text}</b>`, dcim: text => `<b>${text}</b>`, pictures: text => `<b>${text}</b>` })}</p>
     <p id="syncLockedNote" class="sync-locked-note" data-i18n="CHOOSE_FOLDER_TO_ENABLE_SYNC">Choose a CSV folder above to enable phone sync.</p>
@@ -165,10 +165,10 @@ window.setupPhoneSync = async function (loadFolder) {
     else { const p = document.querySelector('#folderPath'); if (p) p.textContent = folder || i18n.t("NO_FOLDER_SELECTED_YET"); }
     el('syncControls').disabled = busy || !supported || !destinationReady;
     el('syncLockedNote').classList.toggle('hidden', destinationReady);
-    el('syncLockedNote').textContent = supported ? i18n.t("CHOOSE_FOLDER_TO_ENABLE_SYNC") : i18n.t("PHONE_SYNC_WINDOWS_ONLY");
+    el('syncLockedNote').textContent = supported ? i18n.t("CHOOSE_FOLDER_TO_ENABLE_SYNC") : i18n.t("PHONE_SYNC_UNSUPPORTED_PLATFORM");
     section.classList.toggle('sync-disabled', !destinationReady || !supported);
     section.setAttribute('aria-disabled', String(!destinationReady || !supported));
-    if (!supported) el('syncStatus').textContent = i18n.t("DIRECT_USB_SYNC_WINDOWS_ONLY");
+    if (!supported) el('syncStatus').textContent = i18n.t("DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM");
     else if (!destinationReady) el('syncStatus').textContent = i18n.t("CHOOSE_FOLDER_TO_ENABLE_SYNC");
     else if (shouldRefresh) refresh(false);
   };
@@ -187,6 +187,11 @@ window.setupPhoneSync = async function (loadFolder) {
   el('syncAuto').addEventListener('change', async () => { try { await api.setAutoSync(el('syncAuto').checked); } catch (error) { el('syncStatus').textContent = i18n.message(error); } });
   try {
     const config = await api.syncConfig(); supported = config.supported;
+    if (config.platform === 'linux' && el('syncHint')) {
+      el('syncHint').innerHTML = i18n.html("PHONE_SYNC_SETUP_LINUX_INSTRUCTION", {
+        transferMode: i18n.t("PHONE_FILE_TRANSFER_MODE"), dcim: 'DCIM', pictures: 'Pictures'
+      }, { transferMode: text => `<b>${text}</b>`, dcim: text => `<b>${text}</b>`, pictures: text => `<b>${text}</b>` });
+    }
     el('syncAuto').checked = !!config.autoSync;
     setDestination(config.telemetryFolder, false);
     if (supported && destinationReady) await refresh(!!config.autoSync);

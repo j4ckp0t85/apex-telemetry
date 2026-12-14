@@ -369,5 +369,12 @@
   "CONTROLLER_ENERGY_SUMMARY": "Fahrt {whSession} Wh · Gesamt {whTotal} Wh",
   "HARDWARE_BIOMECHANICS_SUMMARY": "Trittfrequenz {avgCadence} rpm (Spitze {peakCadence}) · Fahrer {avgRider} W (Spitze {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "Messpunkt {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Drehmoment {torque} · {wh} Wh",
-  "HOVER_EXTENDED_SAMPLE_HINT": "Fahre mit dem Mauszeiger über ein Diagramm, einen Unterstützungsbalken oder die Strecke, um PWM, ERPS, Drehmoment und Flags zu prüfen."
+  "HOVER_EXTENDED_SAMPLE_HINT": "Fahre mit dem Mauszeiger über ein Diagramm, einen Unterstützungsbalken oder die Strecke, um PWM, ERPS, Drehmoment und Flags zu prüfen.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Die Telefonsynchronisierung ist unter Windows und Linux verfügbar.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Direkte USB-Synchronisierung ist unter Windows und Linux verfügbar.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "Direkte Telefonsynchronisierung erfordert derzeit Windows oder Linux. Du kannst weiterhin einen Ordner mit CSV-Dateien auf diesem Computer auswählen.",
+  "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "Das ausgewählte Telefon ist nicht mehr mit diesem Computer verbunden. Prüfe das USB-Kabel, entsperre das Telefon und wähle Dateiübertragung / Android Auto.",
+  "PHONE_PTP_MODE_LINUX_INSTRUCTION": "Das Telefon verwendet Fotoübertragung (PTP), wodurch nur Fotos zugänglich sind. Wähle am Telefon den USB-Modus Dateiübertragung / Android Auto, lasse es entsperrt und warte, bis der interne Speicher erscheint. Starte dann die Synchronisierung erneut.",
+  "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "Verbinde und entsperre dein Telefon und wähle dann {transferMode}. Abgeschlossene Sitzungen werden dem oben ausgewählten CSV-Ordner hinzugefügt. Wenn dein Dateimanager nur {dcim} und {pictures} anzeigt, befindet sich das Telefon im Modus Fotoübertragung (PTP), und Telemetriedateien sind nicht zugänglich.",
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Diese Datei kann nicht sicher hinzugefügt werden ({code}). Wähle einen lokalen Ordner auf einem Dateisystem mit Unterstützung für Hardlinks, etwa ext4."
 }

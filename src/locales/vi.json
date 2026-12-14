@@ -342,5 +342,12 @@
   "CONTROLLER_ENERGY_SUMMARY": "Phiên {whSession} Wh · Tích lũy {whTotal} Wh",
   "HARDWARE_BIOMECHANICS_SUMMARY": "Nhịp đạp {avgCadence} rpm (đỉnh {peakCadence}) · Người đạp {avgRider} W (đỉnh {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "Mẫu {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Mô-men {torque} · {wh} Wh",
-  "HOVER_EXTENDED_SAMPLE_HINT": "Di chuột qua biểu đồ, thanh trợ lực hoặc điểm lộ trình để xem PWM, ERPS, mô-men và cờ."
+  "HOVER_EXTENDED_SAMPLE_HINT": "Di chuột qua biểu đồ, thanh trợ lực hoặc điểm lộ trình để xem PWM, ERPS, mô-men và cờ.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Đồng bộ hóa điện thoại có sẵn trên Windows và Linux.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Đồng bộ hóa trực tiếp USB có sẵn trên Windows và Linux.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "Đồng bộ hóa trực tiếp điện thoại hiện yêu cầu Windows hoặc Linux. Bạn vẫn có thể chọn thư mục chứa các tệp CSV trên máy tính này.",
+  "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "Điện thoại đã chọn không còn kết nối với máy tính này. Kiểm tra cáp USB, mở khóa điện thoại và chọn Truyền tệp / Android Auto.",
+  "PHONE_PTP_MODE_LINUX_INSTRUCTION": "Điện thoại đang sử dụng Truyền ảnh (PTP), tính năng này chỉ hiển thị ảnh. Trên điện thoại, chọn chế độ USB Truyền tệp / Android Auto, giữ cho nó luôn mở khóa và đợi Bộ nhớ trong xuất hiện. Sau đó chạy lại Đồng bộ hóa.",
+  "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "Kết nối và mở khóa điện thoại của bạn, sau đó chọn {transferMode}. Các phiên đã hoàn thành sẽ được thêm vào thư mục CSV đã chọn ở trên. Nếu trình quản lý tệp chỉ hiển thị {dcim} và {pictures} thì điện thoại đang ở chế độ Truyền ảnh (PTP) và các tệp đo từ xa không thể hiển thị.",
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Không thể thêm tệp này một cách an toàn ({code}). Chọn thư mục cục bộ trên hệ thống tệp hỗ trợ liên kết cứng, chẳng hạn như ext4."
 }

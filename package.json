@@ -1,25 +1,29 @@
 {
   "name": "apex-telemetry",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "Offline ApexDrive telemetry dashboard with read-only USB phone sync",
+  "homepage": "https://github.com/j4ckp0t85/apex-telemetry",
+  "desktopName": "apex-telemetry.desktop",
   "author": "Michele Granato",
   "main": "main.js",
   "engines": {
     "node": ">=22.12.0"
   },
   "scripts": {
-    "prestart": "node scripts/build-wpd.js",
+    "prestart": "node scripts/build-native.js",
     "test": "node --test test/*.test.js",
     "test:ui": "node scripts/run-ui-smoke.js",
     "build:wpd": "node scripts/build-wpd.js",
+    "build:mtp": "node scripts/build-mtp.js",
+    "build:native": "node scripts/build-native.js",
     "start": "electron .",
     "clean": "node scripts/clean.js",
-    "dist": "node scripts/build-wpd.js && node scripts/build-icons.js && electron-builder",
+    "dist": "node scripts/build-native.js && node scripts/build-icons.js && electron-builder",
     "dist:win": "node scripts/build-wpd.js && node scripts/build-icons.js && electron-builder --win nsis portable",
     "dist:win:installer": "node scripts/build-wpd.js && node scripts/build-icons.js && electron-builder --win nsis",
     "dist:win:portable": "node scripts/build-wpd.js && node scripts/build-icons.js && electron-builder --win portable",
     "dist:mac": "electron-builder --mac dmg",
-    "dist:linux": "electron-builder --linux AppImage deb"
+    "dist:linux": "node scripts/build-mtp.js && node scripts/build-icons.js && electron-builder --linux AppImage deb"
   },
   "devDependencies": {
     "electron": "44.4.1",
@@ -78,11 +82,27 @@
       ]
     },
     "linux": {
+      "executableName": "apex-telemetry",
+      "syncDesktopName": true,
+      "maintainer": "Michele Granato <michele.granato985@gmail.com>",
+      "vendor": "Michele Granato",
+      "synopsis": "Offline ApexDrive telemetry dashboard with read-only USB phone sync",
+      "extraResources": [{ "from": "native/bin/MtpReader", "to": "mtp/MtpReader" }],
       "target": [
         "AppImage",
         "deb"
       ],
       "category": "Utility"
+    },
+    "appImage": {
+      "artifactName": "ApexTelemetry-${version}-${arch}.${ext}"
+    },
+    "deb": {
+      "artifactName": "ApexTelemetry-${version}-${arch}.${ext}",
+      "recommends": [
+        "libappindicator3-1",
+        "gvfs-backends"
+      ]
     }
   }
 }

@@ -1,4 +1,4 @@
-﻿# ⚖️ Legal Disclaimer & Terms of Use
+# ⚖️ Legal Disclaimer & Terms of Use
 
 **PLEASE READ THIS DOCUMENT CAREFULLY BEFORE USING APEX TELEMETRY.**
 
@@ -10,7 +10,7 @@ By downloading, installing, compiling, accessing, or using **APEX TELEMETRY** ("
 
 * **Proprietary Software**: APEX TELEMETRY is proprietary software. All intellectual property, UI designs, charting logic, synchronization engines, native binaries, assets, and documentation are the exclusive property of the author.
 * **No Reverse Engineering / Commercial Exploitation**: Decompilation, disassembling, reverse engineering, unauthorized redistribution, selling, repackaging, or embedding of this software into commercial products or services is strictly prohibited.
-* **Official Releases**: Official pre-compiled binaries (Windows Installer NSIS and Portable `.exe`) are distributed exclusively via the official repository's **Releases** page on GitHub. Do not download builds from untrusted third-party sources.
+* **Official Releases**: Official pre-compiled binaries (Windows Installer NSIS / Portable `.exe` and Linux `.AppImage` / `.deb`) are distributed exclusively via the official repository's **Releases** page on GitHub. Do not download builds from untrusted third-party sources.
 
 ---
 
@@ -36,7 +36,7 @@ TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE AUTHOR,
 
 ## 4. Hardware, USB & File Safety
 
-* **Read-Only USB Operations**: APEX TELEMETRY's phone synchronization module is designed to interact with mobile devices via the Windows Portable Devices (WPD) API in a **read-only** manner. While the application never issues delete, overwrite, or modification commands to connected phones, users remain responsible for backing up their files and safely disconnecting devices.
+* **Read-Only USB Operations**: APEX TELEMETRY's phone synchronization module is designed to interact with mobile devices via the Windows Portable Devices (WPD) API on Windows and GIO/GVFS / `libmtp` on Linux in a **read-only** manner. While the application never issues delete, overwrite, or modification commands to connected phones, users remain responsible for backing up their files and safely disconnecting devices.
 * **Third-Party Drivers & Cables**: Stability and performance during USB operations depend on host operating system drivers (MTP/WPD drivers), USB cables, and phone firmware. The developers accept zero responsibility for any device disconnects, driver crashes, or communication failures during transfer.
 * **Firmware & Telemetry Logs**: The telemetry data visualized by this application originates from external companion apps (such as APEX DRIVE) and third-party motor hardware/firmware. The developers are not liable for inaccurate hardware readings, sensor drift, or miscalibrated configuration values.
 * **GPS Route Display**: The map connects recorded positions and may estimate short missing stretches. Straight connections do not establish the actual trail, passability or terrain safety. Longer gaps are left disconnected. This post-ride viewer is not a navigation or mountain-safety service. Online map background availability depends on the tile provider.

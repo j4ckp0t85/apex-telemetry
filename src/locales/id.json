@@ -342,5 +342,12 @@
   "CONTROLLER_ENERGY_SUMMARY": "Sesi {whSession} Wh · Kumulatif {whTotal} Wh",
   "HARDWARE_BIOMECHANICS_SUMMARY": "Kadens {avgCadence} rpm (puncak {peakCadence}) · Pengendara {avgRider} W (puncak {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "Sampel {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Torsi {torque} · {wh} Wh",
-  "HOVER_EXTENDED_SAMPLE_HINT": "Arahkan kursor ke grafik, bilah bantuan, atau titik rute untuk melihat PWM, ERPS, torsi, dan penanda."
+  "HOVER_EXTENDED_SAMPLE_HINT": "Arahkan kursor ke grafik, bilah bantuan, atau titik rute untuk melihat PWM, ERPS, torsi, dan penanda.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Sinkronisasi telepon tersedia di Windows dan Linux.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Sinkronisasi USB langsung tersedia di Windows dan Linux.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "Sinkronisasi telepon langsung saat ini memerlukan Windows atau Linux. Anda masih dapat memilih folder file CSV di komputer ini.",
+  "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "Ponsel yang dipilih tidak lagi terhubung ke komputer ini. Periksa kabel USB, buka kunci ponsel, dan pilih Transfer file / Android Auto.",
+  "PHONE_PTP_MODE_LINUX_INSTRUCTION": "Ponsel ini menggunakan Transfer foto (PTP), yang hanya menampilkan foto. Di ponsel pilih mode USB Transfer file / Android Auto, biarkan tidak terkunci, dan tunggu hingga Penyimpanan internal muncul. Kemudian jalankan Sinkronisasi lagi.",
+  "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "Hubungkan dan buka kunci ponsel Anda, lalu pilih {transferMode}. Sesi yang telah selesai ditambahkan ke folder CSV yang dipilih di atas. Jika pengelola file Anda hanya menampilkan {dcim} dan {pictures}, ponsel berada dalam mode Transfer foto (PTP) dan file telemetri tidak dapat diekspos.",
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Tidak dapat menambahkan file ini dengan aman ({code}). Pilih folder lokal pada sistem file yang mendukung hard link, seperti ext4."
 }

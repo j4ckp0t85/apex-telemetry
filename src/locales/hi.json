@@ -342,5 +342,12 @@
   "CONTROLLER_ENERGY_SUMMARY": "सत्र {whSession} Wh · संचयी {whTotal} Wh",
   "HARDWARE_BIOMECHANICS_SUMMARY": "कैडेंस {avgCadence} rpm (शिखर {peakCadence}) · राइडर {avgRider} W (शिखर {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "नमूना {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · टॉर्क {torque} · {wh} Wh",
-  "HOVER_EXTENDED_SAMPLE_HINT": "कंट्रोलर ड्यूटी, ERPS, टॉर्क और फ़्लैग देखने के लिए चार्ट, असिस्ट बार या मार्ग बिंदु पर होवर करें।"
+  "HOVER_EXTENDED_SAMPLE_HINT": "कंट्रोलर ड्यूटी, ERPS, टॉर्क और फ़्लैग देखने के लिए चार्ट, असिस्ट बार या मार्ग बिंदु पर होवर करें।",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "फ़ोन सिंक Windows और Linux पर उपलब्ध है।",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Windows और Linux पर डायरेक्ट USB सिंक उपलब्ध है।",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "डायरेक्ट फ़ोन सिंक के लिए वर्तमान में Windows या Linux की आवश्यकता होती है। आप अभी भी इस कंप्यूटर पर CSV फ़ाइलों का एक फ़ोल्डर चुन सकते हैं।",
+  "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "चयनित फ़ोन अब इस कंप्यूटर से कनेक्ट नहीं है। USB केबल की जाँच करें, फ़ोन को अनलॉक करें, और फ़ाइल स्थानांतरण / Android Auto चुनें।",
+  "PHONE_PTP_MODE_LINUX_INSTRUCTION": "फोन फोटो ट्रांसफर (PTP) का उपयोग कर रहा है, जो केवल तस्वीरें प्रदर्शित करता है। फोन पर USB मोड फ़ाइल ट्रांसफर / Android Auto चुनें, इसे अनलॉक रखें, और इंटरनल स्टोरेज दिखाई देने तक प्रतीक्षा करें। फिर सिंक को दोबारा चलाएँ।",
+  "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "अपने फोन को कनेक्ट और अनलॉक करें, फिर {transferMode} चुनें। पूर्ण सत्र ऊपर चयनित CSV फ़ोल्डर में जोड़े जाते हैं। यदि आपका फ़ाइल प्रबंधक केवल {dcim} और {pictures} दिखाता है, तो फोन फोटो ट्रांसफर (PTP) मोड में है और टेलीमेट्री फ़ाइलें प्रदर्शित नहीं की जा सकतीं।",
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "इस फ़ाइल ({code}) को सुरक्षित रूप से नहीं जोड़ा जा सकता। एक स्थानीय फ़ोल्डर चुनें जो हार्ड लिंक का समर्थन करने वाले फ़ाइल सिस्टम पर हो, जैसे ext4।"
 }

@@ -328,13 +328,13 @@ app.whenReady().then(async () => {
 
     // 5. Cancellation while in-flight, live progress capture, and elapsed time splitting (min, h, d).
     aiMode = 'hang';
-    await run("document.querySelector('#aiStartBtn').click()");
-    await until("!document.querySelector('#aiCancelBtn').classList.contains('hidden')");
-    await win.webContents.capturePage();
-    await delay(120);
-    await fs.writeFile(path.join(root, 'release', 'qa', 'ai-evaluation-progress-dark.png'), (await win.webContents.capturePage()).toPNG());
-    await run("window.__origDateNow = Date.now; window.__elapsedOffsetMs = 0; Date.now = () => window.__origDateNow() + window.__elapsedOffsetMs; true;");
+    await run("window.__origDateNow = Date.now; window.__frozenBase = window.__origDateNow(); window.__elapsedOffsetMs = 0; Date.now = () => window.__frozenBase + window.__elapsedOffsetMs; true;");
     try {
+      await run("document.querySelector('#aiStartBtn').click()");
+      await until("!document.querySelector('#aiCancelBtn').classList.contains('hidden')");
+      await win.webContents.capturePage();
+      await delay(120);
+      await fs.writeFile(path.join(root, 'release', 'qa', 'ai-evaluation-progress-dark.png'), (await win.webContents.capturePage()).toPNG());
       await run("window.__elapsedOffsetMs = 65200;");
       await until("document.querySelector('#aiElapsed').textContent === '1 min 5 s'");
       await run("window.__elapsedOffsetMs = 3725200;");
@@ -342,7 +342,7 @@ app.whenReady().then(async () => {
       await run("window.__elapsedOffsetMs = 90065200;");
       await until("document.querySelector('#aiElapsed').textContent === '1 d 1 h 1 min 5 s'");
     } finally {
-      await run("if (window.__origDateNow) { Date.now = window.__origDateNow; delete window.__origDateNow; delete window.__elapsedOffsetMs; }");
+      await run("if (window.__origDateNow) { Date.now = window.__origDateNow; delete window.__origDateNow; delete window.__frozenBase; delete window.__elapsedOffsetMs; }");
     }
     await run("document.querySelector('#aiCancelBtn').click()");
     await until("!document.querySelector('#aiErrorBox').classList.contains('hidden')");

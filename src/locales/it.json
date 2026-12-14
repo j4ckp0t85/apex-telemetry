@@ -369,5 +369,12 @@
   "CONTROLLER_ENERGY_SUMMARY": "Sessione {whSession} Wh · Cumulativa {whTotal} Wh",
   "HARDWARE_BIOMECHANICS_SUMMARY": "Cadenza {avgCadence} rpm (picco {peakCadence}) · Ciclista {avgRider} W (picco {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "Campione {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Coppia {torque} · {wh} Wh",
-  "HOVER_EXTENDED_SAMPLE_HINT": "Passa il puntatore su un grafico, una barra assistenza o il percorso per esaminare PWM, ERPS, coppia e flag."
+  "HOVER_EXTENDED_SAMPLE_HINT": "Passa il puntatore su un grafico, una barra assistenza o il percorso per esaminare PWM, ERPS, coppia e flag.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "La sincronizzazione del telefono è disponibile su Windows e Linux.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "La sincronizzazione USB diretta è disponibile su Windows e Linux.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "La sincronizzazione diretta del telefono richiede attualmente Windows o Linux. Puoi comunque selezionare una cartella di file CSV su questo computer.",
+  "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "Il telefono selezionato non è più collegato a questo computer. Controlla il cavo USB, sblocca il telefono e seleziona Trasferimento file / Android Auto.",
+  "PHONE_PTP_MODE_LINUX_INSTRUCTION": "Il telefono è in modalità Trasferimento foto (PTP), che rende disponibili solo le foto. Sul telefono scegli la modalità USB Trasferimento file / Android Auto, tienilo sbloccato e attendi che compaia la memoria interna. Quindi avvia nuovamente la sincronizzazione.",
+  "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "Collega e sblocca il telefono, quindi seleziona {transferMode}. Le sessioni completate vengono aggiunte alla cartella CSV selezionata qui sopra. Se il gestore file mostra solo {dcim} e {pictures}, il telefono è in modalità Trasferimento foto (PTP) e i file di telemetria non possono essere resi disponibili.",
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Impossibile aggiungere questo file in sicurezza ({code}). Scegli una cartella locale su un file system che supporti i collegamenti fisici, ad esempio ext4."
 }

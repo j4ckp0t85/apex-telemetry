@@ -2,7 +2,7 @@ const { app, BrowserWindow, dialog, ipcMain, shell, screen } = require('electron
 const fs = require('fs').promises;
 const fsSync = require('fs');
 const path = require('path');
-const { createTransport } = require('./lib/wpd-transport');
+const { createTransport, isSupportedPlatform } = require('./lib/wpd-transport');
 const { sync } = require('./lib/sync-engine');
 const { resolveWindowState, trackWindowState } = require('./lib/window-state');
 const { configureMapNetwork } = require('./lib/map-network');
@@ -133,7 +133,7 @@ ipcMain.handle('save-folder', async (_, folder) => {
   await updateSettings({ telemetryFolder: folder });
 });
 
-ipcMain.handle('sync-config', async () => ({ ...await readSettings(), supported: process.platform === 'win32' }));
+ipcMain.handle('sync-config', async () => ({ ...await readSettings(), supported: isSupportedPlatform(), platform: process.platform }));
 ipcMain.handle('sync-auto', async (_, enabled) => updateSettings({ autoSync: enabled === true }));
 ipcMain.handle('sync-devices', async () => createTransport(app).devices());
 ipcMain.handle('sync-cancel', () => { syncAbort?.abort(); });

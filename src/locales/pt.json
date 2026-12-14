@@ -369,5 +369,12 @@
   "CONTROLLER_ENERGY_SUMMARY": "Sessão {whSession} Wh · Acumulado {whTotal} Wh",
   "HARDWARE_BIOMECHANICS_SUMMARY": "Cadência {avgCadence} rpm (pico {peakCadence}) · Ciclista {avgRider} W (pico {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "Amostra {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Torque {torque} · {wh} Wh",
-  "HOVER_EXTENDED_SAMPLE_HINT": "Passe o cursor sobre um gráfico, barra de assistência ou ponto do percurso para inspecionar PWM, ERPS, torque e sinalizadores."
+  "HOVER_EXTENDED_SAMPLE_HINT": "Passe o cursor sobre um gráfico, barra de assistência ou ponto do percurso para inspecionar PWM, ERPS, torque e sinalizadores.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "A sincronização do telefone está disponível no Windows e no Linux.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "A sincronização USB direta está disponível no Windows e no Linux.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "A sincronização direta do telefone requer atualmente o Windows ou o Linux. Pode continuar a selecionar uma pasta com ficheiros CSV neste computador.",
+  "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "O telefone selecionado já não está ligado a este computador. Verifique o cabo USB, desbloqueie o telefone e selecione Transferência de ficheiros / Android Auto.",
+  "PHONE_PTP_MODE_LINUX_INSTRUCTION": "O telefone está no modo Transferência de fotografias (PTP), que só disponibiliza fotografias. No telefone, escolha o modo USB Transferência de ficheiros / Android Auto, mantenha-o desbloqueado e aguarde que o armazenamento interno apareça. Depois volte a iniciar a sincronização.",
+  "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "Ligue e desbloqueie o telefone e selecione {transferMode}. As sessões concluídas são adicionadas à pasta CSV selecionada acima. Se o gestor de ficheiros mostrar apenas {dcim} e {pictures}, o telefone está no modo Transferência de fotografias (PTP) e os ficheiros de telemetria não estão acessíveis.",
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Não é possível adicionar este ficheiro em segurança ({code}). Escolha uma pasta local num sistema de ficheiros que suporte ligações físicas, como ext4."
 }

@@ -28,6 +28,28 @@ if (!sourceImage) {
   process.exit(1);
 }
 
+if (process.platform !== 'win32') {
+  const required = [
+    path.join(buildDir, 'icon.png'),
+    path.join(assetsDir, 'icon.png'),
+    path.join(srcAssetsDir, 'icon.png'),
+    path.join(srcAssetsDir, 'icon-64.png'),
+    path.join(srcAssetsDir, 'icon-32.png')
+  ];
+  const missing = required.filter(p => !fs.existsSync(p));
+  if (missing.length) {
+    console.error('Missing prebuilt PNG icon assets on non-Windows platform:', missing);
+    process.exit(1);
+  }
+  fs.copyFileSync(path.join(buildDir, 'icon.png'), path.join(projectRoot, 'icon.png'));
+  fs.copyFileSync(path.join(buildDir, 'icon.png'), path.join(projectRoot, 'apex_telemetry_icon.png'));
+  fs.copyFileSync(path.join(srcAssetsDir, 'icon-64.png'), path.join(srcDir, 'icon-64.png'));
+  fs.copyFileSync(path.join(srcAssetsDir, 'icon-32.png'), path.join(srcDir, 'icon-32.png'));
+  fs.copyFileSync(path.join(srcAssetsDir, 'icon.png'), path.join(srcDir, 'icon.png'));
+  console.log('Verified and synchronized prebuilt icon assets.');
+  process.exit(0);
+}
+
 console.log(`Building application icons from repository source: ${path.relative(projectRoot, sourceImage)}`);
 
 // Resize into PNG variants using PowerShell System.Drawing

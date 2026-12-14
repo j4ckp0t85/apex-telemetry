@@ -342,5 +342,12 @@
   "CONTROLLER_ENERGY_SUMMARY": "جلسه {whSession} Wh · تجمعی {whTotal} Wh",
   "HARDWARE_BIOMECHANICS_SUMMARY": "ریتم رکاب {avgCadence} rpm (بیشینه {peakCadence}) · دوچرخه‌سوار {avgRider} W (بیشینه {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "نمونه {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · گشتاور {torque} · {wh} Wh",
-  "HOVER_EXTENDED_SAMPLE_HINT": "برای بررسی PWM، ERPS، گشتاور و پرچم‌ها، نشانگر را روی نمودار، نوار کمک یا نقطه مسیر ببرید."
+  "HOVER_EXTENDED_SAMPLE_HINT": "برای بررسی PWM، ERPS، گشتاور و پرچم‌ها، نشانگر را روی نمودار، نوار کمک یا نقطه مسیر ببرید.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "همگام‌سازی تلفن در Windows و Linux در دسترس است.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "همگام‌سازی مستقیم USB در Windows و Linux موجود است.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "همگام‌سازی مستقیم تلفن در حال حاضر به Windows یا Linux نیاز دارد. همچنان می‌توانید پوشه‌ای از فایل‌های CSV را در این رایانه انتخاب کنید.",
+  "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "تلفن انتخاب‌شده دیگر به این رایانه متصل نیست. کابل USB را بررسی کنید، قفل گوشی را باز کنید و انتقال فایل / Android Auto را انتخاب کنید.",
+  "PHONE_PTP_MODE_LINUX_INSTRUCTION": "تلفن از انتقال عکس (PTP) استفاده می‌کند که فقط عکس‌ها را نمایش می‌دهد. در تلفن حالت USB انتقال فایل / Android Auto را انتخاب کنید، قفل آن را باز نگه دارید و منتظر بمانید تا حافظه داخلی ظاهر شود. سپس دوباره Sync را اجرا کنید.",
+  "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "تلفن خود را وصل کرده و قفل آن را باز کنید، سپس {transferMode} را انتخاب کنید. جلسات تکمیل‌شده به پوشه CSV انتخاب‌شده در بالا اضافه می‌شوند. اگر مدیر فایل شما فقط {dcim} و {pictures} را نشان می‌دهد، گوشی در حالت انتقال عکس (PTP) است و فایل‌های تله‌متری قابل نمایش نیستند.",
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "نمی‌توان این فایل را با اطمینان اضافه کرد ({code}). یک پوشه محلی در فایل‌سیستمی انتخاب کنید که از پیوندهای سخت پشتیبانی می‌کند، مانند ext4."
 }

@@ -43,7 +43,7 @@ for (const locale of supported) {
 }
 
 test('language follows the primary OS language and falls back to English', () => {
-  for (const [value, expected] of [['it-IT', 'it'], ['DE-at', 'de'], ['fr_CA', 'fr'], ['es-419', 'es'], ['pt-BR', 'pt'], ['en-AU', 'en'], ['ja-JP', 'ja'], ['tl-PH', 'fil'], ['zh-CN', 'zh-Hans'], ['zh-SG', 'zh-Hans'], ['zh-TW', 'zh-Hant'], ['zh-HK', 'zh-Hant'], ['zh-MO', 'zh-Hant'], ['zh-Hant-CN', 'zh-Hant'], ['zh-Hans-TW', 'zh-Hans'], ['pa-Guru-IN', 'pa'], ['pa-Arab-PK', 'en'], ['pa-PK', 'en'], ['hi-Latn', 'en'], ['zh-Latn', 'en'], ['eo', 'en'], ['', 'en'], [null, 'en']]) assert.equal(resolveLocale(value), expected);
+  for (const [value, expected] of [['it-IT', 'it'], ['it_IT.UTF-8', 'it'], ['DE-at', 'de'], ['de_DE@euro', 'de'], ['fr_CA', 'fr'], ['es-419', 'es'], ['pt-BR', 'pt'], ['en-AU', 'en'], ['ja-JP', 'ja'], ['tl-PH', 'fil'], ['zh-CN', 'zh-Hans'], ['zh-SG', 'zh-Hans'], ['zh-TW', 'zh-Hant'], ['zh-HK', 'zh-Hant'], ['zh-MO', 'zh-Hant'], ['zh-Hant-CN', 'zh-Hant'], ['zh-Hans-TW', 'zh-Hans'], ['pa-Guru-IN', 'pa'], ['pa-Arab-PK', 'en'], ['pa-PK', 'en'], ['hi-Latn', 'en'], ['zh-Latn', 'en'], ['eo', 'en'], ['C.UTF-8', 'en'], ['', 'en'], [null, 'en']]) assert.equal(resolveLocale(value), expected);
   assert.equal(systemLocalization({ getPreferredSystemLanguages: () => ['it-IT'], getLocale: () => 'en-US' }).locale, 'it-IT');
   assert.equal(systemLocalization({ getPreferredSystemLanguages: () => ['eo', 'it-IT'] }).locale, 'en');
   assert.equal(systemLocalization({ getPreferredSystemLanguages: () => [] }).locale, 'en');
@@ -105,6 +105,9 @@ test('known backend/native diagnostics translate while paths and unknown diagnos
   assert.equal(it.message('INVALID_GPS_COORDINATE'), 'INVALID_GPS_COORDINATE', 'Diagnostics are recognized by English values, not symbolic IDs');
   assert.equal(it.message('Sync cancelled. Completed copies are preserved.'), it.t('SYNC_CANCELLED_NOTICE'));
   assert.equal(it.message('Cannot safely add this file (EXDEV). Choose a local folder that supports hard links, such as NTFS.'), it.t('FILE_ADD_UNSAFE_NOTICE', { code: 'EXDEV' }));
+  assert.equal(it.message('Cannot safely add this file (EXDEV). Choose a local folder on a filesystem that supports hard links, such as ext4.'), it.t('FILE_ADD_UNSAFE_LINUX_NOTICE', { code: 'EXDEV' }));
+  assert.equal(it.message('The selected phone is no longer connected to this computer. Check the USB cable, unlock the phone, and select File transfer / Android Auto.'), it.t('PHONE_DISCONNECTED_LINUX_INSTRUCTION'));
+  assert.equal(it.message('The phone is using Photo transfer (PTP), which exposes only photos. On the phone choose USB mode File transfer / Android Auto, keep it unlocked, and wait for Internal storage to appear. Then run Sync again.'), it.t('PHONE_PTP_MODE_LINUX_INSTRUCTION'));
   const ar = create('ar', require('../src/locales/ar.json'), english);
   for (const diagnostic of ['Unknown OS error: 12%', 'Unknown OS error: 12 km', 'File transfer / Android Auto']) {
     assert.equal(ar.message(diagnostic), diagnostic, 'Template fragments must not reinterpret unknown diagnostics');

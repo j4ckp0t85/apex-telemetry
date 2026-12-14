@@ -8,6 +8,7 @@ const { resolveWindowState, trackWindowState } = require('../lib/window-state');
 
 const root = path.join(__dirname, '..');
 const profileDir = path.join(root, 'release', 'qa', 'window-state-test-profile');
+const boundsTolerance = process.platform === 'linux' ? 8 : 0;
 app.setPath('userData', profileDir);
 
 setTimeout(() => {
@@ -31,6 +32,13 @@ function readSettings() {
 function writeSettings(data) {
   fsSync.mkdirSync(profileDir, { recursive: true });
   fsSync.writeFileSync(settingsFile(), JSON.stringify(data, null, 2), 'utf8');
+}
+
+async function waitForMaximized(win, expected) {
+  for (let i = 0; i < 60; i++) {
+    if (win.isMaximized() === expected) return;
+    await new Promise(resolve => setTimeout(resolve, 25));
+  }
 }
 
 app.whenReady().then(async () => {
@@ -71,6 +79,9 @@ app.whenReady().then(async () => {
     const targetResizeWidth = maxAreaWidth >= 1250 ? 1250 : 1060;
     const targetResizeHeight = maxAreaHeight >= 820 ? 820 : 720;
     win1.setBounds({ width: targetResizeWidth, height: targetResizeHeight, x: 60, y: 70 });
+    const actualBounds1 = win1.getBounds();
+    assert.ok(Math.abs(actualBounds1.width - targetResizeWidth) <= boundsTolerance);
+    assert.ok(Math.abs(actualBounds1.height - targetResizeHeight) <= boundsTolerance);
     win1.emit('resize');
     win1.emit('move');
 
@@ -80,14 +91,14 @@ app.whenReady().then(async () => {
 
     const savedAfterStep1 = readSettings().windowState;
     assert.ok(savedAfterStep1, 'windowState should be saved');
-    assert.equal(savedAfterStep1.width, targetResizeWidth);
-    assert.equal(savedAfterStep1.height, targetResizeHeight);
+    assert.equal(savedAfterStep1.width, actualBounds1.width);
+    assert.equal(savedAfterStep1.height, actualBounds1.height);
     assert.equal(savedAfterStep1.isMaximized, false);
 
     // Step 2: Reopen window -> restores resized bounds, user maximizes it
     let state2 = resolveWindowState(readSettings().windowState, displays);
-    assert.equal(state2.width, targetResizeWidth);
-    assert.equal(state2.height, targetResizeHeight);
+    assert.equal(state2.width, actualBounds1.width);
+    assert.equal(state2.height, actualBounds1.height);
     assert.equal(state2.isMaximized, false);
 
     const win2 = new BrowserWindow({
@@ -97,6 +108,9 @@ app.whenReady().then(async () => {
       minWidth: 1060,
       minHeight: 720
     });
+    const actualBounds2 = win2.getBounds();
+    assert.ok(Math.abs(actualBounds2.width - state2.width) <= boundsTolerance);
+    assert.ok(Math.abs(actualBounds2.height - state2.height) <= boundsTolerance);
 
     const tracker2 = trackWindowState(win2, updated => {
       writeSettings({ ...readSettings(), windowState: updated });
@@ -109,6 +123,7 @@ app.whenReady().then(async () => {
 
     // User maximizes the window
     win2.maximize();
+    await waitForMaximized(win2, true);
     assert.equal(win2.isMaximized(), true);
 
     // Close window while maximized
@@ -119,8 +134,8 @@ app.whenReady().then(async () => {
     assert.ok(savedAfterStep2, 'windowState should be saved');
     assert.equal(savedAfterStep2.isMaximized, true);
     // Unmaximized dimensions must be preserved
-    assert.equal(savedAfterStep2.width, targetResizeWidth);
-    assert.equal(savedAfterStep2.height, targetResizeHeight);
+    assert.equal(savedAfterStep2.width, actualBounds2.width);
+    assert.equal(savedAfterStep2.height, actualBounds2.height);
 
     // Step 3: Reopen window -> auto opens in full size (maximized)
     let state3 = resolveWindowState(readSettings().windowState, displays);
@@ -136,6 +151,7 @@ app.whenReady().then(async () => {
 
     if (state3.isMaximized) {
       win3.maximize();
+      await waitForMaximized(win3, true);
     }
 
     assert.equal(win3.isMaximized(), true, 'Window should auto open in full size (maximized)');
@@ -151,6 +167,7 @@ app.whenReady().then(async () => {
 
     // User unmaximizes
     win3.unmaximize();
+    await waitForMaximized(win3, false);
     assert.equal(win3.isMaximized(), false);
 
     // Close window
@@ -159,8 +176,8 @@ app.whenReady().then(async () => {
 
     const savedAfterStep3 = readSettings().windowState;
     assert.equal(savedAfterStep3.isMaximized, false);
-    assert.equal(savedAfterStep3.width, targetResizeWidth);
-    assert.equal(savedAfterStep3.height, targetResizeHeight);
+    assert.ok(Math.abs(savedAfterStep3.width - savedAfterStep2.width) <= boundsTolerance);
+    assert.ok(Math.abs(savedAfterStep3.height - savedAfterStep2.height) <= boundsTolerance);
 
     console.log('Window persistence integration test passed successfully!');
     app.exit(0);

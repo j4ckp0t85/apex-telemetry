@@ -342,5 +342,12 @@
   "CONTROLLER_ENERGY_SUMMARY": "Kipindi {whSession} Wh · Jumla {whTotal} Wh",
   "HARDWARE_BIOMECHANICS_SUMMARY": "Mwendo wa miguu {avgCadence} rpm (kilele {peakCadence}) · Mpanda {avgRider} W (kilele {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "Sampuli {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Torati {torque} · {wh} Wh",
-  "HOVER_EXTENDED_SAMPLE_HINT": "Elekeza kishale kwenye chati, upau wa usaidizi au nukta ya njia ili kuona PWM, ERPS, torati na alama."
+  "HOVER_EXTENDED_SAMPLE_HINT": "Elekeza kishale kwenye chati, upau wa usaidizi au nukta ya njia ili kuona PWM, ERPS, torati na alama.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Usawazishaji wa simu unapatikana kwenye Windows na Linux.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Usawazishaji wa USB wa moja kwa moja unapatikana kwenye Windows na Linux.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "Usawazishaji wa simu moja kwa moja kwa sasa unahitaji Windows au Linux. Bado unaweza kuchagua folda ya faili za CSV kwenye kompyuta hii.",
+  "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "Simu iliyochaguliwa haijaunganishwa tena kwenye kompyuta hii. Angalia kebo ya USB, fungua simu, na uchague Uhamisho wa faili / Android Auto.",
+  "PHONE_PTP_MODE_LINUX_INSTRUCTION": "Simu inatumia uhamishaji wa picha (PTP), unaoonyesha picha pekee. Kwenye simu, chagua hali ya USB ya Uhamisho wa faili / Android Auto, iache ikiwa imefunguliwa, kisha subiri Hifadhi ya ndani ionekane. Baada ya hapo endesha Usawazishaji tena.",
+  "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "Unganisha na ufungue simu yako, kisha uchague {transferMode}. Vipindi vilivyokamilishwa huongezwa kwenye folda ya CSV iliyochaguliwa hapo juu. Ikiwa kidhibiti chako cha faili kinaonyesha {dcim} na {pictures} pekee, simu iko katika hali ya uhamishaji picha (PTP) na faili za telemetry haziwezi kufichuliwa.",
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Haiwezi kuongeza faili hii kwa usalama ({code}). Chagua folda ya ndani kwenye mfumo wa faili unaotumia viungo ngumu, kama vile ext4."
 }

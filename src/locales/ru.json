@@ -342,5 +342,12 @@
   "CONTROLLER_ENERGY_SUMMARY": "Сессия {whSession} Wh · Всего {whTotal} Wh",
   "HARDWARE_BIOMECHANICS_SUMMARY": "Каденс {avgCadence} rpm (пик {peakCadence}) · Райдер {avgRider} W (пик {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "Отсчёт {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Момент {torque} · {wh} Wh",
-  "HOVER_EXTENDED_SAMPLE_HINT": "Наведите указатель на график, полосу ассиста или точку маршрута, чтобы просмотреть PWM, ERPS, момент и флаги."
+  "HOVER_EXTENDED_SAMPLE_HINT": "Наведите указатель на график, полосу ассиста или точку маршрута, чтобы просмотреть PWM, ERPS, момент и флаги.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Синхронизация телефона доступна в Windows и Linux.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Прямая синхронизация USB доступна в Windows и Linux.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "Для прямой синхронизации телефона в настоящее время требуется Windows или Linux. Вы по-прежнему можете выбрать папку с файлами CSV на этом компьютере.",
+  "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "Выбранный телефон больше не подключен к этому компьютеру. Проверьте кабель USB, разблокируйте телефон и выберите «Передача файлов / Android Auto».",
+  "PHONE_PTP_MODE_LINUX_INSTRUCTION": "В телефоне используется передача фотографий (PTP), при которой отображаются только фотографии. На телефоне выберите режим USB «Передача файлов / Android Auto», оставьте его разблокированным и подождите, пока появится «Внутреннее хранилище». Затем снова запустите синхронизацию.",
+  "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "Подключите и разблокируйте телефон, затем выберите {transferMode}. Завершенные сеансы добавляются в выбранную выше папку CSV. Если файловый менеджер отображает только {dcim} и {pictures}, телефон находится в режиме передачи фотографий (PTP) и файлы телеметрии недоступны.",
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Невозможно безопасно добавить этот файл ({code}). Выберите локальную папку на файловой системе, поддерживающей жесткие ссылки, например ext4."
 }

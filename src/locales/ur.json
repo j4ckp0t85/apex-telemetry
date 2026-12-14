@@ -342,5 +342,12 @@
   "CONTROLLER_ENERGY_SUMMARY": "سیشن {whSession} Wh · مجموعی {whTotal} Wh",
   "HARDWARE_BIOMECHANICS_SUMMARY": "کیڈینس {avgCadence} rpm (زیادہ سے زیادہ {peakCadence}) · رائیڈر {avgRider} W (زیادہ سے زیادہ {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "نمونہ {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · ٹارک {torque} · {wh} Wh",
-  "HOVER_EXTENDED_SAMPLE_HINT": "PWM، ERPS، ٹارک اور فلیگز دیکھنے کے لیے چارٹ، اسسٹ بار یا روٹ پوائنٹ پر ہوور کریں۔"
+  "HOVER_EXTENDED_SAMPLE_HINT": "PWM، ERPS، ٹارک اور فلیگز دیکھنے کے لیے چارٹ، اسسٹ بار یا روٹ پوائنٹ پر ہوور کریں۔",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "فون سنک Windows اور Linux پر دستیاب ہے۔",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Windows اور Linux پر براہ راست USB مطابقت پذیری دستیاب ہے۔",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "براہ راست فون کی مطابقت پذیری کے لیے فی الحال Windows یا Linux کی ضرورت ہے۔ آپ اب بھی اس کمپیوٹر پر CSV فائلوں کا فولڈر منتخب کر سکتے ہیں۔",
+  "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "منتخب فون اب اس کمپیوٹر سے منسلک نہیں ہے۔ USB کیبل چیک کریں، فون کو غیر مقفل کریں، اور فائل ٹرانسفر / Android Auto کو منتخب کریں۔",
+  "PHONE_PTP_MODE_LINUX_INSTRUCTION": "فون فوٹو ٹرانسفر (PTP) کا استعمال کر رہا ہے، جو صرف تصاویر کو ظاہر کرتا ہے۔ فون پر USB موڈ فائل ٹرانسفر / Android Auto کا انتخاب کریں، اسے غیر مقفل رکھیں، اور اندرونی اسٹوریج کے ظاہر ہونے کا انتظار کریں۔ پھر سنک کو دوبارہ چلائیں۔",
+  "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "اپنے فون کو جوڑیں اور ان لاک کریں، پھر {transferMode} کو منتخب کریں۔ مکمل شدہ سیشنز اوپر منتخب کردہ CSV فولڈر میں شامل کیے جاتے ہیں۔ اگر آپ کا فائل مینیجر صرف {dcim} اور {pictures} دکھاتا ہے، تو فون فوٹو ٹرانسفر (PTP) موڈ میں ہے اور ٹیلی میٹری فائلیں سامنے نہیں آسکتی ہیں۔",
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "اس فائل ({code}) کو محفوظ طریقے سے شامل نہیں کیا جا سکتا۔ ایسے فائل سسٹم پر مقامی فولڈر منتخب کریں جو ہارڈ لنکس کو سپورٹ کرتا ہو، جیسے ext4۔"
 }

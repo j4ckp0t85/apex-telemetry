@@ -342,5 +342,12 @@
   "CONTROLLER_ENERGY_SUMMARY": "ክፍለ ጊዜ {whSession} Wh · አጠቃላይ {whTotal} Wh",
   "HARDWARE_BIOMECHANICS_SUMMARY": "የፔዳል ፍጥነት {avgCadence} rpm (ከፍተኛ {peakCadence}) · ነጂ {avgRider} W (ከፍተኛ {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "ናሙና {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · ቶርክ {torque} · {wh} Wh",
-  "HOVER_EXTENDED_SAMPLE_HINT": "PWM፣ ERPS፣ ቶርክ እና ባንዲራዎችን ለመመልከት በቻርት፣ በእገዛ አሞሌ ወይም በመንገድ ነጥብ ላይ ያንዣብቡ።"
+  "HOVER_EXTENDED_SAMPLE_HINT": "PWM፣ ERPS፣ ቶርክ እና ባንዲራዎችን ለመመልከት በቻርት፣ በእገዛ አሞሌ ወይም በመንገድ ነጥብ ላይ ያንዣብቡ።",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "የስልክ ማመሳሰል በWindows እና Linux ላይ ይገኛል።",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "ቀጥታ USB ማመሳሰል በWindows እና Linux ላይ ይገኛል።",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "የቀጥታ ስልክ ማመሳሰል በአሁኑ ጊዜ Windows ወይም Linux ያስፈልገዋል። አሁንም በዚህ ኮምፒውተር ላይ የCSV ፋይሎችን አቃፊ መምረጥ ትችላለህ።",
+  "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "የተመረጠው ስልክ ከዚህ ኮምፒውተር ጋር አልተገናኘም። የ USB ገመዱን ይፈትሹ፣ ስልኩን ይክፈቱ እና ፋይል ማስተላለፍ / Android Auto ን ይምረጡ።",
+  "PHONE_PTP_MODE_LINUX_INSTRUCTION": "ስልኩ ፎቶዎችን ብቻ የሚያጋልጥ የፎቶ ማስተላለፍ (PTP) እየተጠቀመ ነው። ስልኩ ላይ USB ሁነታን ይምረጡ ፋይል ማስተላለፍ / Android Auto፣ እንደተከፈተ ያቆዩት እና የውስጥ ማከማቻ እስኪታይ ይጠብቁ። ከዚያ ማመሳሰልን እንደገና ያሂዱ።",
+  "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "ስልክዎን ያገናኙ እና ይክፈቱ፣ ከዚያ {transferMode} ይምረጡ። የተጠናቀቁ ክፍለ-ጊዜዎች ከላይ በተመረጠው CSV አቃፊ ውስጥ ይታከላሉ። የፋይል አስተዳዳሪዎ {dcim} እና {pictures} ብቻ ካሳየ ስልኩ በፎቶ ማስተላለፍ (PTP) ሁነታ ላይ ነው እና የቴሌሜትሪ ፋይሎች ሊጋለጡ አይችሉም።",
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "ይህን ፋይል በደህና ማከል አይቻልም ({code})። እንደ ext4 ያሉ ደረቅ አገናኞችን የሚደግፍ የፋይል ስርዓት ላይ አካባቢያዊ አቃፊ ይምረጡ።"
 }

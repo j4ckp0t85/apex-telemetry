@@ -369,5 +369,12 @@
   "CONTROLLER_ENERGY_SUMMARY": "Session {whSession} Wh · Cumulé {whTotal} Wh",
   "HARDWARE_BIOMECHANICS_SUMMARY": "Cadence {avgCadence} rpm (pic {peakCadence}) · Cycliste {avgRider} W (pic {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "Échantillon {index} : {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Couple {torque} · {wh} Wh",
-  "HOVER_EXTENDED_SAMPLE_HINT": "Survolez un graphique, une barre d'assistance ou un point du parcours pour inspecter PWM, ERPS, couple et indicateurs."
+  "HOVER_EXTENDED_SAMPLE_HINT": "Survolez un graphique, une barre d'assistance ou un point du parcours pour inspecter PWM, ERPS, couple et indicateurs.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "La synchronisation du téléphone est disponible sous Windows et Linux.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "La synchronisation USB directe est disponible sous Windows et Linux.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "La synchronisation directe du téléphone nécessite actuellement Windows ou Linux. Vous pouvez toujours sélectionner un dossier de fichiers CSV sur cet ordinateur.",
+  "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "Le téléphone sélectionné n'est plus connecté à cet ordinateur. Vérifiez le câble USB, déverrouillez le téléphone et choisissez Transfert de fichiers / Android Auto.",
+  "PHONE_PTP_MODE_LINUX_INSTRUCTION": "Le téléphone utilise le mode Transfert de photos (PTP), qui ne donne accès qu’aux photos. Sur le téléphone, choisissez le mode USB Transfert de fichiers / Android Auto, gardez-le déverrouillé et attendez que le stockage interne apparaisse. Relancez ensuite la synchronisation.",
+  "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "Connectez et déverrouillez votre téléphone, puis choisissez {transferMode}. Les sessions terminées sont ajoutées au dossier CSV sélectionné ci-dessus. Si votre gestionnaire de fichiers n'affiche que {dcim} et {pictures}, le téléphone est en mode Transfert de photos (PTP) et les fichiers de télémétrie ne sont pas accessibles.",
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Impossible d'ajouter ce fichier en toute sécurité ({code}). Choisissez un dossier local sur un système de fichiers prenant en charge les liens physiques, par exemple ext4."
 }

@@ -200,26 +200,33 @@ app.whenReady().then(async () => {
       assert.fail('Charts did not resize to their rendered dimensions');
     };
     // Hidden Electron windows can defer layout/zoom commits until invalidated or captured.
-    const waitForViewportWidth = async (expectedWidth, label) => {
+    // On fractional-DPI Linux X11 displays, window bounds/content dimensions round by a few DIP pixels.
+    const contentTolerance = process.platform === 'linux' ? 6 : 0;
+    const viewportTolerance = process.platform === 'linux' ? 2 : 1;
+    const waitForViewportWidth = async (requestedWidth, factor, label) => {
       let actualWidth;
+      let contentWidth;
       for (let attempt = 0; attempt < 160; attempt++) {
+        contentWidth = win.getContentSize()[0];
         actualWidth = await win.webContents.executeJavaScript('innerWidth');
-        if (Math.abs(actualWidth - expectedWidth) < 1) return;
+        const expectedWidth = contentWidth / factor;
+        if (Math.abs(contentWidth - requestedWidth) <= contentTolerance && Math.abs(actualWidth - expectedWidth) < viewportTolerance) return;
         if (attempt === 5) win.webContents.invalidate();
         if (attempt === 20 || attempt === 60) await win.webContents.capturePage();
         await new Promise(resolve => setTimeout(resolve, 50));
       }
-      assert.ok(Math.abs(actualWidth - expectedWidth) < 1, `expected ${label} ${expectedWidth}px viewport, got ${actualWidth}px`);
+      assert.ok(Math.abs(contentWidth - requestedWidth) <= contentTolerance, `expected ${label} content width near ${requestedWidth}px, got ${contentWidth}px`);
+      assert.ok(Math.abs(actualWidth - contentWidth / factor) < viewportTolerance, `expected ${label} ${contentWidth / factor}px viewport, got ${actualWidth}px`);
     };
     for (const theme of ['light', 'dark']) {
       await win.webContents.executeJavaScript(`document.querySelector('#theme${theme === 'light' ? 'Light' : 'Dark'}').click(); focusSample('0:1');`);
       for (const [width, height, zoom] of [[1920, 1080, 1], [2560, 1440, 1], [1920, 1080, 1.25], [1060, 900, 1]]) {
         const previousZoom = win.webContents.getZoomFactor();
         win.setContentSize(width, height);
-        await waitForViewportWidth(width / previousZoom, 'resized');
+        await waitForViewportWidth(width, previousZoom, 'resized');
         win.webContents.setZoomFactor(zoom);
         win.webContents.invalidate();
-        await waitForViewportWidth(width / zoom, 'zoomed');
+        await waitForViewportWidth(width, zoom, 'zoomed');
         await checkChartAxes();
         assert.deepEqual(await win.webContents.executeJavaScript("[...document.querySelectorAll('.chart-wrap')].map(chart => chart.dataset.focusId)"), ['0:1', '0:1', '0:1']);
         if (zoom === 1 && width >= 1920) {

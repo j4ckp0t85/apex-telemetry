@@ -369,5 +369,12 @@
   "CONTROLLER_ENERGY_SUMMARY": "Sesión {whSession} Wh · Acumulada {whTotal} Wh",
   "HARDWARE_BIOMECHANICS_SUMMARY": "Cadencia {avgCadence} rpm (pico {peakCadence}) · Ciclista {avgRider} W (pico {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "Muestra {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Par {torque} · {wh} Wh",
-  "HOVER_EXTENDED_SAMPLE_HINT": "Pasa el cursor sobre un gráfico, una barra de asistencia o un punto del recorrido para inspeccionar PWM, ERPS, par e indicadores."
+  "HOVER_EXTENDED_SAMPLE_HINT": "Pasa el cursor sobre un gráfico, una barra de asistencia o un punto del recorrido para inspeccionar PWM, ERPS, par e indicadores.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "La sincronización del teléfono está disponible en Windows y Linux.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "La sincronización USB directa está disponible en Windows y Linux.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "La sincronización directa del teléfono requiere actualmente Windows o Linux. Puedes seleccionar una carpeta con archivos CSV en este ordenador.",
+  "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "El teléfono seleccionado ya no está conectado a este ordenador. Comprueba el cable USB, desbloquea el teléfono y selecciona Transferencia de archivos / Android Auto.",
+  "PHONE_PTP_MODE_LINUX_INSTRUCTION": "El teléfono usa Transferencia de fotos (PTP), que solo da acceso a las fotos. En el teléfono elige el modo USB Transferencia de archivos / Android Auto, mantenlo desbloqueado y espera a que aparezca el almacenamiento interno. Después vuelve a iniciar la sincronización.",
+  "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "Conecta y desbloquea tu teléfono y selecciona {transferMode}. Las sesiones completadas se añaden a la carpeta CSV seleccionada arriba. Si tu gestor de archivos solo muestra {dcim} y {pictures}, el teléfono está en modo Transferencia de fotos (PTP) y los archivos de telemetría no son accesibles.",
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "No se puede añadir este archivo de forma segura ({code}). Elige una carpeta local en un sistema de archivos que admita enlaces duros, como ext4."
 }

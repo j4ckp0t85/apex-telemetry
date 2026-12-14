@@ -13,7 +13,8 @@
   function resolveLocale(value) {
     if (typeof value !== 'string') return 'en';
     try {
-      const locale = new Intl.Locale(value.trim().replace(/_/g, '-'));
+      const cleaned = value.trim().split(/[.@]/)[0].replace(/_/g, '-');
+      const locale = new Intl.Locale(cleaned);
       const language = locale.language;
       const script = locale.maximize().script;
       if (language === 'zh') return ['Hans', 'Hant'].includes(script) ? 'zh-' + script : 'en';

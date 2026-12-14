@@ -1,4 +1,4 @@
-name: Release Build (Windows)
+name: Release Build (Windows & Linux)
 
 on:
   push:
@@ -56,32 +56,106 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ApexTelemetry-UI-Verification
+          name: ApexTelemetry-UI-Verification-Windows
           path: release/qa/*.png
           if-no-files-found: ignore
 
       - name: Build Windows release binaries (NSIS + Portable)
         run: npm run dist:win -- --publish never
 
-      - name: Upload build artifacts to GitHub Actions
+      - name: Upload Windows build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: ApexTelemetry-Windows-Binaries
           path: |
             release/*.exe
             release/*.blockmap
-            release/*.yml
+            release/latest*.yml
           if-no-files-found: error
 
-      - name: Publish GitHub Release
+  build-linux:
+    name: Build & Package Linux Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag_name || github.ref }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      - name: Validate release tag matches package version
         if: startsWith(github.ref, 'refs/tags/') || (github.event_name == 'workflow_dispatch' && inputs.tag_name != '')
+        env:
+          RELEASE_TAG: ${{ inputs.tag_name || github.ref_name }}
+        run: node -e "const p=require('./package.json'); const tag=process.env.RELEASE_TAG; if (tag !== 'v'+p.version) { console.error('Release tag '+tag+' does not match package version v'+p.version); process.exit(1); }"
+
+      - name: Install Linux build and UI test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config libglib2.0-dev xvfb openbox xauth dbus-x11 libsecret-1-0 gvfs
+
+      - name: Enable Electron sandbox for CI runner
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Linux MTP helper
+        run: npm run build:mtp
+
+      - name: Run unit tests and validate localization dictionaries
+        run: npm test
+
+      - name: Run UI integration tests (English and fallback)
+        run: |
+          dbus-run-session -- xvfb-run -a -s "-screen 0 2560x1440x24" bash -c "openbox & sleep 1; npm run test:ui"
+
+      - name: Upload UI verification screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ApexTelemetry-UI-Verification-Linux
+          path: release/qa/*.png
+          if-no-files-found: ignore
+
+      - name: Build Linux release binaries (AppImage + deb)
+        run: npm run dist:linux -- --publish never
+
+      - name: Upload Linux build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ApexTelemetry-Linux-Binaries
+          path: |
+            release/*.AppImage
+            release/*.deb
+            release/latest*.yml
+          if-no-files-found: error
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-windows, build-linux]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/') || (github.event_name == 'workflow_dispatch' && inputs.tag_name != '')
+
+    steps:
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ApexTelemetry-*-Binaries
+          path: release-assets
+          merge-multiple: true
+
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag_name || github.ref_name }}
-          files: |
-            release/*.exe
-            release/*.blockmap
-            release/*.yml
+          files: release-assets/*
           draft: ${{ inputs.draft || false }}
           prerelease: false
           generate_release_notes: true
