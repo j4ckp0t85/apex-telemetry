@@ -5,7 +5,8 @@ function runTest(file, args = []) {
   return new Promise((resolve, reject) => {
     const env = { ...process.env };
     delete env.ELECTRON_RUN_AS_NODE;
-    const child = spawn(require('electron'), [path.join(__dirname, '..', 'test', file), ...args], { windowsHide: true, stdio: 'inherit', env });
+    const electronArgs = process.platform === 'linux' ? ['--disable-gpu'] : [];
+    const child = spawn(require('electron'), [...electronArgs, path.join(__dirname, '..', 'test', file), ...args], { windowsHide: true, stdio: 'inherit', env });
     child.on('error', reject);
     child.on('exit', code => {
       if (code === 0) resolve();

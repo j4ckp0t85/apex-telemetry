@@ -11,7 +11,7 @@ const root = path.join(__dirname, '..');
 ipcMain.handle('get-example-enabled', () => false);
 app.setPath('userData', path.join(root, 'release', 'qa', 'i18n-profile'));
 app.on('window-all-closed', () => {});
-const batchName = process.argv[2];
+const batchName = process.argv[process.argv.findIndex(arg => path.resolve(arg) === __filename) + 1];
 // Release checks use English. Regional batches remain available for manual review.
 const selected = batchName ? batches[batchName] : ['en'];
 if (!selected) throw new Error('Unknown localization batch: ' + batchName);
