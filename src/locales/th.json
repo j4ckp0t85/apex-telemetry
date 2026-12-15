@@ -343,11 +343,14 @@
   "HARDWARE_BIOMECHANICS_SUMMARY": "รอบขา {avgCadence} rpm (สูงสุด {peakCadence}) · ผู้ปั่น {avgRider} W (สูงสุด {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "ตัวอย่าง {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · แรงบิด {torque} · {wh} Wh",
   "HOVER_EXTENDED_SAMPLE_HINT": "ชี้เมาส์บนกราฟ แถบช่วยปั่น หรือจุดบนเส้นทางเพื่อดู PWM, ERPS, แรงบิด และแฟล็ก",
-  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "การซิงค์โทรศัพท์พร้อมใช้งานบน Windows และ Linux",
-  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "การซิงค์ USB โดยตรงพร้อมใช้งานบน Windows และ Linux",
-  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "ขณะนี้การซิงค์โทรศัพท์โดยตรงต้องใช้ Windows หรือ Linux คุณยังคงสามารถเลือกโฟลเดอร์ของไฟล์ CSV ในคอมพิวเตอร์เครื่องนี้ได้",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "การซิงค์โทรศัพท์พร้อมใช้งานบน Windows, macOS และ Linux",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "การซิงค์ USB โดยตรงพร้อมใช้งานบน Windows, macOS และ Linux",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "ขณะนี้การซิงค์โทรศัพท์โดยตรงต้องใช้ Windows, macOS หรือ Linux คุณยังคงสามารถเลือกโฟลเดอร์ของไฟล์ CSV ในคอมพิวเตอร์เครื่องนี้ได้",
   "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "โทรศัพท์ที่เลือกไม่ได้เชื่อมต่อกับคอมพิวเตอร์เครื่องนี้อีกต่อไป ตรวจสอบสาย USB ปลดล็อคโทรศัพท์ และเลือก File Transfer / Android Auto",
   "PHONE_PTP_MODE_LINUX_INSTRUCTION": "โทรศัพท์ใช้การถ่ายโอนภาพถ่าย (PTP) ซึ่งจะแสดงเฉพาะภาพถ่ายเท่านั้น บนโทรศัพท์ เลือกโหมด USB การถ่ายโอนไฟล์ / Android Auto ปลดล็อคไว้ และรอให้ที่จัดเก็บข้อมูลภายในปรากฏ จากนั้นเรียกใช้การซิงค์อีกครั้ง",
   "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "เชื่อมต่อและปลดล็อคโทรศัพท์ของคุณ จากนั้นเลือก {transferMode} เซสชันที่เสร็จสมบูรณ์จะถูกเพิ่มลงในโฟลเดอร์ CSV ที่เลือกไว้ด้านบน หากตัวจัดการไฟล์แสดงเฉพาะ {dcim} และ {pictures} แสดงว่าโทรศัพท์อยู่ในโหมดถ่ายโอนภาพถ่าย (PTP) และไม่สามารถเปิดเผยไฟล์การวัดและส่งข้อมูลทางไกลได้",
-  "FILE_ADD_UNSAFE_LINUX_NOTICE": "ไม่สามารถเพิ่มไฟล์นี้ได้อย่างปลอดภัย ({code}) เลือกโฟลเดอร์ภายในเครื่องบนระบบไฟล์ที่รองรับฮาร์ดลิงก์ เช่น ext4"
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "ไม่สามารถเพิ่มไฟล์นี้ได้อย่างปลอดภัย ({code}) เลือกโฟลเดอร์ภายในเครื่องบนระบบไฟล์ที่รองรับฮาร์ดลิงก์ เช่น ext4",
+  "PHONE_SYNC_SETUP_MACOS_INSTRUCTION": "เชื่อมต่อและปลดล็อคโทรศัพท์ของคุณ จากนั้นเลือก {transferMode} เซสชันที่เสร็จสมบูรณ์จะถูกเพิ่มลงในโฟลเดอร์ CSV ที่เลือกไว้ด้านบน หากตัวจัดการไฟล์แสดงเฉพาะ {dcim} และ {pictures} แสดงว่าโทรศัพท์อยู่ในโหมดถ่ายโอนภาพถ่าย (PTP) และไม่สามารถเปิดเผยไฟล์การวัดและส่งข้อมูลทางไกลได้ ปิด Android File Transfer, OpenMTP, Image Capture และ Photos ก่อน เนื่องจากแอปเหล่านี้อาจทำให้โทรศัพท์ไม่ว่าง",
+  "PHONE_BUSY_MACOS_INSTRUCTION": "แอปอื่นกำลังใช้โทรศัพท์อยู่ ปิด Android File Transfer, OpenMTP, Image Capture และ Photos เชื่อมต่อโทรศัพท์ใหม่ จากนั้นเรียกใช้การซิงค์อีกครั้ง",
+  "FILE_ADD_UNSAFE_MACOS_NOTICE": "ไม่สามารถเพิ่มไฟล์นี้ได้อย่างปลอดภัย ({code}) เลือกโฟลเดอร์ภายในเครื่องบนระบบไฟล์ที่รองรับฮาร์ดลิงก์ เช่น APFS"
 }

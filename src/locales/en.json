@@ -349,11 +349,14 @@
   "HARDWARE_BIOMECHANICS_SUMMARY": "Cadence {avgCadence} rpm (peak {peakCadence}) · Rider {avgRider} W (peak {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "Sample {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Torque {torque} · {wh} Wh",
   "HOVER_EXTENDED_SAMPLE_HINT": "Hover a chart, assist bar or route sample to inspect controller duty, ERPS, torque and flags.",
-  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Phone sync is available on Windows and Linux.",
-  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Direct USB sync is available on Windows and Linux.",
-  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "Direct phone sync currently requires Windows or Linux. You can still select a folder of CSV files on this computer.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Phone sync is available on Windows, macOS and Linux.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Direct USB sync is available on Windows, macOS and Linux.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "Direct phone sync currently requires Windows, macOS or Linux. You can still select a folder of CSV files on this computer.",
   "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "The selected phone is no longer connected to this computer. Check the USB cable, unlock the phone, and select File transfer / Android Auto.",
   "PHONE_PTP_MODE_LINUX_INSTRUCTION": "The phone is using Photo transfer (PTP), which exposes only photos. On the phone choose USB mode File transfer / Android Auto, keep it unlocked, and wait for Internal storage to appear. Then run Sync again.",
   "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "Connect and unlock your phone, then select {transferMode}. Completed sessions are added to the CSV folder selected above. If your file manager shows only {dcim} and {pictures}, the phone is in Photo transfer (PTP) mode and telemetry files cannot be exposed.",
-  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Cannot safely add this file ({code}). Choose a local folder on a filesystem that supports hard links, such as ext4."
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Cannot safely add this file ({code}). Choose a local folder on a filesystem that supports hard links, such as ext4.",
+  "PHONE_SYNC_SETUP_MACOS_INSTRUCTION": "Connect and unlock your phone, then select {transferMode}. Completed sessions are added to the CSV folder selected above. If your file manager shows only {dcim} and {pictures}, the phone is in Photo transfer (PTP) mode and telemetry files cannot be exposed. Quit Android File Transfer, OpenMTP, Image Capture and Photos first, because they can keep the phone busy.",
+  "PHONE_BUSY_MACOS_INSTRUCTION": "The phone is in use by another app. Quit Android File Transfer, OpenMTP, Image Capture and Photos, reconnect the phone, and run Sync again.",
+  "FILE_ADD_UNSAFE_MACOS_NOTICE": "Cannot safely add this file ({code}). Choose a local folder on a filesystem that supports hard links, such as APFS."
 }

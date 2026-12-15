@@ -343,11 +343,14 @@
   "HARDWARE_BIOMECHANICS_SUMMARY": "踏频 {avgCadence} rpm (峰值 {peakCadence}) · 骑行者 {avgRider} W (峰值 {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "采样 {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · 扭矩 {torque} · {wh} Wh",
   "HOVER_EXTENDED_SAMPLE_HINT": "将鼠标悬停在图表、助力柱或路线点上，以查看控制器 PWM、ERPS、扭矩和标志。",
-  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "手机同步功能可在 Windows 和 Linux 上使用。",
-  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "USB 直接同步可在 Windows 和 Linux 上使用。",
-  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "直接从手机同步目前需要 Windows 或 Linux。您仍可选择此计算机上的 CSV 文件夹。",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "手机同步功能可在 Windows、macOS 和 Linux 上使用。",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "USB 直接同步可在 Windows、macOS 和 Linux 上使用。",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "直接从手机同步目前需要 Windows、macOS 或 Linux。您仍可选择此计算机上的 CSV 文件夹。",
   "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "所选手机不再连接到此计算机。检查 USB 数据线，解锁手机，然后选择文件传输 / Android Auto。",
   "PHONE_PTP_MODE_LINUX_INSTRUCTION": "手机正在使用照片传输 (PTP)，仅公开照片。在手机上选择 USB 模式文件传输 / Android Auto，保持解锁状态，然后等待内部存储出现。然后再次运行同步。",
   "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "连接并解锁手机，然后选择{transferMode}。已完成的会话将添加到上面选择的 CSV 文件夹中。如果文件管理器仅显示 {dcim} 和 {pictures}，则手机处于照片传输 (PTP) 模式，无法公开遥测文件。",
-  "FILE_ADD_UNSAFE_LINUX_NOTICE": "无法安全添加此文件 ({code})。请选择支持硬链接的本地文件系统上的文件夹，例如 ext4。"
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "无法安全添加此文件 ({code})。请选择支持硬链接的本地文件系统上的文件夹，例如 ext4。",
+  "PHONE_SYNC_SETUP_MACOS_INSTRUCTION": "连接并解锁手机，然后选择{transferMode}。已完成的会话将添加到上面选择的 CSV 文件夹中。如果文件管理器仅显示 {dcim} 和 {pictures}，则手机处于照片传输 (PTP) 模式，无法公开遥测文件。请先退出 Android File Transfer、OpenMTP、图像捕捉和照片，因为它们可能会占用手机。",
+  "PHONE_BUSY_MACOS_INSTRUCTION": "手机正被其他应用使用。请退出 Android File Transfer、OpenMTP、图像捕捉和照片，重新连接手机，然后再次运行同步。",
+  "FILE_ADD_UNSAFE_MACOS_NOTICE": "无法安全添加此文件 ({code})。请选择支持硬链接的本地文件系统上的文件夹，例如 APFS。"
 }

@@ -343,11 +343,14 @@
   "HARDWARE_BIOMECHANICS_SUMMARY": "ক্যাডেন্স {avgCadence} rpm (সর্বোচ্চ {peakCadence}) · রাইডার {avgRider} W (সর্বোচ্চ {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "নমুনা {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · টর্ক {torque} · {wh} Wh",
   "HOVER_EXTENDED_SAMPLE_HINT": "কন্ট্রোলার ডিউটি, ERPS, টর্ক এবং ফ্ল্যাগ দেখতে চার্ট, অ্যাসিস্ট বার বা রুট পয়েন্টে মাউস রাখুন।",
-  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "ফোন সিঙ্ক Windows এবং Linux-এ উপলব্ধ।",
-  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "সরাসরি USB সিঙ্ক Windows এবং Linux-এ উপলব্ধ।",
-  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "সরাসরি ফোন সিঙ্কের জন্য বর্তমানে Windows বা Linux প্রয়োজন। আপনি এখনও এই কম্পিউটারে CSV ফাইলগুলির একটি ফোল্ডার নির্বাচন করতে পারেন।",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "ফোন সিঙ্ক Windows, macOS এবং Linux-এ উপলব্ধ।",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "সরাসরি USB সিঙ্ক Windows, macOS এবং Linux-এ উপলব্ধ।",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "সরাসরি ফোন সিঙ্কের জন্য বর্তমানে Windows, macOS বা Linux প্রয়োজন। আপনি এখনও এই কম্পিউটারে CSV ফাইলগুলির একটি ফোল্ডার নির্বাচন করতে পারেন।",
   "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "নির্বাচিত ফোনটি আর এই কম্পিউটারের সাথে সংযুক্ত নয়। USB কেবলটি পরীক্ষা করুন, ফোন আনলক করুন এবং ফাইল স্থানান্তর / Android Auto নির্বাচন করুন।",
   "PHONE_PTP_MODE_LINUX_INSTRUCTION": "ফোনটি ফটো ট্রান্সফার (PTP) ব্যবহার করছে, যা শুধুমাত্র ছবি প্রকাশ করে। ফোনে USB মোড ফাইল ট্রান্সফার / Android Auto বেছে নিন, এটি আনলক করে রাখুন এবং অভ্যন্তরীণ স্টোরেজ দেখানোর জন্য অপেক্ষা করুন। তারপর আবার সিঙ্ক চালান।",
   "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "আপনার ফোন সংযোগ করুন এবং আনলক করুন, তারপর {transferMode} নির্বাচন করুন। সম্পূর্ণ সেশনগুলি উপরে নির্বাচিত CSV ফোল্ডারে যোগ করা হয়েছে। যদি ফাইল ম্যানেজার শুধুমাত্র {dcim} এবং {pictures} দেখায়, ফোনটি ফটো ট্রান্সফার (PTP) মোডে থাকে এবং টেলিমেট্রি ফাইলগুলি প্রকাশ করা যায় না।",
-  "FILE_ADD_UNSAFE_LINUX_NOTICE": "নিরাপদে এই ফাইল ({code}) যোগ করা যাচ্ছে না। হার্ড লিঙ্ক সমর্থন করে এমন ফাইল সিস্টেমে একটি স্থানীয় ফোল্ডার বেছে নিন, যেমন ext4।"
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "নিরাপদে এই ফাইল ({code}) যোগ করা যাচ্ছে না। হার্ড লিঙ্ক সমর্থন করে এমন ফাইল সিস্টেমে একটি স্থানীয় ফোল্ডার বেছে নিন, যেমন ext4।",
+  "PHONE_SYNC_SETUP_MACOS_INSTRUCTION": "আপনার ফোন সংযোগ করুন এবং আনলক করুন, তারপর {transferMode} নির্বাচন করুন। সম্পূর্ণ সেশনগুলি উপরে নির্বাচিত CSV ফোল্ডারে যোগ করা হয়েছে। যদি ফাইল ম্যানেজার শুধুমাত্র {dcim} এবং {pictures} দেখায়, ফোনটি ফটো ট্রান্সফার (PTP) মোডে থাকে এবং টেলিমেট্রি ফাইলগুলি প্রকাশ করা যায় না। প্রথমে Android File Transfer, OpenMTP, Image Capture এবং Photos বন্ধ করুন, কারণ এগুলি ফোনটিকে ব্যস্ত রাখতে পারে।",
+  "PHONE_BUSY_MACOS_INSTRUCTION": "ফোনটি অন্য একটি অ্যাপ ব্যবহার করছে। Android File Transfer, OpenMTP, Image Capture এবং Photos বন্ধ করুন, ফোনটি আবার সংযুক্ত করুন এবং আবার সিঙ্ক চালান।",
+  "FILE_ADD_UNSAFE_MACOS_NOTICE": "নিরাপদে এই ফাইল ({code}) যোগ করা যাচ্ছে না। হার্ড লিঙ্ক সমর্থন করে এমন ফাইল সিস্টেমে একটি স্থানীয় ফোল্ডার বেছে নিন, যেমন APFS।"
 }

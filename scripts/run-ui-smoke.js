@@ -5,7 +5,8 @@ function runTest(file, args = []) {
   return new Promise((resolve, reject) => {
     const env = { ...process.env };
     delete env.ELECTRON_RUN_AS_NODE;
-    const electronArgs = process.platform === 'linux' ? ['--disable-gpu'] : [];
+    // Sandboxed CI runners have no usable GPU (Linux always, macOS virtualized runners too).
+    const electronArgs = process.platform === 'linux' || (process.platform === 'darwin' && process.env.CI) ? ['--disable-gpu'] : [];
     const child = spawn(require('electron'), [...electronArgs, path.join(__dirname, '..', 'test', file), ...args], { windowsHide: true, stdio: 'inherit', env });
     child.on('error', reject);
     child.on('exit', code => {

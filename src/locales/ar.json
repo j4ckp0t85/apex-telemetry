@@ -343,11 +343,14 @@
   "HARDWARE_BIOMECHANICS_SUMMARY": "الإيقاع {avgCadence} rpm (الذروة {peakCadence}) · الراكب {avgRider} W (الذروة {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "العينة {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · العزم {torque} · {wh} Wh",
   "HOVER_EXTENDED_SAMPLE_HINT": "مرر المؤشر فوق مخطط أو شريط المساعدة أو نقطة المسار لفحص PWM وERPS والعزم والأعلام.",
-  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "مزامنة الهاتف متاحة على نظامي التشغيل Windows وLinux.",
-  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "تتوفر مزامنة USB المباشرة على نظامي التشغيل Windows وLinux.",
-  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "تتطلب المزامنة المباشرة للهاتف حاليًا نظام التشغيل Windows أو Linux. لا يزال بإمكانك تحديد مجلد ملفات CSV على هذا الكمبيوتر.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "مزامنة الهاتف متاحة على أنظمة التشغيل Windows وmacOS وLinux.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "تتوفر مزامنة USB المباشرة على أنظمة التشغيل Windows وmacOS وLinux.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "تتطلب المزامنة المباشرة للهاتف حاليًا نظام التشغيل Windows أو macOS أو Linux. لا يزال بإمكانك تحديد مجلد ملفات CSV على هذا الكمبيوتر.",
   "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "لم يعد الهاتف المحدد متصلاً بهذا الكمبيوتر. تحقق من كابل USB، وقم بإلغاء قفل الهاتف، ثم حدد نقل الملفات / Android Auto.",
   "PHONE_PTP_MODE_LINUX_INSTRUCTION": "يستخدم الهاتف تقنية نقل الصور (PTP)، والتي تعرض الصور فقط. على الهاتف، اختر وضع USB نقل الملفات / Android Auto، وأبقه مفتوحًا، وانتظر ظهور وحدة التخزين الداخلية. ثم قم بتشغيل المزامنة مرة أخرى.",
   "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "قم بتوصيل هاتفك وفتحه، ثم حدد {transferMode}. تتم إضافة الجلسات المكتملة إلى المجلد CSV المحدد أعلاه. إذا أظهر مدير الملفات {dcim} و{pictures} فقط، فهذا يعني أن الهاتف في وضع نقل الصور (PTP) ولا يمكن عرض ملفات القياس عن بعد.",
-  "FILE_ADD_UNSAFE_LINUX_NOTICE": "لا يمكن إضافة هذا الملف بأمان ({code}). اختر مجلدًا محليًا على نظام ملفات يدعم الروابط الثابتة، مثل ext4."
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "لا يمكن إضافة هذا الملف بأمان ({code}). اختر مجلدًا محليًا على نظام ملفات يدعم الروابط الثابتة، مثل ext4.",
+  "PHONE_SYNC_SETUP_MACOS_INSTRUCTION": "قم بتوصيل هاتفك وفتحه، ثم حدد {transferMode}. تتم إضافة الجلسات المكتملة إلى المجلد CSV المحدد أعلاه. إذا أظهر مدير الملفات {dcim} و{pictures} فقط، فهذا يعني أن الهاتف في وضع نقل الصور (PTP) ولا يمكن عرض ملفات القياس عن بعد. أغلق Android File Transfer وOpenMTP وImage Capture وPhotos أولًا، لأنها قد تُبقي الهاتف مشغولًا.",
+  "PHONE_BUSY_MACOS_INSTRUCTION": "الهاتف قيد الاستخدام من قبل تطبيق آخر. أغلق Android File Transfer وOpenMTP وImage Capture وPhotos، ثم أعد توصيل الهاتف وقم بتشغيل المزامنة مرة أخرى.",
+  "FILE_ADD_UNSAFE_MACOS_NOTICE": "لا يمكن إضافة هذا الملف بأمان ({code}). اختر مجلدًا محليًا على نظام ملفات يدعم الروابط الثابتة، مثل APFS."
 }

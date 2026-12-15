@@ -10,26 +10,29 @@ const crypto = require('node:crypto');
 const { WpdTransport, createTransport, isSupportedPlatform, resolveHelperPath } = require('../lib/wpd-transport');
 const { sync, HEADER, EXTENDED_HEADER, hash } = require('../lib/sync-engine');
 
-test('isSupportedPlatform and resolveHelperPath select Windows WPD and Linux MTP helpers', () => {
+test('isSupportedPlatform and resolveHelperPath select Windows WPD and Linux/macOS MTP helpers', () => {
   assert.equal(isSupportedPlatform('win32'), true);
   assert.equal(isSupportedPlatform('linux'), true);
-  assert.equal(isSupportedPlatform('darwin'), false);
+  assert.equal(isSupportedPlatform('darwin'), true);
+  assert.equal(isSupportedPlatform('freebsd'), false);
 
   const root = path.join(__dirname, '..');
   assert.equal(resolveHelperPath({ isPackaged: false }, 'win32'), path.join(root, 'native', 'bin', 'WpdReader.exe'));
   assert.equal(resolveHelperPath({ isPackaged: false }, 'linux'), path.join(root, 'native', 'bin', 'MtpReader'));
-  assert.equal(resolveHelperPath({ isPackaged: false }, 'darwin'), null);
+  assert.equal(resolveHelperPath({ isPackaged: false }, 'darwin'), path.join(root, 'native', 'bin', 'MtpReader'));
+  assert.equal(resolveHelperPath({ isPackaged: false }, 'freebsd'), null);
 
   const prevResources = process.resourcesPath;
   process.resourcesPath = path.join(os.tmpdir(), 'apex-res');
   try {
     assert.equal(resolveHelperPath({ isPackaged: true }, 'win32'), path.join(process.resourcesPath, 'wpd', 'WpdReader.exe'));
     assert.equal(resolveHelperPath({ isPackaged: true }, 'linux'), path.join(process.resourcesPath, 'mtp', 'MtpReader'));
+    assert.equal(resolveHelperPath({ isPackaged: true }, 'darwin'), path.join(process.resourcesPath, 'mtp', 'MtpReader'));
   } finally {
     process.resourcesPath = prevResources;
   }
 
-  if (process.platform === 'win32' || process.platform === 'linux') {
+  if (isSupportedPlatform(process.platform)) {
     const transport = createTransport({ isPackaged: false });
     assert.ok(transport instanceof WpdTransport);
     assert.equal(transport.helper, resolveHelperPath({ isPackaged: false }, process.platform));
@@ -115,6 +118,25 @@ test('Linux MtpReader native binary validates arguments, rejects traversal, and 
     () => execFileSync(bin, ['read', 'libmtp:busdev:1:1', 'libmtp:notanumber'], { stdio: 'pipe' }),
     err => err.status === 1 && /Invalid phone object ID\./.test(err.stderr.toString())
   );
+});
+
+test('macOS MtpReader universal binary validates arguments and emits valid JSON', { skip: process.platform !== 'darwin' }, () => {
+  execFileSync(process.execPath, [path.join(__dirname, '..', 'scripts', 'build-native.js')], { stdio: 'inherit' });
+  const bin = resolveHelperPath({ isPackaged: false }, 'darwin');
+  assert.ok(fs.existsSync(bin), 'MtpReader binary must exist after build-native.js');
+  assert.deepEqual(execFileSync('lipo', ['-archs', bin], { encoding: 'utf8' }).trim().split(/\s+/).sort(), ['arm64', 'x86_64']);
+
+  assert.ok(Array.isArray(JSON.parse(execFileSync(bin, ['devices'], { encoding: 'utf8' }))));
+  const fails = (args, pattern) => assert.throws(
+    () => execFileSync(bin, args, { stdio: 'pipe' }),
+    err => err.status === 1 && pattern.test(err.stderr.toString())
+  );
+  fails([], /^Expected devices, list or read$/);
+  fails(['read', 'libmtp:busdev:1:1'], /^Missing object ID$/);
+  for (const entry of ['gvfs:file:///etc/passwd', 'libmtp:notanumber', 'libmtp:-1', 'libmtp:4294967296', '../etc/passwd']) {
+    fails(['read', 'libmtp:busdev:1:1', entry], /^Invalid phone object ID\.$/);
+  }
+  fails(['list', 'gvfs:mtp://dev/'], /^Phone storage is unavailable\. Unlock the phone and select File transfer\.$/);
 });
 
 for (const [header, suffix] of [

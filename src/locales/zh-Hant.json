@@ -343,11 +343,14 @@
   "HARDWARE_BIOMECHANICS_SUMMARY": "踏頻 {avgCadence} rpm (峰值 {peakCadence}) · 騎乘者 {avgRider} W (峰值 {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "取樣 {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · 扭力 {torque} · {wh} Wh",
   "HOVER_EXTENDED_SAMPLE_HINT": "將游標停留在圖表、助力條或路線點上，以檢視控制器 PWM、ERPS、扭力與旗標。",
-  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "手機同步功能可在 Windows 與 Linux 上使用。",
-  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "USB 直接同步可在 Windows 與 Linux 上使用。",
-  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "直接從手機同步目前需要 Windows 或 Linux。您仍可選擇此電腦上的 CSV 資料夾。",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "手機同步功能可在 Windows、macOS 與 Linux 上使用。",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "USB 直接同步可在 Windows、macOS 與 Linux 上使用。",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "直接從手機同步目前需要 Windows、macOS 或 Linux。您仍可選擇此電腦上的 CSV 資料夾。",
   "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "所選手機不再連接到此電腦。檢查 USB 線，解鎖手機，然後選擇檔案傳輸 / Android Auto。",
   "PHONE_PTP_MODE_LINUX_INSTRUCTION": "手機正在使用照片傳輸 (PTP)，僅公開照片。在手機上選擇 USB 模式檔案傳輸 / Android Auto，保持解鎖狀態，然後等待內部儲存空間出現。然後再次運行同步。",
   "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "連接並解鎖手機，然後選擇{transferMode}。已完成的騎乘記錄將會新增到上面選擇的 CSV 資料夾中。如果檔案管理員僅顯示 {dcim} 和 {pictures}，則手機處於照片傳輸 (PTP) 模式，無法公開遙測檔案。",
-  "FILE_ADD_UNSAFE_LINUX_NOTICE": "無法安全地新增此檔案 ({code})。請選擇支援硬連結的本機檔案系統資料夾，例如 ext4。"
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "無法安全地新增此檔案 ({code})。請選擇支援硬連結的本機檔案系統資料夾，例如 ext4。",
+  "PHONE_SYNC_SETUP_MACOS_INSTRUCTION": "連接並解鎖手機，然後選擇{transferMode}。已完成的騎乘記錄將會新增到上面選擇的 CSV 資料夾中。如果檔案管理員僅顯示 {dcim} 和 {pictures}，則手機處於照片傳輸 (PTP) 模式，無法公開遙測檔案。請先結束 Android File Transfer、OpenMTP、影像擷取和照片，因為它們可能會佔用手機。",
+  "PHONE_BUSY_MACOS_INSTRUCTION": "手機正被其他 App 使用。請結束 Android File Transfer、OpenMTP、影像擷取和照片，重新連接手機，然後再次運行同步。",
+  "FILE_ADD_UNSAFE_MACOS_NOTICE": "無法安全地新增此檔案 ({code})。請選擇支援硬連結的本機檔案系統資料夾，例如 APFS。"
 }

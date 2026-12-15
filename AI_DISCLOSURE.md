@@ -12,7 +12,7 @@ This document provides official transparency disclosures regarding the role and 
 In accordance with ethical software engineering principles and EU transparency guidelines:
 
 * **AI-Assisted Development**: Portions of the codebase, documentation, structural formatting, refactoring, test suites, and styling/UI optimization of the APEX TELEMETRY application were developed with the assistance of Generative Artificial Intelligence (AI) tools and Large Language Models (LLMs).
-* **Human Oversight & Verification**: All AI-assisted source code, algorithmic formulations, native wrappers (such as Windows Portable Devices C# and Linux MTP C helpers), data parsers, and UI components have undergone human architectural review, testing, and engineering validation. No unverified, fully autonomous code is shipped to production.
+* **Human Oversight & Verification**: All AI-assisted source code, algorithmic formulations, native wrappers (such as Windows Portable Devices C# and Linux/macOS MTP C helpers), data parsers, and UI components have undergone human architectural review, testing, and engineering validation. No unverified, fully autonomous code is shipped to production.
 
 ---
 
@@ -23,7 +23,7 @@ APEX TELEMETRY is a desktop analysis and synchronization suite for electric bicy
 * **Deterministic Core Analytics**: The dashboard charts, speed/power metrics, thermal peaks, battery discharge accounting, and assist-level calculations rely strictly on **deterministic algorithms and mathematical aggregation** (evaluating CSV telemetry columns such as speed, motor power, rider power, battery voltage/percentage, cadence RPM, and motor/controller temperatures).
 * **Optional On-Demand AI Riding Evaluation**: When the user explicitly clicks **Evaluate my riding with AI** and runs an evaluation, the app sends a localized prompt and compact telemetry CSV payload either to a local AI runtime on `localhost` / `127.0.0.1` (Ollama or a local OpenAI-compatible server such as Foundry Local / LM Studio) or to a user-selected third-party free-tier API (Google Gemini, Groq, or OpenRouter `:free`) using the user's own API key. No background AI calls, profiling, biometric categorization, or autonomous vehicle control occur.
 * **EU AI Act Article 50 Content Transparency**: In the evaluation dialog, AI responses are explicitly labeled as AI-generated analysis derived from CSV telemetry, advising riders to verify safety and mechanical recommendations before riding. Output quality, numerical accuracy, and language adherence vary depending on the selected cloud or local model and, for local runtimes, the host hardware capabilities.
-* **Deterministic USB Synchronization**: The direct USB synchronization mechanism interacts with mobile devices via the Windows Portable Devices (WPD) API on Windows and GIO/GVFS + `libmtp` on Linux using strictly deterministic file enumeration and byte-copy streaming logic without automated AI decision systems.
+* **Deterministic USB Synchronization**: The direct USB synchronization mechanism interacts with mobile devices via the Windows Portable Devices (WPD) API on Windows, GIO/GVFS + `libmtp` on Linux and a bundled `libmtp` on macOS using strictly deterministic file enumeration and byte-copy streaming logic without automated AI decision systems.
 * **GPS Gap Estimates**: Short missing-coordinate gaps may be interpolated using explicit duration, distance and sample-count thresholds. These estimates are labeled in the map, do not alter the source CSV and do not infer the actual trail or use an AI routing model.
 
 ---

@@ -1,4 +1,4 @@
-name: Release Build (Windows & Linux)
+name: Release Build (Windows, macOS & Linux)
 
 on:
   push:
@@ -137,9 +137,81 @@ jobs:
             release/latest*.yml
           if-no-files-found: error
 
+  build-macos:
+    name: Build & Package macOS Release
+    # Apple silicon runner; the universal MTP helper and both DMG architectures are cross-built here.
+    runs-on: macos-latest
+
+    steps:
+      - name: Check out source code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag_name || github.ref }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      - name: Validate release tag matches package version
+        if: startsWith(github.ref, 'refs/tags/') || (github.event_name == 'workflow_dispatch' && inputs.tag_name != '')
+        env:
+          RELEASE_TAG: ${{ inputs.tag_name || github.ref_name }}
+        run: node -e "const p=require('./package.json'); const tag=process.env.RELEASE_TAG; if (tag !== 'v'+p.version) { console.error('Release tag '+tag+' does not match package version v'+p.version); process.exit(1); }"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build bundled libmtp/libusb and universal macOS MTP helper
+        run: npm run build:native
+
+      - name: Run unit tests and validate localization dictionaries
+        run: npm test
+
+      # The hosted runner is a virtual machine without a dependable GPU; run-ui-smoke.js passes
+      # --disable-gpu on macOS when CI is set, mirroring the Linux runner.
+      - name: Run UI integration tests (English and fallback)
+        run: npm run test:ui
+
+      - name: Run UI integration tests on the macOS 12 Electron line
+        run: |
+          LEGACY_ELECTRON=$(node -p "require('./package.json').macLegacy.electronVersion")
+          npm install --no-save --ignore-scripts --prefix "$RUNNER_TEMP/electron-legacy" "electron@$LEGACY_ELECTRON"
+          node "$RUNNER_TEMP/electron-legacy/node_modules/electron/install.js"
+          ELECTRON_OVERRIDE_DIST_PATH="$RUNNER_TEMP/electron-legacy/node_modules/electron/dist" npm run test:ui
+
+      - name: Upload UI verification screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ApexTelemetry-UI-Verification-macOS
+          path: release/qa/*.png
+          if-no-files-found: ignore
+
+      - name: Build macOS release DMGs (Ventura+ and Monterey, x64 + arm64)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run dist:mac -- --publish never
+
+      - name: Verify macOS DMGs
+        run: node scripts/verify-mac-dist.js --launch
+
+      - name: Collect macOS DMGs
+        run: |
+          mkdir -p release/macos-assets
+          cp release/*.dmg release/macos12/*.dmg release/macos-assets/
+
+      - name: Upload macOS build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ApexTelemetry-macOS-Binaries
+          path: release/macos-assets/*.dmg
+          if-no-files-found: error
+
   publish-release:
     name: Publish GitHub Release
-    needs: [build-windows, build-linux]
+    needs: [build-windows, build-linux, build-macos]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/') || (github.event_name == 'workflow_dispatch' && inputs.tag_name != '')
 

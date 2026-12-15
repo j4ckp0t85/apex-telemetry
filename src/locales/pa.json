@@ -343,11 +343,14 @@
   "HARDWARE_BIOMECHANICS_SUMMARY": "ਕੈਡੈਂਸ {avgCadence} rpm (ਸਿਖਰ {peakCadence}) · ਰਾਈਡਰ {avgRider} W (ਸਿਖਰ {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "ਨਮੂਨਾ {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · ਟਾਰਕ {torque} · {wh} Wh",
   "HOVER_EXTENDED_SAMPLE_HINT": "PWM, ERPS, ਟਾਰਕ ਅਤੇ ਫਲੈਗ ਦੇਖਣ ਲਈ ਚਾਰਟ, ਅਸਿਸਟ ਬਾਰ ਜਾਂ ਰੂਟ ਬਿੰਦੂ ਉੱਤੇ ਮਾਊਸ ਰੱਖੋ।",
-  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "ਫ਼ੋਨ ਸਿੰਕ Windows ਅਤੇ Linux 'ਤੇ ਉਪਲਬਧ ਹੈ।",
-  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Windows ਅਤੇ Linux 'ਤੇ ਸਿੱਧਾ USB ਸਿੰਕ ਉਪਲਬਧ ਹੈ।",
-  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "ਡਾਇਰੈਕਟ ਫ਼ੋਨ ਸਿੰਕ ਲਈ ਵਰਤਮਾਨ ਵਿੱਚ Windows ਜਾਂ Linux ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ। ਤੁਸੀਂ ਹਾਲੇ ਵੀ ਇਸ ਕੰਪਿਊਟਰ 'ਤੇ CSV ਫ਼ਾਈਲਾਂ ਦਾ ਇੱਕ ਫੋਲਡਰ ਚੁਣ ਸਕਦੇ ਹੋ।",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "ਫ਼ੋਨ ਸਿੰਕ Windows, macOS ਅਤੇ Linux 'ਤੇ ਉਪਲਬਧ ਹੈ।",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Windows, macOS ਅਤੇ Linux 'ਤੇ ਸਿੱਧਾ USB ਸਿੰਕ ਉਪਲਬਧ ਹੈ।",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "ਡਾਇਰੈਕਟ ਫ਼ੋਨ ਸਿੰਕ ਲਈ ਵਰਤਮਾਨ ਵਿੱਚ Windows, macOS ਜਾਂ Linux ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ। ਤੁਸੀਂ ਹਾਲੇ ਵੀ ਇਸ ਕੰਪਿਊਟਰ 'ਤੇ CSV ਫ਼ਾਈਲਾਂ ਦਾ ਇੱਕ ਫੋਲਡਰ ਚੁਣ ਸਕਦੇ ਹੋ।",
   "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "ਚੁਣਿਆ ਗਿਆ ਫ਼ੋਨ ਹੁਣ ਇਸ ਕੰਪਿਊਟਰ ਨਾਲ ਕਨੈਕਟ ਨਹੀਂ ਹੈ। USB ਕੇਬਲ ਦੀ ਜਾਂਚ ਕਰੋ, ਫ਼ੋਨ ਨੂੰ ਅਨਲੌਕ ਕਰੋ, ਅਤੇ ਫਾਈਲ ਟ੍ਰਾਂਸਫਰ / Android Auto ਚੁਣੋ।",
   "PHONE_PTP_MODE_LINUX_INSTRUCTION": "ਫੋਨ ਫੋਟੋ ਟ੍ਰਾਂਸਫਰ (PTP) ਦੀ ਵਰਤੋਂ ਕਰ ਰਿਹਾ ਹੈ, ਜੋ ਸਿਰਫ ਫੋਟੋਆਂ ਦਾ ਪਰਦਾਫਾਸ਼ ਕਰਦਾ ਹੈ। ਫੋਨ 'ਤੇ USB ਮੋਡ ਫਾਈਲ ਟ੍ਰਾਂਸਫਰ / Android Auto ਚੁਣੋ, ਇਸਨੂੰ ਅਨਲੌਕ ਰੱਖੋ, ਅਤੇ ਅੰਦਰੂਨੀ ਸਟੋਰੇਜ ਦੇ ਦਿਖਾਈ ਦੇਣ ਦੀ ਉਡੀਕ ਕਰੋ। ਫਿਰ ਸਿੰਕ ਨੂੰ ਦੁਬਾਰਾ ਚਲਾਓ।",
   "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "ਆਪਣੇ ਫ਼ੋਨ ਨੂੰ ਕਨੈਕਟ ਅਤੇ ਅਨਲੌਕ ਕਰੋ, ਫਿਰ {transferMode} ਚੁਣੋ। ਪੂਰੇ ਕੀਤੇ ਸੈਸ਼ਨਾਂ ਨੂੰ ਉੱਪਰ ਚੁਣੇ ਗਏ CSV ਫੋਲਡਰ ਵਿੱਚ ਜੋੜਿਆ ਜਾਂਦਾ ਹੈ। ਜੇਕਰ ਤੁਹਾਡਾ ਫ਼ਾਈਲ ਮੈਨੇਜਰ ਸਿਰਫ਼ {dcim} ਅਤੇ {pictures} ਦਿਖਾਉਂਦਾ ਹੈ, ਤਾਂ ਫ਼ੋਨ ਫ਼ੋਟੋ ਟ੍ਰਾਂਸਫ਼ਰ (PTP) ਮੋਡ ਵਿੱਚ ਹੈ ਅਤੇ ਟੈਲੀਮੈਟਰੀ ਫ਼ਾਈਲਾਂ ਦਾ ਸਾਹਮਣਾ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।",
-  "FILE_ADD_UNSAFE_LINUX_NOTICE": "ਇਸ ਫਾਈਲ ({code}) ਨੂੰ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਹਾਰਡ ਲਿੰਕਾਂ ਦਾ ਸਮਰਥਨ ਕਰਨ ਵਾਲੇ ਫਾਈਲ ਸਿਸਟਮ 'ਤੇ ਇੱਕ ਸਥਾਨਕ ਫੋਲਡਰ ਚੁਣੋ, ਜਿਵੇਂ ਕਿ ext4।"
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "ਇਸ ਫਾਈਲ ({code}) ਨੂੰ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਹਾਰਡ ਲਿੰਕਾਂ ਦਾ ਸਮਰਥਨ ਕਰਨ ਵਾਲੇ ਫਾਈਲ ਸਿਸਟਮ 'ਤੇ ਇੱਕ ਸਥਾਨਕ ਫੋਲਡਰ ਚੁਣੋ, ਜਿਵੇਂ ਕਿ ext4।",
+  "PHONE_SYNC_SETUP_MACOS_INSTRUCTION": "ਆਪਣੇ ਫ਼ੋਨ ਨੂੰ ਕਨੈਕਟ ਅਤੇ ਅਨਲੌਕ ਕਰੋ, ਫਿਰ {transferMode} ਚੁਣੋ। ਪੂਰੇ ਕੀਤੇ ਸੈਸ਼ਨਾਂ ਨੂੰ ਉੱਪਰ ਚੁਣੇ ਗਏ CSV ਫੋਲਡਰ ਵਿੱਚ ਜੋੜਿਆ ਜਾਂਦਾ ਹੈ। ਜੇਕਰ ਤੁਹਾਡਾ ਫ਼ਾਈਲ ਮੈਨੇਜਰ ਸਿਰਫ਼ {dcim} ਅਤੇ {pictures} ਦਿਖਾਉਂਦਾ ਹੈ, ਤਾਂ ਫ਼ੋਨ ਫ਼ੋਟੋ ਟ੍ਰਾਂਸਫ਼ਰ (PTP) ਮੋਡ ਵਿੱਚ ਹੈ ਅਤੇ ਟੈਲੀਮੈਟਰੀ ਫ਼ਾਈਲਾਂ ਦਾ ਸਾਹਮਣਾ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਪਹਿਲਾਂ Android File Transfer, OpenMTP, Image Capture ਅਤੇ Photos ਬੰਦ ਕਰੋ, ਕਿਉਂਕਿ ਇਹ ਫ਼ੋਨ ਨੂੰ ਰੁੱਝਿਆ ਰੱਖ ਸਕਦੇ ਹਨ।",
+  "PHONE_BUSY_MACOS_INSTRUCTION": "ਫ਼ੋਨ ਕਿਸੇ ਹੋਰ ਐਪ ਦੁਆਰਾ ਵਰਤੋਂ ਵਿੱਚ ਹੈ। Android File Transfer, OpenMTP, Image Capture ਅਤੇ Photos ਬੰਦ ਕਰੋ, ਫ਼ੋਨ ਨੂੰ ਦੁਬਾਰਾ ਕਨੈਕਟ ਕਰੋ, ਅਤੇ ਸਿੰਕ ਨੂੰ ਦੁਬਾਰਾ ਚਲਾਓ।",
+  "FILE_ADD_UNSAFE_MACOS_NOTICE": "ਇਸ ਫਾਈਲ ({code}) ਨੂੰ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਸ਼ਾਮਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ। ਹਾਰਡ ਲਿੰਕਾਂ ਦਾ ਸਮਰਥਨ ਕਰਨ ਵਾਲੇ ਫਾਈਲ ਸਿਸਟਮ 'ਤੇ ਇੱਕ ਸਥਾਨਕ ਫੋਲਡਰ ਚੁਣੋ, ਜਿਵੇਂ ਕਿ APFS।"
 }

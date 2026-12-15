@@ -343,11 +343,14 @@
   "HARDWARE_BIOMECHANICS_SUMMARY": "కాడెన్స్ {avgCadence} rpm (గరిష్టం {peakCadence}) · రైడర్ {avgRider} W (గరిష్టం {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "నమూనా {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · టార్క్ {torque} · {wh} Wh",
   "HOVER_EXTENDED_SAMPLE_HINT": "PWM, ERPS, టార్క్ మరియు ఫ్లాగ్‌లను పరిశీలించడానికి చార్ట్, అసిస్ట్ బార్ లేదా మార్గం పాయింట్‌పై ఉంచండి.",
-  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Windows మరియు Linuxలలో ఫోన్ సమకాలీకరణ అందుబాటులో ఉంది.",
-  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "డైరెక్ట్ USB సింక్ Windows మరియు Linuxలలో అందుబాటులో ఉంది.",
-  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "డైరెక్ట్ ఫోన్ సమకాలీకరణకు ప్రస్తుతం Windows లేదా Linux అవసరం. మీరు ఇప్పటికీ ఈ కంప్యూటర్‌లో CSV ఫైల్‌ల ఫోల్డర్‌ను ఎంచుకోవచ్చు.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Windows, macOS మరియు Linuxలలో ఫోన్ సమకాలీకరణ అందుబాటులో ఉంది.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "డైరెక్ట్ USB సింక్ Windows, macOS మరియు Linuxలలో అందుబాటులో ఉంది.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "డైరెక్ట్ ఫోన్ సమకాలీకరణకు ప్రస్తుతం Windows, macOS లేదా Linux అవసరం. మీరు ఇప్పటికీ ఈ కంప్యూటర్‌లో CSV ఫైల్‌ల ఫోల్డర్‌ను ఎంచుకోవచ్చు.",
   "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "ఎంచుకున్న ఫోన్ ఇకపై ఈ కంప్యూటర్‌కు కనెక్ట్ చేయబడలేదు. USB కేబుల్‌ను తనిఖీ చేయండి, ఫోన్‌ను అన్‌లాక్ చేయండి మరియు ఫైల్ బదిలీ / Android Auto ఎంచుకోండి.",
   "PHONE_PTP_MODE_LINUX_INSTRUCTION": "ఫోన్ ఫోటో బదిలీని (PTP) ఉపయోగిస్తోంది, ఇది ఫోటోలను మాత్రమే బహిర్గతం చేస్తుంది. ఫోన్‌లో USB మోడ్ ఫైల్ బదిలీ / Android Auto ఎంచుకోండి, దాన్ని అన్‌లాక్ చేసి ఉంచండి మరియు అంతర్గత నిల్వ కనిపించే వరకు వేచి ఉండండి. ఆపై సమకాలీకరణను మళ్లీ అమలు చేయండి.",
   "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "మీ ఫోన్‌ని కనెక్ట్ చేసి, అన్‌లాక్ చేయండి, ఆపై {transferMode} ఎంచుకోండి. పైన ఎంచుకున్న CSV ఫోల్డర్‌కు పూర్తయిన సెషన్‌లు జోడించబడ్డాయి. మీ ఫైల్ మేనేజర్ {dcim} మరియు {pictures} మాత్రమే చూపిస్తే, ఫోన్ ఫోటో బదిలీ (PTP) మోడ్‌లో ఉంది మరియు టెలిమెట్రీ ఫైల్‌లు బహిర్గతం చేయబడవు.",
-  "FILE_ADD_UNSAFE_LINUX_NOTICE": "ఈ ఫైల్ ({code}) సురక్షితంగా జోడించబడదు. ext4 వంటి హార్డ్ లింక్‌లకు మద్దతు ఇచ్చే ఫైల్ సిస్టమ్‌లో స్థానిక ఫోల్డర్‌ను ఎంచుకోండి."
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "ఈ ఫైల్ ({code}) సురక్షితంగా జోడించబడదు. ext4 వంటి హార్డ్ లింక్‌లకు మద్దతు ఇచ్చే ఫైల్ సిస్టమ్‌లో స్థానిక ఫోల్డర్‌ను ఎంచుకోండి.",
+  "PHONE_SYNC_SETUP_MACOS_INSTRUCTION": "మీ ఫోన్‌ని కనెక్ట్ చేసి, అన్‌లాక్ చేయండి, ఆపై {transferMode} ఎంచుకోండి. పైన ఎంచుకున్న CSV ఫోల్డర్‌కు పూర్తయిన సెషన్‌లు జోడించబడ్డాయి. మీ ఫైల్ మేనేజర్ {dcim} మరియు {pictures} మాత్రమే చూపిస్తే, ఫోన్ ఫోటో బదిలీ (PTP) మోడ్‌లో ఉంది మరియు టెలిమెట్రీ ఫైల్‌లు బహిర్గతం చేయబడవు. ఫోన్‌ను బిజీగా ఉంచగలవు కాబట్టి ముందుగా Android File Transfer, OpenMTP, Image Capture మరియు Photos మూసివేయండి.",
+  "PHONE_BUSY_MACOS_INSTRUCTION": "ఫోన్‌ను మరొక యాప్ ఉపయోగిస్తోంది. Android File Transfer, OpenMTP, Image Capture మరియు Photos మూసివేసి, ఫోన్‌ను మళ్లీ కనెక్ట్ చేసి, సమకాలీకరణను మళ్లీ అమలు చేయండి.",
+  "FILE_ADD_UNSAFE_MACOS_NOTICE": "ఈ ఫైల్ ({code}) సురక్షితంగా జోడించబడదు. APFS వంటి హార్డ్ లింక్‌లకు మద్దతు ఇచ్చే ఫైల్ సిస్టమ్‌లో స్థానిక ఫోల్డర్‌ను ఎంచుకోండి."
 }

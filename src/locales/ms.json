@@ -343,11 +343,14 @@
   "HARDWARE_BIOMECHANICS_SUMMARY": "Kadens {avgCadence} rpm (puncak {peakCadence}) · Penunggang {avgRider} W (puncak {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "Sampel {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Tork {torque} · {wh} Wh",
   "HOVER_EXTENDED_SAMPLE_HINT": "Halakan kursor pada carta, bar bantuan atau titik laluan untuk menyemak PWM, ERPS, tork dan bendera.",
-  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Penyegerakan telefon tersedia pada Windows dan Linux.",
-  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Penyegerakan USB langsung tersedia pada Windows dan Linux.",
-  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "Penyegerakan telefon langsung memerlukan Windows atau Linux pada masa ini. Anda masih boleh memilih folder fail CSV pada komputer ini.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Penyegerakan telefon tersedia pada Windows, macOS dan Linux.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Penyegerakan USB langsung tersedia pada Windows, macOS dan Linux.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "Penyegerakan telefon langsung memerlukan Windows, macOS atau Linux pada masa ini. Anda masih boleh memilih folder fail CSV pada komputer ini.",
   "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "Telefon yang dipilih tidak lagi disambungkan ke komputer ini. Periksa kabel USB, buka kunci telefon, dan pilih Pemindahan fail / Android Auto.",
   "PHONE_PTP_MODE_LINUX_INSTRUCTION": "Telefon menggunakan Pemindahan foto (PTP), yang hanya mendedahkan foto. Pada telefon pilih mod USB Pemindahan fail / Android Auto, pastikan ia tidak berkunci dan tunggu Storan Dalaman muncul. Kemudian jalankan Sync semula.",
   "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "Sambung dan buka kunci telefon anda, kemudian pilih {transferMode}. Sesi yang telah selesai ditambahkan pada folder CSV yang dipilih di atas. Jika pengurus fail anda hanya menunjukkan {dcim} dan {pictures}, telefon berada dalam mod Pemindahan foto (PTP) dan fail telemetri tidak boleh didedahkan.",
-  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Tidak boleh menambah fail ini dengan selamat ({code}). Pilih folder setempat pada sistem fail yang menyokong pautan keras, seperti ext4."
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Tidak boleh menambah fail ini dengan selamat ({code}). Pilih folder setempat pada sistem fail yang menyokong pautan keras, seperti ext4.",
+  "PHONE_SYNC_SETUP_MACOS_INSTRUCTION": "Sambung dan buka kunci telefon anda, kemudian pilih {transferMode}. Sesi yang telah selesai ditambahkan pada folder CSV yang dipilih di atas. Jika pengurus fail anda hanya menunjukkan {dcim} dan {pictures}, telefon berada dalam mod Pemindahan foto (PTP) dan fail telemetri tidak boleh didedahkan. Tutup Android File Transfer, OpenMTP, Image Capture dan Photos terlebih dahulu, kerana apl ini boleh memastikan telefon sibuk.",
+  "PHONE_BUSY_MACOS_INSTRUCTION": "Telefon sedang digunakan oleh apl lain. Tutup Android File Transfer, OpenMTP, Image Capture dan Photos, sambungkan semula telefon, kemudian jalankan Sync semula.",
+  "FILE_ADD_UNSAFE_MACOS_NOTICE": "Tidak boleh menambah fail ini dengan selamat ({code}). Pilih folder setempat pada sistem fail yang menyokong pautan keras, seperti APFS."
 }

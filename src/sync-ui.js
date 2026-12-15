@@ -187,10 +187,12 @@ window.setupPhoneSync = async function (loadFolder) {
   el('syncAuto').addEventListener('change', async () => { try { await api.setAutoSync(el('syncAuto').checked); } catch (error) { el('syncStatus').textContent = i18n.message(error); } });
   try {
     const config = await api.syncConfig(); supported = config.supported;
-    if (config.platform === 'linux' && el('syncHint')) {
-      el('syncHint').innerHTML = i18n.html("PHONE_SYNC_SETUP_LINUX_INSTRUCTION", {
-        transferMode: i18n.t("PHONE_FILE_TRANSFER_MODE"), dcim: 'DCIM', pictures: 'Pictures'
-      }, { transferMode: text => `<b>${text}</b>`, dcim: text => `<b>${text}</b>`, pictures: text => `<b>${text}</b>` });
+    if ((config.platform === 'linux' || config.platform === 'darwin') && el('syncHint')) {
+      const values = { transferMode: i18n.t("PHONE_FILE_TRANSFER_MODE"), dcim: 'DCIM', pictures: 'Pictures' };
+      const bold = { transferMode: text => `<b>${text}</b>`, dcim: text => `<b>${text}</b>`, pictures: text => `<b>${text}</b>` };
+      el('syncHint').innerHTML = config.platform === 'darwin'
+        ? i18n.html("PHONE_SYNC_SETUP_MACOS_INSTRUCTION", values, bold)
+        : i18n.html("PHONE_SYNC_SETUP_LINUX_INSTRUCTION", values, bold);
     }
     el('syncAuto').checked = !!config.autoSync;
     setDestination(config.telemetryFolder, false);

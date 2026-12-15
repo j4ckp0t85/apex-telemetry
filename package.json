@@ -1,7 +1,7 @@
 {
   "name": "apex-telemetry",
-  "version": "4.0.1",
-  "description": "Offline ApexDrive telemetry dashboard with read-only USB phone sync",
+  "version": "4.0.2",
+  "description": "Offline ApexDrive and ApexGo telemetry dashboard with read-only USB phone sync",
   "homepage": "https://github.com/j4ckp0t85/apex-telemetry",
   "desktopName": "apex-telemetry.desktop",
   "author": "Michele Granato",
@@ -22,8 +22,12 @@
     "dist:win": "node scripts/build-wpd.js && node scripts/build-icons.js && electron-builder --win nsis portable",
     "dist:win:installer": "node scripts/build-wpd.js && node scripts/build-icons.js && electron-builder --win nsis",
     "dist:win:portable": "node scripts/build-wpd.js && node scripts/build-icons.js && electron-builder --win portable",
-    "dist:mac": "electron-builder --mac dmg",
+    "dist:mac": "node scripts/dist-mac.js",
     "dist:linux": "node scripts/build-mtp.js && node scripts/build-icons.js && electron-builder --linux AppImage deb"
+  },
+  "macLegacy": {
+    "electronVersion": "43.9.2",
+    "minimumSystemVersion": "12.0"
   },
   "devDependencies": {
     "electron": "44.4.1",
@@ -77,9 +81,30 @@
       "artifactName": "ApexTelemetry-Portable-${version}.${ext}"
     },
     "mac": {
-      "target": [
-        "dmg"
+      "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }],
+      "category": "public.app-category.utilities",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "minimumSystemVersion": "13.0",
+      "darkModeSupport": true,
+      "artifactName": "ApexTelemetry-${version}-macOS-${arch}.${ext}",
+      "extraResources": [
+        { "from": "native/bin/MtpReader", "to": "mtp/MtpReader" },
+        { "from": "native/bin/lib", "to": "mtp/lib", "filter": ["**/*", "!.versions"] }
+      ],
+      "electronLanguages": [
+        "en_FEMININE", "en_MASCULINE", "en_NEUTER", "it_FEMININE", "it_MASCULINE", "it_NEUTER", "de_FEMININE", "de_MASCULINE", "de_NEUTER", "fr_FEMININE", "fr_MASCULINE", "fr_NEUTER", "es_FEMININE", "es_MASCULINE", "es_NEUTER",
+        "es_419_FEMININE", "es_419_MASCULINE", "es_419_NEUTER", "pt_BR_FEMININE", "pt_BR_MASCULINE", "pt_BR_NEUTER", "pt_PT_FEMININE", "pt_PT_MASCULINE", "pt_PT_NEUTER", "zh_CN_FEMININE", "zh_CN_MASCULINE", "zh_CN_NEUTER", "zh_TW_FEMININE", "zh_TW_MASCULINE", "zh_TW_NEUTER",
+        "ja_FEMININE", "ja_MASCULINE", "ja_NEUTER", "ko_FEMININE", "ko_MASCULINE", "ko_NEUTER", "hi_FEMININE", "hi_MASCULINE", "hi_NEUTER", "bn_FEMININE", "bn_MASCULINE", "bn_NEUTER", "ta_FEMININE", "ta_MASCULINE", "ta_NEUTER",
+        "te_FEMININE", "te_MASCULINE", "te_NEUTER", "mr_FEMININE", "mr_MASCULINE", "mr_NEUTER", "gu_FEMININE", "gu_MASCULINE", "gu_NEUTER", "ur_FEMININE", "ur_MASCULINE", "ur_NEUTER", "ar_FEMININE", "ar_MASCULINE", "ar_NEUTER",
+        "fa_FEMININE", "fa_MASCULINE", "fa_NEUTER", "ru_FEMININE", "ru_MASCULINE", "ru_NEUTER", "tr_FEMININE", "tr_MASCULINE", "tr_NEUTER", "id_FEMININE", "id_MASCULINE", "id_NEUTER", "ms_FEMININE", "ms_MASCULINE", "ms_NEUTER",
+        "vi_FEMININE", "vi_MASCULINE", "vi_NEUTER", "th_FEMININE", "th_MASCULINE", "th_NEUTER", "fil_FEMININE", "fil_MASCULINE", "fil_NEUTER", "sw_FEMININE", "sw_MASCULINE", "sw_NEUTER", "am_FEMININE", "am_MASCULINE", "am_NEUTER"
       ]
+    },
+    "dmg": {
+      "filesystem": "HFS+",
+      "writeUpdateInfo": false
     },
     "linux": {
       "executableName": "apex-telemetry",

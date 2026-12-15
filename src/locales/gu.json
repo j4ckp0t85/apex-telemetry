@@ -343,11 +343,14 @@
   "HARDWARE_BIOMECHANICS_SUMMARY": "કેડેન્સ {avgCadence} rpm (શિખર {peakCadence}) · રાઇડર {avgRider} W (શિખર {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "નમૂનો {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · ટોર્ક {torque} · {wh} Wh",
   "HOVER_EXTENDED_SAMPLE_HINT": "PWM, ERPS, ટોર્ક અને ફ્લેગ્સ જોવા માટે ચાર્ટ, સહાય બાર અથવા રૂટ પોઇન્ટ પર કર્સર રાખો.",
-  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "ફોન સિંક Windows અને Linux પર ઉપલબ્ધ છે.",
-  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Windows અને Linux પર ડાયરેક્ટ USB સિંક ઉપલબ્ધ છે.",
-  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "ડાયરેક્ટ ફોન સિંક માટે હાલમાં Windows અથવા Linux ની જરૂર છે. તમે હજી પણ આ કમ્પ્યુટર પર CSV ફાઇલોનું ફોલ્ડર પસંદ કરી શકો છો.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "ફોન સિંક Windows, macOS અને Linux પર ઉપલબ્ધ છે.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Windows, macOS અને Linux પર ડાયરેક્ટ USB સિંક ઉપલબ્ધ છે.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "ડાયરેક્ટ ફોન સિંક માટે હાલમાં Windows, macOS અથવા Linux ની જરૂર છે. તમે હજી પણ આ કમ્પ્યુટર પર CSV ફાઇલોનું ફોલ્ડર પસંદ કરી શકો છો.",
   "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "પસંદ કરેલ ફોન હવે આ કમ્પ્યુટર સાથે જોડાયેલ નથી. USB કેબલ તપાસો, ફોનને અનલોક કરો અને ફાઇલ ટ્રાન્સફર / Android Auto પસંદ કરો.",
   "PHONE_PTP_MODE_LINUX_INSTRUCTION": "ફોન ફોટો ટ્રાન્સફર (PTP) નો ઉપયોગ કરે છે, જે ફક્ત ફોટાને જ એક્સપોઝ કરે છે. ફોન પર USB મોડ ફાઇલ ટ્રાન્સફર / Android Auto પસંદ કરો, તેને અનલૉક રાખો અને આંતરિક સ્ટોરેજ દેખાય ત્યાં સુધી રાહ જુઓ. પછી ફરીથી સિંક ચલાવો.",
   "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "તમારા ફોનને કનેક્ટ કરો અને અનલોક કરો, પછી {transferMode} પસંદ કરો. પૂર્ણ થયેલ સત્રો ઉપર પસંદ કરેલ CSV ફોલ્ડરમાં ઉમેરવામાં આવે છે. જો તમારો ફાઇલ મેનેજર માત્ર {dcim} અને {pictures} બતાવે છે, તો ફોન ફોટો ટ્રાન્સફર (PTP) મોડમાં છે અને ટેલિમેટ્રી ફાઇલો ખુલ્લી કરી શકાતી નથી.",
-  "FILE_ADD_UNSAFE_LINUX_NOTICE": "આ ફાઇલ ({code}) સુરક્ષિત રીતે ઉમેરી શકાતી નથી. હાર્ડ લિંક્સને સપોર્ટ કરતી ફાઇલ સિસ્ટમ પર સ્થાનિક ફોલ્ડર પસંદ કરો, જેમ કે ext4."
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "આ ફાઇલ ({code}) સુરક્ષિત રીતે ઉમેરી શકાતી નથી. હાર્ડ લિંક્સને સપોર્ટ કરતી ફાઇલ સિસ્ટમ પર સ્થાનિક ફોલ્ડર પસંદ કરો, જેમ કે ext4.",
+  "PHONE_SYNC_SETUP_MACOS_INSTRUCTION": "તમારા ફોનને કનેક્ટ કરો અને અનલોક કરો, પછી {transferMode} પસંદ કરો. પૂર્ણ થયેલ સત્રો ઉપર પસંદ કરેલ CSV ફોલ્ડરમાં ઉમેરવામાં આવે છે. જો તમારો ફાઇલ મેનેજર માત્ર {dcim} અને {pictures} બતાવે છે, તો ફોન ફોટો ટ્રાન્સફર (PTP) મોડમાં છે અને ટેલિમેટ્રી ફાઇલો ખુલ્લી કરી શકાતી નથી. પહેલા Android File Transfer, OpenMTP, Image Capture અને Photos બંધ કરો, કારણ કે તે ફોનને વ્યસ્ત રાખી શકે છે.",
+  "PHONE_BUSY_MACOS_INSTRUCTION": "ફોન બીજી ઍપ દ્વારા ઉપયોગમાં છે. Android File Transfer, OpenMTP, Image Capture અને Photos બંધ કરો, ફોનને ફરીથી કનેક્ટ કરો અને ફરીથી સિંક ચલાવો.",
+  "FILE_ADD_UNSAFE_MACOS_NOTICE": "આ ફાઇલ ({code}) સુરક્ષિત રીતે ઉમેરી શકાતી નથી. હાર્ડ લિંક્સને સપોર્ટ કરતી ફાઇલ સિસ્ટમ પર સ્થાનિક ફોલ્ડર પસંદ કરો, જેમ કે APFS."
 }

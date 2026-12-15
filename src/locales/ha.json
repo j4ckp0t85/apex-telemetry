@@ -343,11 +343,14 @@
   "HARDWARE_BIOMECHANICS_SUMMARY": "Saurin feda {avgCadence} rpm (kololuwa {peakCadence}) · Mahayi {avgRider} W (kololuwa {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "Samfur {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Juyi {torque} · {wh} Wh",
   "HOVER_EXTENDED_SAMPLE_HINT": "Kai sigina kan jadawali, sandar taimako ko wurin hanya don duba PWM, ERPS, juyi da alamomi.",
-  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Akwai daidaitawar waya akan Windows da Linux.",
-  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Akwai daidaitawar USB kai tsaye akan Windows da Linux.",
-  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "Daidaitawar wayar kai tsaye a halin yanzu yana buƙatar Windows ko Linux. Har yanzu kuna iya zaɓar babban fayil na fayilolin CSV akan wannan kwamfutar.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Akwai daidaitawar waya akan Windows, macOS da Linux.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Akwai daidaitawar USB kai tsaye akan Windows, macOS da Linux.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "Daidaitawar wayar kai tsaye a halin yanzu yana buƙatar Windows, macOS ko Linux. Har yanzu kuna iya zaɓar babban fayil na fayilolin CSV akan wannan kwamfutar.",
   "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "Wayar da aka zaɓa ba ta haɗa da wannan kwamfutar ba. Duba kebul na USB, buɗe wayar, kuma zaɓi Canja wurin fayil / Android Auto.",
   "PHONE_PTP_MODE_LINUX_INSTRUCTION": "Wayar tana amfani da Canja wurin Hoto (PTP), wanda ke fallasa hotuna kawai. A waya zaɓi yanayin USB Canja wurin fayil / Android Auto, ajiye ta a buɗe, sannan jira ma'ajiyar ciki ta bayyana. Sannan sake kunna Sync.",
   "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "Haɗa kuma buɗe wayarka, sannan zaɓi {transferMode}. Ana ƙara zaman da suka kammala a babban fayil na CSV da aka zaɓa a sama. Idan mai sarrafa fayil dinka ya nuna {dcim} da {pictures} kaɗai, wayar tana yanayin canja wurin hoto (PTP) kuma ba a samun fayilolin telemetry.",
-  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Ba za a iya ƙara wannan fayil ɗin lafiya ba ({code}). Zaɓi babban fayil na gida a kan tsarin fayil mai goyan bayan hanyoyin haɗin kai, kamar ext4."
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Ba za a iya ƙara wannan fayil ɗin lafiya ba ({code}). Zaɓi babban fayil na gida a kan tsarin fayil mai goyan bayan hanyoyin haɗin kai, kamar ext4.",
+  "PHONE_SYNC_SETUP_MACOS_INSTRUCTION": "Haɗa kuma buɗe wayarka, sannan zaɓi {transferMode}. Ana ƙara zaman da suka kammala a babban fayil na CSV da aka zaɓa a sama. Idan mai sarrafa fayil dinka ya nuna {dcim} da {pictures} kaɗai, wayar tana yanayin canja wurin hoto (PTP) kuma ba a samun fayilolin telemetry. Da farko rufe Android File Transfer, OpenMTP, Image Capture da Photos, domin suna iya riƙe wayar.",
+  "PHONE_BUSY_MACOS_INSTRUCTION": "Wata manhaja tana amfani da wayar. Rufe Android File Transfer, OpenMTP, Image Capture da Photos, sake haɗa wayar, sannan sake kunna Sync.",
+  "FILE_ADD_UNSAFE_MACOS_NOTICE": "Ba za a iya ƙara wannan fayil ɗin lafiya ba ({code}). Zaɓi babban fayil na gida a kan tsarin fayil mai goyan bayan hanyoyin haɗin kai, kamar APFS."
 }

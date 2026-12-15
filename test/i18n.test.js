@@ -106,6 +106,12 @@ test('known backend/native diagnostics translate while paths and unknown diagnos
   assert.equal(it.message('Sync cancelled. Completed copies are preserved.'), it.t('SYNC_CANCELLED_NOTICE'));
   assert.equal(it.message('Cannot safely add this file (EXDEV). Choose a local folder that supports hard links, such as NTFS.'), it.t('FILE_ADD_UNSAFE_NOTICE', { code: 'EXDEV' }));
   assert.equal(it.message('Cannot safely add this file (EXDEV). Choose a local folder on a filesystem that supports hard links, such as ext4.'), it.t('FILE_ADD_UNSAFE_LINUX_NOTICE', { code: 'EXDEV' }));
+  assert.equal(it.message('Cannot safely add this file (EXDEV). Choose a local folder on a filesystem that supports hard links, such as APFS.'), it.t('FILE_ADD_UNSAFE_MACOS_NOTICE', { code: 'EXDEV' }));
+  assert.equal(it.message('The phone is in use by another app. Quit Android File Transfer, OpenMTP, Image Capture and Photos, reconnect the phone, and run Sync again.'), it.t('PHONE_BUSY_MACOS_INSTRUCTION'));
+  const helperSource = fs.readFileSync(path.join(__dirname, '../native/MtpReaderMac.c'), 'utf8');
+  for (const key of ['PHONE_BUSY_MACOS_INSTRUCTION', 'PHONE_PTP_MODE_LINUX_INSTRUCTION']) {
+    assert.ok(helperSource.includes(JSON.stringify(english[key])), `MtpReaderMac.c must emit the exact English text of ${key}`);
+  }
   assert.equal(it.message('The selected phone is no longer connected to this computer. Check the USB cable, unlock the phone, and select File transfer / Android Auto.'), it.t('PHONE_DISCONNECTED_LINUX_INSTRUCTION'));
   assert.equal(it.message('The phone is using Photo transfer (PTP), which exposes only photos. On the phone choose USB mode File transfer / Android Auto, keep it unlocked, and wait for Internal storage to appear. Then run Sync again.'), it.t('PHONE_PTP_MODE_LINUX_INSTRUCTION'));
   const ar = create('ar', require('../src/locales/ar.json'), english);

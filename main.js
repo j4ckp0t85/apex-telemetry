@@ -41,6 +41,34 @@ function updateSettings(values) {
   return next;
 }
 
+// GPU safe mode for unsupported GPUs (Hackintosh, virtual machines, headless CI runners).
+// APEX_TELEMETRY_DISABLE_GPU=1 forces software rendering; =0 forces the GPU back on and clears the saved fallback.
+function resolveGpuSafeMode() {
+  const override = process.env.APEX_TELEMETRY_DISABLE_GPU;
+  try {
+    if (override === '0') {
+      const current = readSettingsSync();
+      if (current.disableHardwareAcceleration) {
+        delete current.disableHardwareAcceleration;
+        writeSettingsSync(current);
+      }
+      return false;
+    }
+    return override === '1' || readSettingsSync().disableHardwareAcceleration === true;
+  } catch { return override === '1'; }
+}
+const gpuSafeMode = resolveGpuSafeMode();
+if (gpuSafeMode) app.disableHardwareAcceleration();
+if (process.platform === 'darwin' && !gpuSafeMode && process.env.APEX_TELEMETRY_DISABLE_GPU !== '0') {
+  // Repeated GPU process crashes can blank or abort the app on macOS, so remember the failure and restart without it.
+  app.on('child-process-gone', (_event, details) => {
+    if (details.type !== 'GPU' || ['clean-exit', 'killed'].includes(details.reason)) return;
+    try { writeSettingsSync({ ...readSettingsSync(), disableHardwareAcceleration: true }); } catch { return; }
+    app.relaunch();
+    app.exit(0);
+  });
+}
+
 registerExampleTelemetry(ipcMain, { root: __dirname, readSettings, updateSettings });
 const aiService = registerAiEvaluation(ipcMain, { readSettings, updateSettings, version: app.getVersion() });
 const aiEvaluationStore = registerAiEvaluationStore(ipcMain, {

@@ -115,8 +115,12 @@ app.whenReady().then(async () => {
     await until(() => frameRun('!!document.fullscreenElement'));
     assert.equal(await frameRun("document.querySelector('.sample-readout').getBoundingClientRect().width > 0"), true);
     assert.equal(await frameRun("document.querySelector('#sampleMotor').textContent"), '260');
+    // With software compositing (--disable-gpu, as on CI runners) macOS never completes exitFullscreen()
+    // while background throttling is disabled; the real app window keeps the default throttling.
+    win.webContents.setBackgroundThrottling(true);
     await frameRun('document.exitFullscreen()');
     await until(() => frameRun('!document.fullscreenElement'));
+    win.webContents.setBackgroundThrottling(false);
     // Disabling background prevents further tile requests, preserves the local route.
     await frameRun("document.querySelector('#onlineTiles').click()");
     const requestsBefore = tileRequests;

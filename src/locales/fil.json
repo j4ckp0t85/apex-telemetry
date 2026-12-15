@@ -343,11 +343,14 @@
   "HARDWARE_BIOMECHANICS_SUMMARY": "Cadence {avgCadence} rpm (peak {peakCadence}) · Rider {avgRider} W (peak {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "Sample {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Torque {torque} · {wh} Wh",
   "HOVER_EXTENDED_SAMPLE_HINT": "Itutok ang cursor sa chart, assist bar o punto sa ruta upang suriin ang PWM, ERPS, torque at mga flag.",
-  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Available ang pag-sync ng telepono sa Windows at Linux.",
-  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Ang direktang pag-sync ng USB ay available sa Windows at Linux.",
-  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "Ang direktang pag-sync ng telepono ay kasalukuyang nangangailangan ng Windows o Linux. Maaari ka pa ring pumili ng folder ng CSV file sa computer na ito.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Available ang pag-sync ng telepono sa Windows, macOS at Linux.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Ang direktang pag-sync ng USB ay available sa Windows, macOS at Linux.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "Ang direktang pag-sync ng telepono ay kasalukuyang nangangailangan ng Windows, macOS o Linux. Maaari ka pa ring pumili ng folder ng CSV file sa computer na ito.",
   "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "Ang napiling telepono ay hindi na nakakonekta sa computer na ito. Suriin ang USB cable, i-unlock ang telepono, at piliin ang File transfer / Android Auto.",
   "PHONE_PTP_MODE_LINUX_INSTRUCTION": "Ang telepono ay gumagamit ng Photo transfer (PTP), na naglalantad lamang ng mga larawan. Sa telepono piliin ang USB mode Paglipat ng file / Android Auto, panatilihin itong naka-unlock, at hintaying lumabas ang Internal na storage. Pagkatapos ay patakbuhin muli ang Sync.",
   "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "Ikonekta at i-unlock ang iyong telepono, pagkatapos ay piliin ang {transferMode}. Ang mga nakumpletong session ay idinaragdag sa CSV folder na pinili sa itaas. Kung ang iyong file manager ay nagpapakita lamang ng {dcim} at {pictures}, ang telepono ay nasa Photo transfer (PTP) mode at ang mga telemetry na file ay hindi ma-expose.",
-  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Hindi ligtas na maidagdag ang file na ito ({code}). Pumili ng lokal na folder sa filesystem na sumusuporta sa mga hard link, gaya ng ext4."
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Hindi ligtas na maidagdag ang file na ito ({code}). Pumili ng lokal na folder sa filesystem na sumusuporta sa mga hard link, gaya ng ext4.",
+  "PHONE_SYNC_SETUP_MACOS_INSTRUCTION": "Ikonekta at i-unlock ang iyong telepono, pagkatapos ay piliin ang {transferMode}. Ang mga nakumpletong session ay idinaragdag sa CSV folder na pinili sa itaas. Kung ang iyong file manager ay nagpapakita lamang ng {dcim} at {pictures}, ang telepono ay nasa Photo transfer (PTP) mode at ang mga telemetry na file ay hindi ma-expose. Isara muna ang Android File Transfer, OpenMTP, Image Capture at Photos, dahil maaari nilang gawing abala ang telepono.",
+  "PHONE_BUSY_MACOS_INSTRUCTION": "Ginagamit ng ibang app ang telepono. Isara ang Android File Transfer, OpenMTP, Image Capture at Photos, ikonektang muli ang telepono, at patakbuhin muli ang Sync.",
+  "FILE_ADD_UNSAFE_MACOS_NOTICE": "Hindi ligtas na maidagdag ang file na ito ({code}). Pumili ng lokal na folder sa filesystem na sumusuporta sa mga hard link, gaya ng APFS."
 }

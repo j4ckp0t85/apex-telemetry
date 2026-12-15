@@ -343,11 +343,14 @@
   "HARDWARE_BIOMECHANICS_SUMMARY": "Kadans {avgCadence} rpm (tepe {peakCadence}) · Sürücü {avgRider} W (tepe {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "Örnek {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · Tork {torque} · {wh} Wh",
   "HOVER_EXTENDED_SAMPLE_HINT": "PWM, ERPS, tork ve bayrakları incelemek için bir grafik, destek çubuğu veya rota noktasının üzerine gelin.",
-  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Telefon senkronizasyonu Windows ve Linux üzerinde mevcuttur.",
-  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Doğrudan USB senkronizasyonu Windows ve Linux üzerinde mevcuttur.",
-  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "Doğrudan telefon senkronizasyonu şu anda Windows veya Linux gerektirir. Bu bilgisayardaki CSV dosyalarından oluşan bir klasörü hâlâ seçebilirsiniz.",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "Telefon senkronizasyonu Windows, macOS ve Linux üzerinde mevcuttur.",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "Doğrudan USB senkronizasyonu Windows, macOS ve Linux üzerinde mevcuttur.",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "Doğrudan telefon senkronizasyonu şu anda Windows, macOS veya Linux gerektirir. Bu bilgisayardaki CSV dosyalarından oluşan bir klasörü hâlâ seçebilirsiniz.",
   "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "Seçilen telefon artık bu bilgisayara bağlı değil. USB kablosunu kontrol edin, telefonun kilidini açın ve Dosya aktarımı / Android Auto seçeneğini seçin.",
   "PHONE_PTP_MODE_LINUX_INSTRUCTION": "Telefon, yalnızca fotoğrafları ortaya çıkaran Fotoğraf aktarımını (PTP) kullanıyor. Telefonda USB modu Dosya aktarımı / Android Auto seçeneğini seçin, kilidini açık tutun ve Dahili depolamanın görünmesini bekleyin. Daha sonra Sync’i tekrar çalıştırın.",
   "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "Telefonunuzu bağlayın ve kilidini açın, ardından {transferMode} öğesini seçin. Tamamlanan oturumlar yukarıda seçilen CSV klasörüne eklenir. Dosya yöneticiniz yalnızca {dcim} ve {pictures} gösteriyorsa, telefon Fotoğraf aktarımı (PTP) modundadır ve telemetri dosyaları gösterilemez.",
-  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Bu dosya ({code}) güvenli bir şekilde eklenemiyor. Sabit bağlantıları destekleyen ext4 gibi bir dosya sisteminde yerel bir klasör seçin."
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "Bu dosya ({code}) güvenli bir şekilde eklenemiyor. Sabit bağlantıları destekleyen ext4 gibi bir dosya sisteminde yerel bir klasör seçin.",
+  "PHONE_SYNC_SETUP_MACOS_INSTRUCTION": "Telefonunuzu bağlayın ve kilidini açın, ardından {transferMode} öğesini seçin. Tamamlanan oturumlar yukarıda seçilen CSV klasörüne eklenir. Dosya yöneticiniz yalnızca {dcim} ve {pictures} gösteriyorsa, telefon Fotoğraf aktarımı (PTP) modundadır ve telemetri dosyaları gösterilemez. Telefonu meşgul tutabilecekleri için önce Android File Transfer, OpenMTP, Image Capture ve Photos uygulamalarından çıkın.",
+  "PHONE_BUSY_MACOS_INSTRUCTION": "Telefon başka bir uygulama tarafından kullanılıyor. Android File Transfer, OpenMTP, Image Capture ve Photos uygulamalarından çıkın, telefonu yeniden bağlayın ve Sync’i tekrar çalıştırın.",
+  "FILE_ADD_UNSAFE_MACOS_NOTICE": "Bu dosya ({code}) güvenli bir şekilde eklenemiyor. Sabit bağlantıları destekleyen APFS gibi bir dosya sisteminde yerel bir klasör seçin."
 }

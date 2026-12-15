@@ -343,11 +343,14 @@
   "HARDWARE_BIOMECHANICS_SUMMARY": "ケイデンス {avgCadence} rpm (最大 {peakCadence}) · ライダー {avgRider} W (最大 {peakRider} W)",
   "EXTENDED_SAMPLE_DETAILS": "サンプル {index}: {mode} · {voltage} V · {current} A · PWM {duty}% · ERPS {erps} · トルク {torque} · {wh} Wh",
   "HOVER_EXTENDED_SAMPLE_HINT": "グラフ、アシストバー、またはルート点にカーソルを合わせると、PWM、ERPS、トルク、フラグを表示します。",
-  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "電話同期は Windows と Linux で利用できます。",
-  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "USB の直接同期は Windows と Linux で利用できます。",
-  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "現在、電話の直接同期には Windows または Linux が必要です。このコンピュータでは、CSV ファイルのフォルダを引き続き選択できます。",
+  "PHONE_SYNC_UNSUPPORTED_PLATFORM": "電話同期は Windows、macOS と Linux で利用できます。",
+  "DIRECT_USB_SYNC_UNSUPPORTED_PLATFORM": "USB の直接同期は Windows、macOS と Linux で利用できます。",
+  "DIRECT_PHONE_SYNC_UNSUPPORTED_INSTRUCTION": "現在、電話の直接同期には Windows、macOS または Linux が必要です。このコンピュータでは、CSV ファイルのフォルダを引き続き選択できます。",
   "PHONE_DISCONNECTED_LINUX_INSTRUCTION": "選択した電話はこのコンピュータに接続されていません。USB ケーブルを確認し、電話のロックを解除して、ファイル転送 / Android Auto を選択します。",
   "PHONE_PTP_MODE_LINUX_INSTRUCTION": "携帯電話は写真のみを公開する写真転送 (PTP) を使用しています。電話機で USB モード ファイル転送 / Android Auto を選択し、ロックを解除したままにして、内部ストレージが表示されるまで待ちます。その後、再度同期を実行します。",
   "PHONE_SYNC_SETUP_LINUX_INSTRUCTION": "携帯電話を接続してロックを解除し、{transferMode} を選択します。完了したセッションは、上で選択した CSV フォルダーに追加されます。ファイルマネージャーに {dcim} と {pictures} のみが表示される場合、電話機は写真転送 (PTP) モードになっており、テレメトリ ファイルは公開できません。",
-  "FILE_ADD_UNSAFE_LINUX_NOTICE": "このファイル ({code}) を安全に追加できません。ext4 などハード リンクをサポートするファイルシステムのローカル フォルダーを選択してください。"
+  "FILE_ADD_UNSAFE_LINUX_NOTICE": "このファイル ({code}) を安全に追加できません。ext4 などハード リンクをサポートするファイルシステムのローカル フォルダーを選択してください。",
+  "PHONE_SYNC_SETUP_MACOS_INSTRUCTION": "携帯電話を接続してロックを解除し、{transferMode} を選択します。完了したセッションは、上で選択した CSV フォルダーに追加されます。ファイルマネージャーに {dcim} と {pictures} のみが表示される場合、電話機は写真転送 (PTP) モードになっており、テレメトリ ファイルは公開できません。電話を使用中にする可能性があるため、先に Android File Transfer、OpenMTP、イメージキャプチャ、写真を終了してください。",
+  "PHONE_BUSY_MACOS_INSTRUCTION": "電話は別のアプリで使用中です。Android File Transfer、OpenMTP、イメージキャプチャ、写真を終了し、電話を接続し直してから、再度同期を実行します。",
+  "FILE_ADD_UNSAFE_MACOS_NOTICE": "このファイル ({code}) を安全に追加できません。APFS などハード リンクをサポートするファイルシステムのローカル フォルダーを選択してください。"
 }
