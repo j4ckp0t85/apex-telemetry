@@ -3,6 +3,7 @@ const { app, BrowserWindow, ipcMain, nativeImage } = require('electron');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const assert = require('node:assert/strict');
+const { once } = require('node:events');
 const root = path.join(__dirname, '..');
 const { createMemoryEvaluationStore, registerAiEvaluationStore } = require('../lib/ai-evaluation-store');
 registerAiEvaluationStore(ipcMain, { store: createMemoryEvaluationStore() });
@@ -111,14 +112,21 @@ app.whenReady().then(async () => {
     assert.equal(await frameRun("document.querySelector('#showArrows').checked"), true);
     assert.ok(await frameRun('routeArrows.getLayers().length > 0'));
     await frameRun("document.querySelector('#fitRoute').click()");
-    await frameRun("document.querySelector('#fullscreen').click()");
+    // macOS fullscreen transitions are asynchronous; do not request exit until entry completes.
+    // Enable throttling before entry as software compositing can otherwise stall the transition.
+    if (process.platform === 'darwin') win.webContents.setBackgroundThrottling(true);
+    await Promise.all([
+      ...(process.platform === 'darwin' ? [once(win, 'enter-full-screen', { signal: AbortSignal.timeout(10000) })] : []),
+      frameRun("document.querySelector('#fullscreen').click()")
+    ]);
     await until(() => frameRun('!!document.fullscreenElement'));
     assert.equal(await frameRun("document.querySelector('.sample-readout').getBoundingClientRect().width > 0"), true);
     assert.equal(await frameRun("document.querySelector('#sampleMotor').textContent"), '260');
-    // With software compositing (--disable-gpu, as on CI runners) macOS never completes exitFullscreen()
-    // while background throttling is disabled; the real app window keeps the default throttling.
     win.webContents.setBackgroundThrottling(true);
-    await frameRun('document.exitFullscreen()');
+    await Promise.all([
+      ...(process.platform === 'darwin' ? [once(win, 'leave-full-screen', { signal: AbortSignal.timeout(10000) })] : []),
+      frameRun('document.exitFullscreen()')
+    ]);
     await until(() => frameRun('!document.fullscreenElement'));
     win.webContents.setBackgroundThrottling(false);
     // Disabling background prevents further tile requests, preserves the local route.
