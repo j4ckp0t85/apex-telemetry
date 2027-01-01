@@ -1,6 +1,6 @@
 {
   "name": "apex-telemetry",
-  "version": "4.0.2",
+  "version": "4.0.3",
   "description": "Offline ApexDrive and ApexGo telemetry dashboard with read-only USB phone sync",
   "homepage": "https://github.com/j4ckp0t85/apex-telemetry",
   "desktopName": "apex-telemetry.desktop",

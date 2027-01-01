@@ -184,6 +184,8 @@ function createLineChart(container, data, series, useGradient = false, options =
     vertical.setAttribute('x1', chartX); vertical.setAttribute('x2', chartX); vertical.setAttribute('y1', pad.top); vertical.setAttribute('y2', pad.top + plotHeight);
     horizontal.setAttribute('x1', pad.left); horizontal.setAttribute('x2', width - pad.right); horizontal.setAttribute('y1', chartY); horizontal.setAttribute('y2', chartY);
     dot.setAttribute('cx', chartX); dot.setAttribute('cy', chartY); layer.classList.remove('hidden');
+    // No marker at 0 for a value that was not recorded; the tooltip shows a dash.
+    for (const mark of [dot, horizontal]) mark.classList.toggle('hidden', !Number.isFinite(row[series[0].key]));
     const timestamp = i18n.date(row.Timestamp_UnixMs, { dateStyle: 'medium', timeStyle: 'medium' });
     tooltip.innerHTML = '<strong>' + timestamp + '</strong><span>' + i18n.html("SAMPLE_INDEX", { index: fmt(row.Sample_Index + 1, 0) }) + '</span>' + series.map((item, index) => '<span><i class="' + (index ? 'tip-orange' : 'tip-cyan') + '"></i>' + item.label + ': <b>' + fmt(row[item.key], 1) + ' ' + item.unit + '</b></span>').join('');
     const rect = svg.getBoundingClientRect();
@@ -274,10 +276,11 @@ function renderDashboard(sessions) {
   }, { exclusion: emphasize }));
   batteryNotes.push(i18n.html("BATTERY_PROVENANCE_NOTICE"));
   if (sessions.length === 1) {
-    const remaining = Number.isFinite(last.Battery_Pct) && last.Battery_Pct >= 0 && last.Battery_Pct <= 100 ? last.Battery_Pct : null;
+    const lastBattery = lastBatteryRow(sessions[0]);
+    const remaining = Number.isFinite(lastBattery.Battery_Pct) && lastBattery.Battery_Pct >= 0 && lastBattery.Battery_Pct <= 100 ? lastBattery.Battery_Pct : null;
     batteryNotes.push(i18n.html("BATTERY_REMAINING_RANGE_SUMMARY", {
       chargeValue: i18n.t("BATTERY_CHARGE_VALUE", { charge: fmt(remaining, 0) }),
-      rangeValue: i18n.t("BATTERY_RANGE_VALUE", { range: fmt(last.Range_Est_km, 1) })
+      rangeValue: i18n.t("BATTERY_RANGE_VALUE", { range: fmt(lastBattery.Range_Est_km, 1) })
     }, { chargeValue: emphasize, rangeValue: emphasize }));
     if (singleSession && !dischargeRows) batteryNotes.push(i18n.html("BATTERY_DISCHARGE_REQUIREMENTS", { minimum: BATTERY_DISCHARGE_MIN_PP }));
   }

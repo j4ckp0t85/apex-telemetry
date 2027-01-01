@@ -151,6 +151,29 @@ app.whenReady().then(async () => {
     assert.equal(new Set(sessionCardTops).size, 1, 'Single session metric cards must stay on a single row');
     assert.equal(await win.webContents.executeJavaScript("!!document.querySelector('#batteryDischargeChart svg')"), true);
     assert.match(await win.webContents.executeJavaScript("document.querySelector('#batteryDischargeChart').textContent"), /100%/);
+    // ApexGo rows without a display must not count as an empty battery or draw a marker at 0%.
+    await win.webContents.executeJavaScript(`
+      telemetrySessions = [buildSession({ name: 'gps-only.csv', content:
+        'Timestamp_ISO,Timestamp_UnixMs,Elapsed_Sec,Motor_Temp_C,Controller_Temp_C,Battery_Pct,Battery_Voltage_V,Range_Est_km,Motor_Power_Source,Motor_Power_Age_ms\\n' +
+        '2026-09-01T10:00:00Z,1000,0,0,0,0,0.00,0.0,unavailable,3001\\n' +
+        '2026-09-01T10:01:00Z,61000,60,35,31,88,48.00,44.0,controller_electrical,90\\n' +
+        '2026-09-01T10:02:00Z,121000,120,35,31,80,47.00,40.0,controller_electrical,90\\n' +
+        '2026-09-01T10:03:00Z,181000,180,0,0,0,0.00,0.0,unavailable,3001'
+      }, 0)];
+      configureFilters(); applyFilter();
+    `);
+    assert.match(await batteryText(), /8 pp/);
+    assert.match(await batteryText(), /Last reported charge 80% . estimated range 40 km/);
+    const markerAt = index => win.webContents.executeJavaScript(`(() => {
+      focusSample(telemetrySessions[0].rows[${index}].Sample_Id);
+      const chart = document.querySelector('#batteryDischargeChart');
+      return { hidden: chart.querySelector('.hover-dot').classList.contains('hidden'), tooltip: chart.querySelector('.chart-tooltip').textContent };
+    })()`);
+    const gpsOnlyMarker = await markerAt(3), batteryMarker = await markerAt(2);
+    assert.equal(gpsOnlyMarker.hidden, true);
+    assert.doesNotMatch(gpsOnlyMarker.tooltip, /\b0\s*%/);
+    assert.equal(batteryMarker.hidden, false);
+    assert.match(batteryMarker.tooltip, /80\s*%/);
     // Use uneven timestamps and a threshold-sized decline to check time spacing,
     // step geometry, percentage tooltip and chart removal on subsequent filters.
     await win.webContents.executeJavaScript(`

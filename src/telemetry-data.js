@@ -18,6 +18,13 @@
     return Number.isFinite(value) && Math.abs(value) <= limit ? value : null;
   }
 
+  // ApexGo keeps recording GPS without a display and writes 0 in every column it cannot measure, with a fixed
+  // power age of 3001 ms. Those zeros are placeholders, not an empty battery; a real 0% never matches all of them.
+  function isGpsOnlyRow(row) {
+    return row.Motor_Power_Source === 'unavailable' && row.Motor_Power_Age_ms === 3001 &&
+      ['Battery_Pct', 'Battery_Voltage_V', 'Motor_Temp_C', 'Controller_Temp_C'].every(key => row[key] === 0);
+  }
+
   function parseCSV(text) {
     const lines = text.replace(/^\uFEFF/, '').trim().split(/\r?\n/);
     if (lines.length < 2) return [];
@@ -35,6 +42,10 @@
       const lng = coordinate(cells[headers.indexOf('GPS_Longitude')], 180);
       row.GPS_Latitude = lat !== null && lng !== null ? lat : null;
       row.GPS_Longitude = lat !== null && lng !== null ? lng : null;
+      if (isGpsOnlyRow(row)) {
+        row.Gps_Only = true;
+        for (const key of ['Battery_Pct', 'Battery_Voltage_V', 'Battery_Current_A', 'Range_Est_km']) row[key] = NaN;
+      }
       return row;
     }).filter(row => row.Timestamp_ISO && Number.isFinite(row.Timestamp_UnixMs));
   }

@@ -2,7 +2,7 @@
 (function (root) {
   const isNode = typeof module !== 'undefined' && module.exports;
   const telemetryApi = isNode ? require('./telemetry-data') : root.TelemetryData;
-  const batteryApi = isNode ? require('./battery-usage') : { summarizeBatteryUsage: root.summarizeBatteryUsage };
+  const batteryApi = isNode ? require('./battery-usage') : { summarizeBatteryUsage: root.summarizeBatteryUsage, lastBatteryRow: root.lastBatteryRow };
 
   const DEFAULT_MAX_ROWS = 80;
   const DEFAULT_MAX_BYTES = 14000;
@@ -92,8 +92,9 @@
         ? 'excluded_charge_increase'
         : 'unavailable';
     const last = session?.last || rows[rows.length - 1] || {};
-    const remainingPct = Number.isFinite(last.Battery_Pct) && last.Battery_Pct >= 0 && last.Battery_Pct <= 100
-      ? last.Battery_Pct
+    const lastBattery = rows.length && batteryApi?.lastBatteryRow ? batteryApi.lastBatteryRow({ rows }) : last;
+    const remainingPct = Number.isFinite(lastBattery.Battery_Pct) && lastBattery.Battery_Pct >= 0 && lastBattery.Battery_Pct <= 100
+      ? lastBattery.Battery_Pct
       : null;
     const gpsRows = rows.filter(hasValidGps);
     const firstGps = gpsRows[0] || null;
@@ -118,7 +119,7 @@
       batteryDropPp: battery.used,
       batteryStatus,
       remainingPct,
-      rangeEstKm: Number.isFinite(last.Range_Est_km) ? last.Range_Est_km : null,
+      rangeEstKm: Number.isFinite(lastBattery.Range_Est_km) ? lastBattery.Range_Est_km : null,
       assistMix: assistMixSummary(rows),
       gpsSamples: gpsRows.length,
       startLat: includeGps && firstGps ? firstGps.GPS_Latitude : null,
